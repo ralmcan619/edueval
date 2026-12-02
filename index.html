@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-f4UvFbjzT8fIdAE5+0BIMB2DUVfcCTy5ARmMqQtyLlA='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-O6CC/Rb5wJ3VHCVk2n7Wt1LldrxjkPeX4M3K41tTECo='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -3028,6 +3028,12 @@ SOFTWARE.</pre></details>
             }
         }
 
+        // Atajos de teclado del corrector: si todos los niveles son enteros distintos de 0 a 9, la tecla es la puntuación (rúbricas 0-3);
+        // si no (por ejemplo 0 / 5 / 7,5 / 10), la tecla es la posición del nivel, de 1 en adelante.
+        function nivelesUsanTeclaPorPuntos(niveles) {
+            const pts = (niveles || []).map(n => parseFloat(n.puntos) || 0);
+            return pts.length > 0 && pts.every(p => Number.isInteger(p) && p >= 0 && p <= 9) && new Set(pts).size === pts.length;
+        }
         function handleCorrectorKeydown(e) {
             const secCorrector = document.getElementById('sec-corrector');
             if (!secCorrector || secCorrector.classList.contains('hidden')) return;
@@ -3079,8 +3085,9 @@ SOFTWARE.</pre></details>
                 const itemActual = actividad.rubrica[activeRubricaItemIndex];
                 if (itemActual && Array.isArray(itemActual.niveles) && itemActual.niveles.length > 0) {
                     const nivelesOrdenados = [...itemActual.niveles].sort((a, b) => (parseFloat(a.puntos) || 0) - (parseFloat(b.puntos) || 0));
-                    let nivelMatch = nivelesOrdenados.find(n => Number(parseFloat(n.puntos)) === numPressed);
-                    if (!nivelMatch && numPressed >= 1 && numPressed <= nivelesOrdenados.length) {
+                    const teclaPorPuntos = nivelesUsanTeclaPorPuntos(nivelesOrdenados);
+                    let nivelMatch = teclaPorPuntos ? nivelesOrdenados.find(n => Number(parseFloat(n.puntos)) === numPressed) : null;
+                    if (!teclaPorPuntos && numPressed >= 1 && numPressed <= nivelesOrdenados.length) {
                         nivelMatch = nivelesOrdenados[numPressed - 1];
                     }
                     if (nivelMatch) {
@@ -3838,9 +3845,10 @@ SOFTWARE.</pre></details>
             const itemActivoObj = actividad.rubrica[activeRubricaItemIndex];
             if (teclasBar && teclasBotones && itemActivoObj && Array.isArray(itemActivoObj.niveles)) {
                 const nivelesOrd = [...itemActivoObj.niveles].sort((a, b) => (parseFloat(a.puntos) || 0) - (parseFloat(b.puntos) || 0));
+                const teclaPorPuntos = nivelesUsanTeclaPorPuntos(nivelesOrd);
                 teclasBotones.innerHTML = nivelesOrd.map((n, nIdx) => {
                     const pts = parseFloat(n.puntos) || 0;
-                    const tecla = Number.isInteger(pts) && pts >= 0 && pts <= 9 ? pts : (nIdx + 1);
+                    const tecla = teclaPorPuntos ? pts : (nIdx + 1);
                     return `<button type="button" data-onclick="seleccionarNivelCorrector(${argJs(itemActivoObj.id)}, ${pts}, ${activeRubricaItemIndex})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-brand-600 border border-slate-600 font-mono text-[11px] transition">[${tecla}] → ${pts} pts</button>`;
                 }).join('') + `<button type="button" data-onclick="guardarEvaluacionOCR(true)" class="ml-1 px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 font-semibold text-[11px] transition">[Enter] Guardar</button>`;
                 teclasBar.classList.remove('hidden');

@@ -54,6 +54,8 @@ async function comprobacionesNavegador() {
       addCriterioRubrica();
       const item = tempRubricaEditorState[0];
       out.niveles = item.niveles.map(n => ({ desc: n.desc, nota: calcularNotaActividad([item], { [item.id]: n.puntos }) }));
+      out.teclaPuntos03 = nivelesUsanTeclaPorPuntos([{ puntos: 0 }, { puntos: 1 }, { puntos: 2 }, { puntos: 3 }]);
+      out.teclaPuntosNueva = nivelesUsanTeclaPorPuntos(item.niveles);
       out.textoEditor = document.getElementById('lista-criterios-rubrica-editor').textContent.replace(/\s+/g, ' ');
       return out;
     });
@@ -63,6 +65,8 @@ async function comprobacionesNavegador() {
     ok(casi(nota('Suficiente'), 5), 'Plantilla nueva: Suficiente = 5', String(nota('Suficiente')));
     ok(casi(nota('Notable'), 7.5), 'Plantilla nueva: Notable = 7,5', String(nota('Notable')));
     ok(casi(nota('Excelente'), 10), 'Plantilla nueva: Excelente = 10', String(nota('Excelente')));
+    ok(r.teclaPuntos03 === true, 'Corrector: en rúbricas 0-3 la tecla sigue siendo la puntuación');
+    ok(r.teclaPuntosNueva === false, 'Corrector: en la plantilla 0/5/7,5/10 la tecla es la posición (1-4)');
     ok(/Equivale a 5,00 \/ 10/.test(r.textoEditor) && /Equivale a 7,50 \/ 10/.test(r.textoEditor), 'El editor muestra la nota equivalente de cada nivel', r.textoEditor.slice(0, 300));
   } finally { await navegador.close(); servidor.close(); }
 }
