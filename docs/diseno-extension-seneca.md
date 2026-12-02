@@ -75,7 +75,8 @@ Cada uno irá en su rama y PR, según el método de `CLAUDE.md`:
 
 ### 5.1 Traer alumnado y emparejar (una vez por clase)
 
-1. En Séneca, el docente abre la lista de su grupo (tras la **carga de grupos**, manual §3.2).
+1. En Séneca, el docente abre el **Cuaderno** de su grupo y evaluación (tras la **carga de grupos**,
+   manual §3.2). De cada fila se leen nombre, apellidos y `X_ALUMNO` (ver §9 bis).
 2. Panel de la extensión → **«Leer alumnado de esta clase»**. Muestra grupo, materia y número de alumnos
    leídos; el docente confirma y se descarga `seneca-alumnado-<grupo>.json` (nombre, apellidos e
    identificador de Séneca).
@@ -107,8 +108,12 @@ y el cambio alteraría pesos** (manual §3.3: cambiar el modelo con notas cambia
 
 ### 5.3 Crear actividades con criterios
 
-**Desajuste de modelos:** en Séneca una actividad recibe **una nota por alumno**, que se aplica a todos
-sus criterios. En EduEval una actividad puede dar **notas distintas por criterio** (ítems de rúbrica o
+> **Actualización (02/12/2026, ver §9 bis):** en el Séneca actual la ventana de calificar pide una nota
+> **por criterio**, así que este desajuste ya no existe y la recomendación pasa a ser una actividad de
+> Séneca por actividad de EduEval con notas por criterio. Se conserva el análisis original abajo.
+
+**Desajuste de modelos (según el manual de 2019-2020):** en Séneca una actividad recibe **una nota por
+alumno**, que se aplica a todos sus criterios. En EduEval una actividad puede dar **notas distintas por criterio** (ítems de rúbrica o
 ejercicios vinculados).
 
 | Opción | Cómo | Ventaja | Inconveniente |
@@ -216,6 +221,126 @@ pantalla necesito:
 
 Con las grabaciones 1, 2, 6, 7 y 11 ya se puede validar el diseño (alumnado y notas). Las demás son
 para crear actividades y preparar el cuaderno.
+
+## 9 bis. Observaciones en el entorno de formación (02/12/2026)
+
+Lectura de pantallas en el entorno de formación de Séneca (copia del 03/11/2026 con datos personales
+ocultos), perfil Profesorado, sin grabar nada. Sustituye a las rutas del manual donde no coinciden.
+
+### Acceso y navegación
+
+| Aspecto | Observado | Consecuencia para la extensión |
+|---|---|---|
+| Entrada al modo pruebas | Portal de Séneca → «Acceso Séneca Formación». Logotipo «FOR» y perfil `SENETOM01F…` | Comprobar el logotipo «FOR» o la ruta `/formacion/` para saber en qué entorno se está |
+| Direcciones | `…/senecaforv2/nav/<código>`: el código cambia en cada pantalla | No se puede ir a una pantalla por dirección: hay que navegar por el menú |
+| Formularios | Un único `FORMULARIO` (POST) con `CHECKSUM_` y `CODIGO_VERIFICACION_PAGINA` | Confirma que solo se debe rellenar la pantalla y dejar que Séneca la envíe |
+| Tablas | Identificadores generados (`Gen_Id_000002`) | Localizar tablas por el texto de sus encabezados |
+| Desplegables | Al cambiar uno, Séneca recarga la pantalla (puede tardar) | Esperar a que termine la recarga antes del siguiente paso |
+
+### Rutas de menú actuales
+
+| Manual (2019-2020) | Ahora |
+|---|---|
+| Alumnado → Alumnado → Seguimiento académico → Mis alumnos y alumnas → Grupos de alumnos/as | Alumnado → Alumnado → **Mis alumnos y alumnas → Grupos de alumnos/as** |
+| Alumnado → Seguimiento académico → Cuaderno de clase | Alumnado → Alumnado → **Cuaderno de clase** → Parámetros / Actividades / Cuaderno / **Calificar actividad criterial** (nueva) |
+| Parámetros: Categorías evaluables / Modelo de calificación / Actitud | **Categoría / Modelo de calificación / Información a familias** |
+| Pestaña «Evaluación por competencias» | **«Evaluación criterial»** |
+
+### Pantallas leídas
+
+| Pantalla | Resultado |
+|---|---|
+| Grupos de alumnos/as | 7 grupos cargados (18/09/2026). Columnas: Alumnado de, Descripción personalizada, Materia, Actividad, Fecha de creación |
+| Mis alumnos y alumnas | Al elegir curso se queda cargando (>20 s, dos intentos). **No usarla**: el alumnado se lee del Cuaderno |
+| Cuaderno | Filtros `C_ANNO`, `X_GRUALUPROMAT` (grupo, 8 cifras), `X_CONVCENTRO` (evaluación, 7 cifras), `X_CATACTEVA` (categoría) y botón Refrescar. Una fila por alumno |
+| Actividades | Filtros iguales + Refrescar. Botones **Nueva** y **Generación de actividades** (creación en bloque, por estudiar) |
+| Nueva actividad | Campos `X_GRUALUPROMAT`, `X_CONVCENTRO`, `X_CATACTEVA` (categoría), `D_ACTEVA` (descripción), **`S_ACTEVA` (descripción corta, nueva)**, `T_DETALLE`, `L_CHECK`, `L_CAL`, `X_SISTCAL` (sistema de calificación) |
+| Evaluación criterial | Dos listas dobles: competencias específicas (`X_COMESPLOMLOE_CAN/SEL`, códigos de 4 cifras, p. ej. DIG.4.1–4.4) y, filtrados por ellas, criterios (`X_CRIEVACOMBAS_CAN/SEL`). Alumnado destinatario: `X_MATRICULA_CAN/SEL` |
+| Parámetros → Categoría | **Sin categorías** en este cuaderno: no se puede crear ninguna actividad hasta definir una |
+
+### Identificador del alumnado (resuelto)
+
+Cada fila del Cuaderno lleva campos ocultos por alumno:
+
+| Campo | Forma | Uso |
+|---|---|---|
+| `X_ALUMNO_n` | número de 7 cifras, único en el grupo | **Identificador del alumno: es el `senecaId` que se guarda en EduEval** |
+| `X_MATRICULA_n` | número de 8 cifras | Matrícula del curso; es el que usa «Alumnado destinatario». Cambia cada curso |
+| `L_LOMLOE_n` | S / N | Si el alumno se evalúa por LOMLOE |
+
+Comprobado: ambos valores son idénticos tras salir de la pantalla y volver a entrar. `n` es solo la
+posición en la lista y **no** sirve como identificador. El nombre visible se lee de la fila (nombre y
+apellidos en líneas separadas).
+
+### Prueba de escritura en formación (categoría y actividad)
+
+Con permiso del docente se grabó en el entorno de formación, en 4º ESO / DIG, 1ª Evaluación:
+
+1. **Categoría `EDUEVAL`** (Parámetros → Categoría → «Nueva categoría» → «Aceptar»). Campos:
+   `D_CATACTEVA` (descripción, máx. 50), `C_CATACTEVA` (abreviatura, máx. 10), `L_DIARIA`
+   (**por defecto «No»: hay que marcar «Sí»**), `N_ORDENPRE` (orden, máx. 4), `L_VIGENTE` (por defecto
+   «Sí»). Tras «Aceptar» el formulario vuelve en blanco sin mensaje: **no pulsar otra vez** (duplicaría);
+   comprobar en la lista con «Volver».
+2. **Actividad `PRUEBA EDUEVAL`** (Actividades → «Nueva» → ✓). Observado:
+   - Al elegir la categoría, el único sistema ofrecido es **«Numérico abierto (Evaluación Criterial)»**:
+     «cualquier valor numérico entre 0 y 10 con hasta dos cifras decimales».
+   - **`S_ACTEVA` (descripción corta) admite solo 14 caracteres.**
+   - El instrumento se elige en «Trazabilidad» (`X_INSEVACOMBAS`), con una lista fija de instrumentos.
+   - Comunicaciones: `L_MOSTRAR` (mostrar a familias) y `L_PUBLICAR_NOTA` vienen **desmarcados**;
+     agenda «Ninguna agenda».
+   - Alumnado destinatario: por defecto todo el grupo (`L_AFECTA_TODOS` desmarcado = sin asignación
+     parcial).
+   - Fechas por defecto: las de la evaluación (01/10/2026–22/12/2026).
+   - Tras grabar vuelve a la lista sin mensaje y con filtros vacíos; se comprueba con Refrescar.
+3. Lista de actividades: columnas Categoría, ¿Diaria?, Actividad, Descripción corta, Fecha inicio, Fecha
+   fin, Mostrar a familia, Publicar nota. **No muestra un identificador de la actividad**: hay que
+   reconocerla por grupo + evaluación + descripción. Menú de la fila: Detalle, Clonar actividad,
+   **Calificar**, Eliminar, Clonar actividad al año actual.
+
+### Pantalla Calificar (leída, sin poner notas)
+
+- Es el Cuaderno con una columna para la actividad (`MODO=CALIFICAR`); el identificador de la
+  actividad (`X_ACTEVA`) es un código cifrado de 54 caracteres, que no sirve como referencia estable.
+- Cada alumno tiene un botón «Calificar» que abre la ventana **«Editar Calificación»**.
+- **La ventana pide una nota por cada criterio de la actividad**, no una nota global: por criterio, una
+  casilla numérica y la rúbrica LOMLOE de cinco niveles (1–2,9 · 3–4,9 · 5–6,9 · 7–8,9 · 9–10).
+- Incluye desplegable y flechas para pasar de alumno en alumno, y los botones **«Guardar y continuar»**
+  y **«Salir»** (este cierra sin grabar).
+
+**Consecuencia para §5.3:** el desajuste previsto no existe en la versión actual. Una sola actividad
+de Séneca con varios criterios admite **notas distintas por criterio**, igual que EduEval. Se propone
+cambiar la recomendación a **una actividad de Séneca por actividad de EduEval, con todos sus criterios
+y la nota de cada criterio** (la antigua opción B, ahora sin su inconveniente).
+
+### Nota de prueba (grabada en formación)
+
+Se grabó **7,5 en DIG.4.1.1** al primer alumno ficticio de la actividad PRUEBA EDUEVAL:
+
+| Prueba | Resultado |
+|---|---|
+| Escribir `11` y salir de la casilla | Rechazo inmediato: «Datos erróneos: El campo 'nota' excede del valor máximo». No se grabó |
+| Atributos de la casilla | `type=number`, `min=1`, `max=10`, `step=1`. **Ojo: mínimo 1, aunque el sistema dice «entre 0 y 10»**; probar el 0 antes de enviar ceros |
+| Escribir `7,5` | Aceptado: muestra «7,5», valor interno `7.5`. El navegador lo marca como no válido por `step=1`, pero Séneca no se queja y lo graba |
+| Rúbrica | Al escribir la nota se marca sola el nivel correspondiente (7–8,9) |
+| «Guardar y continuar» | Graba **sin mensaje** y pasa al siguiente alumno de la lista con la casilla vacía |
+| «Salir» | Cierra sin grabar al alumno que esté abierto |
+| Tabla después | La celda cambia el «+» por un lápiz y una etiqueta con la nota **con punto** («7.5») |
+
+Consecuencias para la extensión:
+
+- Escribir la nota en la casilla numérica (con coma) y dejar que Séneca marque el nivel.
+- Usar «Guardar y continuar» alumno a alumno, comprobando antes de escribir que el nombre del
+  desplegable de la ventana es el alumno esperado (el orden puede no coincidir con EduEval).
+- Al leer notas existentes de la tabla, interpretar el punto como separador decimal.
+- Verificar al final leyendo las etiquetas de la tabla, porque grabar no da mensaje.
+
+### Pendiente de ver
+
+- Si se admite el 0 (la casilla declara mínimo 1).
+- Cómo se borra o corrige una nota (hay un botón «Eliminar Nota» junto a la casilla).
+- «Calificar actividad criterial» y «Generación de actividades».
+- Pestaña «Modelo de calificación» y si hace falta configurarla para la nota propuesta.
+- La pantalla «Mis alumnos y alumnas» no cargó; no es necesaria.
 
 ## 10. Fases propuestas
 
