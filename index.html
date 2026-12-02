@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-Q/6WTxjw66zizXbVJxPDfo0+7JoFvNI2pSU8zv7nk7s='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-lo+qwDvaH4tTuiGZikts6YZpvqNUuhRHgyblWITPzbg='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -152,13 +152,6 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         @media (max-width:640px){.ex-modos{grid-template-columns:1fr}.ex-ej-fila{grid-template-columns:1fr 6rem 2rem}}
     </style>
     <style id="acerca-estilos">
-        .ac-prueba{width:100%;display:flex;align-items:center;gap:.6rem;text-align:left;padding:.55rem .7rem;border-radius:.75rem;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.55);color:#fde68a;cursor:pointer;transition:background .15s}
-        .ac-prueba:hover{background:rgba(245,158,11,.24)}
-        .ac-prueba:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
-        .ac-prueba-ico{width:1.9rem;height:1.9rem;flex-shrink:0;border-radius:.55rem;background:#f59e0b;color:#1c1917;display:flex;align-items:center;justify-content:center;font-size:.9rem}
-        .ac-prueba-txt{display:flex;flex-direction:column;line-height:1.2}
-        .ac-prueba-txt strong{font-size:.72rem;letter-spacing:.06em;color:#fbbf24}
-        .ac-prueba-txt small{font-size:.65rem;color:#fcd34d;opacity:.85;margin-top:.1rem}
         .ac-logo{width:2.6rem;height:2.6rem;border-radius:.8rem;background:#0369a1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
         .ac-bloque h4{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#475569;margin:0 0 .35rem}
         .ac-creditos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
@@ -328,17 +321,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                 </div>
             </nav>
 
-            <!-- AVISO VERSIÓN DE PRUEBAS -->
-            <div class="px-3 pb-3 no-print">
-                <button type="button" data-onclick="abrirAcercaDe()" class="ac-prueba" title="Más información sobre esta versión de pruebas">
-                    <span class="ac-prueba-ico"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
-                    <span class="ac-prueba-txt"><strong>VERSIÓN DE PRUEBAS</strong><small>Haz copias de seguridad con frecuencia</small></span>
-                </button>
-            </div>
-
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.24 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.29 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1912,14 +1897,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.24 LOMLOE · Versión de pruebas</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.29 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
                 <section class="ac-bloque">
                     <h4>Autoría</h4>
                     <p><strong>Ricardo Almendros</strong></p>
-                    <p class="text-xs text-slate-500">© 2026 · Versión de pruebas, todos los derechos reservados.</p>
+                    <p class="text-xs text-slate-500">© 2026 · Todos los derechos reservados.</p>
                     <p class="text-xs text-slate-600 mt-1">Si tienes sugerencias o encuentras un error, comunícaselo a Ricardo Almendros. Por favor, <strong>no incluyas nombres ni datos del alumnado</strong> en capturas o mensajes.</p>
                 </section>
                 <section class="ac-bloque">
@@ -2368,6 +2353,9 @@ SOFTWARE.</pre></details>
                                 <option value="">Copiar rúbrica desde...</option>
                             </select>
                         </div>
+                        <button type="button" id="btn-importar-rubrica" data-onclick="abrirPanelImportarRubrica()" title="Importa ítems, pesos, criterios y niveles desde un archivo Excel, CSV o JSON" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
+                            <i class="fa-solid fa-file-import mr-1.5"></i> Importar rúbrica
+                        </button>
                         <button type="button" id="btn-exportar-rubrica-classroom" data-onclick="exportarRubricaClassroom()" title="Descarga la rúbrica en el formato de hoja de cálculo que Google Classroom permite importar" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
                             <i class="fa-solid fa-file-export mr-1.5"></i> Exportar para Classroom
                         </button>
@@ -2380,6 +2368,32 @@ SOFTWARE.</pre></details>
                     </div>
                 </div>
 
+                <div id="panel-importar-rubrica" class="hidden p-4 rounded-xl border border-sky-200 bg-sky-50 space-y-3">
+                    <div class="flex flex-wrap justify-between items-start gap-2">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800"><i class="fa-solid fa-file-import text-sky-600 mr-1.5"></i>Importar rúbrica desde archivo</p>
+                            <p class="text-[11px] text-slate-600">Excel (.xlsx), CSV o JSON. Incluye ítems, pesos, criterios con su reparto y niveles. Nada se guarda hasta que pulses «Guardar Rúbrica».</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px]">
+                            <button type="button" data-onclick="descargarPlantillaRubrica('xlsx')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-download mr-1"></i>Plantilla Excel</button>
+                            <button type="button" data-onclick="descargarPlantillaRubrica('csv')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-download mr-1"></i>Plantilla CSV</button>
+                            <button type="button" data-onclick="descargarPlantillaRubrica('json')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-download mr-1"></i>Plantilla JSON</button>
+                            <button type="button" data-onclick="exportarRubricaFormatoImportacion('xlsx')" title="Descarga esta rúbrica en el formato de la plantilla para editarla fuera y volver a importarla" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-file-export mr-1"></i>Esta rúbrica (Excel)</button>
+                            <button type="button" data-onclick="exportarRubricaFormatoImportacion('csv')" title="Descarga esta rúbrica en el formato de la plantilla para editarla fuera y volver a importarla" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-file-export mr-1"></i>Esta rúbrica (CSV)</button>
+                            <button type="button" data-onclick="exportarRubricaFormatoImportacion('json')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-file-export mr-1"></i>Esta rúbrica (JSON)</button>
+                        </div>
+                    </div>
+                    <input type="file" id="file-importar-rubrica" accept=".xlsx,.xls,.ods,.csv,.json,.txt,.tsv" aria-label="Archivo de rúbrica" class="w-full border border-slate-300 bg-white rounded-lg p-2 text-xs" data-onchange="procesarArchivoImportarRubrica(event)">
+                    <div class="flex flex-wrap gap-4 text-xs text-slate-700">
+                        <label class="flex items-center gap-1.5"><input type="radio" name="imp-rubrica-modo" id="imp-rubrica-modo-reemplazar" checked> Reemplazar la rúbrica actual</label>
+                        <label class="flex items-center gap-1.5"><input type="radio" name="imp-rubrica-modo" id="imp-rubrica-modo-anadir"> Añadir al final</label>
+                    </div>
+                    <div id="preview-importar-rubrica" class="space-y-2"></div>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" data-onclick="cancelarImportarRubrica()" class="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
+                        <button type="button" id="btn-cargar-importar-rubrica" disabled data-onclick="cargarImportacionRubricaEnEditor()" class="px-3 py-1.5 text-xs font-semibold bg-sky-600 text-white rounded-lg hover:bg-sky-700 disabled:opacity-40">Cargar en el editor</button>
+                    </div>
+                </div>
                 <p class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info mr-1"></i> «Exportar para Classroom» descarga un archivo Excel. Para importarlo, súbelo antes a Google Drive y conviértelo en hoja de cálculo de Google (Archivo → Guardar como hoja de cálculo de Google).</p>
                 <div id="lista-criterios-rubrica-editor" class="space-y-4">
                     <!-- JS Injected Criteria Rows -->
@@ -3028,6 +3042,12 @@ SOFTWARE.</pre></details>
             }
         }
 
+        // Atajos de teclado del corrector: si todos los niveles son enteros distintos de 0 a 9, la tecla es la puntuación (rúbricas 0-3);
+        // si no (por ejemplo 0 / 5 / 7,5 / 10), la tecla es la posición del nivel, de 1 en adelante.
+        function nivelesUsanTeclaPorPuntos(niveles) {
+            const pts = (niveles || []).map(n => parseFloat(n.puntos) || 0);
+            return pts.length > 0 && pts.every(p => Number.isInteger(p) && p >= 0 && p <= 9) && new Set(pts).size === pts.length;
+        }
         function handleCorrectorKeydown(e) {
             const secCorrector = document.getElementById('sec-corrector');
             if (!secCorrector || secCorrector.classList.contains('hidden')) return;
@@ -3079,8 +3099,9 @@ SOFTWARE.</pre></details>
                 const itemActual = actividad.rubrica[activeRubricaItemIndex];
                 if (itemActual && Array.isArray(itemActual.niveles) && itemActual.niveles.length > 0) {
                     const nivelesOrdenados = [...itemActual.niveles].sort((a, b) => (parseFloat(a.puntos) || 0) - (parseFloat(b.puntos) || 0));
-                    let nivelMatch = nivelesOrdenados.find(n => Number(parseFloat(n.puntos)) === numPressed);
-                    if (!nivelMatch && numPressed >= 1 && numPressed <= nivelesOrdenados.length) {
+                    const teclaPorPuntos = nivelesUsanTeclaPorPuntos(nivelesOrdenados);
+                    let nivelMatch = teclaPorPuntos ? nivelesOrdenados.find(n => Number(parseFloat(n.puntos)) === numPressed) : null;
+                    if (!teclaPorPuntos && numPressed >= 1 && numPressed <= nivelesOrdenados.length) {
                         nivelMatch = nivelesOrdenados[numPressed - 1];
                     }
                     if (nivelMatch) {
@@ -3838,9 +3859,10 @@ SOFTWARE.</pre></details>
             const itemActivoObj = actividad.rubrica[activeRubricaItemIndex];
             if (teclasBar && teclasBotones && itemActivoObj && Array.isArray(itemActivoObj.niveles)) {
                 const nivelesOrd = [...itemActivoObj.niveles].sort((a, b) => (parseFloat(a.puntos) || 0) - (parseFloat(b.puntos) || 0));
+                const teclaPorPuntos = nivelesUsanTeclaPorPuntos(nivelesOrd);
                 teclasBotones.innerHTML = nivelesOrd.map((n, nIdx) => {
                     const pts = parseFloat(n.puntos) || 0;
-                    const tecla = Number.isInteger(pts) && pts >= 0 && pts <= 9 ? pts : (nIdx + 1);
+                    const tecla = teclaPorPuntos ? pts : (nIdx + 1);
                     return `<button type="button" data-onclick="seleccionarNivelCorrector(${argJs(itemActivoObj.id)}, ${pts}, ${activeRubricaItemIndex})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-brand-600 border border-slate-600 font-mono text-[11px] transition">[${tecla}] → ${pts} pts</button>`;
                 }).join('') + `<button type="button" data-onclick="guardarEvaluacionOCR(true)" class="ml-1 px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 font-semibold text-[11px] transition">[Enter] Guardar</button>`;
                 teclasBar.classList.remove('hidden');
@@ -3849,8 +3871,10 @@ SOFTWARE.</pre></details>
             }
 
             let html = '';
+            const pesosItemsCorrector = pesosEfectivosRubrica(actividad.rubrica);
             actividad.rubrica.forEach((item, idx) => {
                 const seleccionado = parseFloat(currentPuntuacionesCorrector[item.id]);
+                const textoPesoItem = String(redondear2(pesosItemsCorrector.get(String(item.id)) || 0)).replace('.', ',') + ' %';
                 const isItemActive = idx === activeRubricaItemIndex;
                 const criteriosIds = Array.isArray(item.criteriosOficialesIds)
                     ? item.criteriosOficialesIds
@@ -3870,6 +3894,7 @@ SOFTWARE.</pre></details>
                             <div class="flex items-center space-x-2">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isItemActive ? 'bg-brand-600 text-white' : 'bg-slate-200 text-slate-600'}">#${idx + 1}</span>
                                 <span class="font-bold text-xs sm:text-sm text-slate-800">${escaparHtmlSeguro(item.nombre)}</span>
+                                <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-semibold text-slate-600" title="Peso del ítem en la nota de la actividad">Peso ${escaparHtmlSeguro(textoPesoItem)}</span>
                             </div>
                             <div class="flex flex-wrap gap-1">${badges}</div>
                         </div>
@@ -5776,7 +5801,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.24', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.29', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -7298,6 +7323,7 @@ SOFTWARE.</pre></details>
                 resultado.pendientes += pendientesItem;
                 if (pendientesItem) resultado.revisiones++;
                 const itemActualizado = { ...item, criteriosOficialesIds: nuevos };
+                delete itemActualizado.pesosCriterios; // otros criterios: el peso del ítem se reparte a partes iguales
                 if (Object.prototype.hasOwnProperty.call(item, 'criterioOficialId')) {
                     itemActualizado.criterioOficialId = nuevos[0] || '';
                 }
@@ -7352,6 +7378,7 @@ SOFTWARE.</pre></details>
             return rubrica.map((item,i)=>{
                 const nuevos=(porId.get(`R${i+1}`)||[]).map(id=>idRealPorCadena.get(id));
                 const actualizado={...item,criteriosOficialesIds:nuevos};
+                delete actualizado.pesosCriterios; // otros criterios: el peso del ítem se reparte a partes iguales
                 if(Object.prototype.hasOwnProperty.call(item,'criterioOficialId')) actualizado.criterioOficialId=nuevos[0]||'';
                 return actualizado;
             });
@@ -7593,19 +7620,21 @@ ${catalogoCriteriosTexto}
 Instrucciones:
 1. Divide la rúbrica en los ítems o aspectos evaluables necesarios (entre 3 y 6 ítems según los ejercicios pedidos).
 2. Para cada ítem, vincula en "criteriosOficialesIds" los IDs exactos del catálogo LOMLOE anterior que correspondan (puede ser uno, varios o lista vacía si ninguno encaja).
-3. Define exactamente 4 niveles de desempeño graduados de 0 a 3 puntos (0 = Insuficiente, 1 = Suficiente, 2 = Notable, 3 = Excelente) con descriptores observables y concretos en "desc".
+3. Asigna a cada ítem un "peso" (porcentaje de la nota de la actividad) según su importancia; los pesos de todos los ítems deben sumar exactamente 100.
+4. Define exactamente 4 niveles de desempeño con estas puntuaciones exactas, que equivalen a la nota sobre 10: 0 = Insuficiente, 5 = Suficiente, 7.5 = Notable, 10 = Excelente. Incluye descriptores observables y concretos en "desc".
 
 Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
 {
   "items": [
     {
       "nombre": "Nombre del aspecto a evaluar",
+      "peso": 25,
       "criteriosOficialesIds": ["crit-101"],
       "niveles": [
-        { "puntos": 0, "desc": "Descriptor nivel 0" },
-        { "puntos": 1, "desc": "Descriptor nivel 1" },
-        { "puntos": 2, "desc": "Descriptor nivel 2" },
-        { "puntos": 3, "desc": "Descriptor nivel 3" }
+        { "puntos": 0, "desc": "Descriptor nivel Insuficiente" },
+        { "puntos": 5, "desc": "Descriptor nivel Suficiente" },
+        { "puntos": 7.5, "desc": "Descriptor nivel Notable" },
+        { "puntos": 10, "desc": "Descriptor nivel Excelente" }
       ]
     }
   ]
@@ -7628,6 +7657,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                                     type: "OBJECT",
                                     properties: {
                                         nombre: { type: "STRING" },
+                                        peso: { type: "NUMBER" },
                                         criteriosOficialesIds: {
                                             type: "ARRAY",
                                             items: { type: "STRING" }
@@ -7680,9 +7710,14 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const parsed = JSON.parse(rawText);
             const validCritIds = new Set(criteriosMateria.map(c => String(c.id)));
 
-            return (parsed.items || []).map((it, idx) => ({
+            const itemsIA = Array.isArray(parsed.items) ? parsed.items : [];
+            const pesosIA = itemsIA.map(it => numeroPesoRubrica(it?.peso));
+            // Pesos de la IA solo si son válidos y suman 100; si no, reparto a partes iguales.
+            const pesosIAValidos = itemsIA.length > 0 && pesosIA.every(w => w !== null && w <= 100) && Math.abs(pesosIA.reduce((a, b) => a + b, 0) - 100) <= TOLERANCIA_PESOS_RUBRICA;
+            return itemsIA.map((it, idx) => ({
                 id: generarIdUnico('crit-rub'),
                 nombre: it.nombre || `Ítem ${idx + 1}`,
+                peso: pesosIAValidos ? pesosIA[idx] : 100 / itemsIA.length,
                 criteriosOficialesIds: Array.isArray(it.criteriosOficialesIds)
                     ? it.criteriosOficialesIds.filter(cid => validCritIds.has(String(cid)))
                     : [],
@@ -7690,9 +7725,9 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     ? it.niveles.map(n => ({ puntos: parseFloat(n.puntos) || 0, desc: n.desc || '' }))
                     : [
                         { puntos: 0, desc: 'Insuficiente' },
-                        { puntos: 1, desc: 'Suficiente' },
-                        { puntos: 2, desc: 'Notable' },
-                        { puntos: 3, desc: 'Excelente' }
+                        { puntos: 5, desc: 'Suficiente' },
+                        { puntos: 7.5, desc: 'Notable' },
+                        { puntos: 10, desc: 'Excelente' }
                     ]
             }));
         }
@@ -7739,6 +7774,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             if (!actividad) return;
 
             closeModals();
+            cancelarImportarRubrica();
             document.getElementById('rubrica-actividad-id').value = actividad.id;
             document.getElementById('rubrica-actividad-subtitulo').innerText = `Actividad: ${actividad.titulo}`;
 
@@ -7835,9 +7871,40 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 return;
             }
 
-            let html = '';
+            prepararPesosEditorRubrica();
+            const fmtPeso = n => String(redondear2(Number(n) || 0)).replace('.', ',');
+            const totalPesos = tempRubricaEditorState.reduce((acc, it) => acc + (numeroPesoRubrica(it.peso) ?? 0), 0);
+            const totalOk = Math.abs(totalPesos - 100) <= TOLERANCIA_PESOS_RUBRICA;
+            let html = `
+                <div id="rubrica-pesos-resumen" class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border ${totalOk ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-rose-200 bg-rose-50 text-rose-900'} text-xs">
+                    <span><strong>Pesos de los ítems: ${fmtPeso(totalPesos)} % de 100 %</strong>${totalOk ? '' : ` · ${totalPesos < 100 ? 'faltan' : 'sobran'} ${fmtPeso(Math.abs(100 - totalPesos))} %`}<br><span class="text-[11px] opacity-80">La nota de la actividad es la media de los ítems ponderada por su peso.</span></span>
+                    <span class="flex gap-2">
+                        <button type="button" data-onclick="repartirPesosRubrica('igual')" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-50">Repartir por igual</button>
+                        <button type="button" data-onclick="repartirPesosRubrica('puntos')" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-50" title="Peso proporcional a los puntos de cada ítem (como se calculaba antes)">Repartir según puntos</button>
+                    </span>
+                </div>`;
             tempRubricaEditorState.forEach((item, idx) => {
                 const seleccionados = Array.isArray(item.criteriosOficialesIds) ? item.criteriosOficialesIds : [];
+                const pesoItem = numeroPesoRubrica(item.peso) ?? 0;
+                let repartoHtml = '';
+                const vinculados = obtenerCriteriosVinculadosRubrica(item).filter(cid => criteriosOficiales.some(co => String(co.id) === cid));
+                if (vinculados.length >= 2) {
+                    const indicado = item.pesosCriterios && typeof item.pesosCriterios === 'object' ? item.pesosCriterios : {};
+                    const hayIndicado = vinculados.some(cid => numeroPesoRubrica(indicado[cid]) !== null);
+                    const sumaIndicada = vinculados.reduce((acc, cid) => acc + (numeroPesoRubrica(indicado[cid]) ?? 0), 0);
+                    const completo = vinculados.every(cid => numeroPesoRubrica(indicado[cid]) !== null);
+                    const repartoOk = !hayIndicado || (completo && Math.abs(sumaIndicada - pesoItem) <= TOLERANCIA_PESOS_RUBRICA);
+                    repartoHtml = `
+                        <div class="p-2 rounded-lg border ${repartoOk ? 'border-slate-200 bg-white' : 'border-rose-300 bg-rose-50'} space-y-1">
+                            <div class="text-[11px] font-semibold text-slate-600">Reparto de los ${fmtPeso(pesoItem)} puntos de este ítem entre sus criterios <span class="font-normal text-slate-500">(opcional; vacío = a partes iguales, ${fmtPeso(pesoItem / vinculados.length)} cada uno)</span></div>
+                            <div class="flex flex-wrap gap-2">${vinculados.map(cid => {
+                                const co = criteriosOficiales.find(c => String(c.id) === cid);
+                                const v = numeroPesoRubrica(indicado[cid]);
+                                return `<label class="flex items-center gap-1 text-[11px]"><span class="font-mono font-bold text-purple-700">${escaparHtmlSeguro(co?.codigo || cid)}</span><input type="number" min="0" step="0.5" value="${v === null ? '' : escaparHtmlSeguro(String(v))}" placeholder="${escaparHtmlSeguro(fmtPeso(pesoItem / vinculados.length))}" data-onchange="updateTempRubricaPesoCriterio(${idx}, ${argJs(cid)}, this.value)" aria-label="Peso de ${escaparHtmlSeguro(co?.codigo || cid)} en este ítem" class="w-12 border rounded px-1 text-center"></label>`;
+                            }).join('')}</div>
+                            ${hayIndicado && !repartoOk ? `<div class="text-[11px] font-semibold text-rose-700">${completo ? `El reparto suma ${fmtPeso(sumaIndicada)}; debe sumar ${fmtPeso(pesoItem)}.` : 'Rellena todos los criterios o deja todos vacíos.'}</div>` : ''}
+                        </div>`;
+                }
 
                 let checkboxesCriteriosHtml = '';
                 if (criteriosOficiales.length === 0) {
@@ -7865,6 +7932,9 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                             <div class="flex-1">
                                 <input type="text" value="${escaparHtmlSeguro(item.nombre || '')}" data-onchange="updateTempRubricaNombre(${idx}, this.value)" placeholder="Título del aspecto a evaluar (ej. Calidad del código, Presentación...)" class="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-semibold">
                             </div>
+                            <label class="flex items-center gap-1 text-[11px] font-semibold text-slate-600 whitespace-nowrap">Peso
+                                <input type="number" min="0" max="100" step="0.5" value="${escaparHtmlSeguro(String(redondear2(pesoItem)))}" data-onchange="updateTempRubricaPeso(${idx}, this.value)" aria-label="Peso del ítem ${idx + 1} en la nota de la actividad (%)" class="w-12 border border-slate-300 rounded-lg p-1.5 text-center font-bold text-brand-700"> %
+                            </label>
                             <button data-onclick="removeCriterioRubrica(${idx})" class="text-rose-600 hover:text-rose-800 p-1" title="Eliminar ítem">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
@@ -7877,10 +7947,12 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                             </div>
                             ${checkboxesCriteriosHtml}
                         </div>
+                        ${repartoHtml}
 
                         <div class="space-y-2 pt-1">
                             <div class="flex justify-between items-center">
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Niveles de Desempeño:</span>
+                                <span class="text-[11px] text-slate-500 flex-1 px-2">El nivel más bajo equivale a 0 y el más alto a 10.</span>
                                 <button data-onclick="addNivelCriterioRubrica(${idx})" class="text-xs text-brand-600 hover:text-brand-800 font-semibold flex items-center">
                                     <i class="fa-solid fa-plus mr-1"></i> Añadir Nivel
                                 </button>
@@ -7888,7 +7960,13 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
                 `;
 
+                // La nota de cada ítem se reescala de 0 a 10 entre su nivel más bajo y el más alto: se muestra la equivalencia de cada nivel.
+                const puntosNiveles = (item.niveles || []).map(n => parseFloat(n.puntos) || 0);
+                const minNivel = puntosNiveles.length ? Math.min(...puntosNiveles) : 0, maxNivel = puntosNiveles.length ? Math.max(...puntosNiveles) : 0;
                 (item.niveles || []).forEach((nivel, nIdx) => {
+                    const equivalencia = maxNivel > minNivel ? (((parseFloat(nivel.puntos) || 0) - minNivel) / (maxNivel - minNivel)) * 10 : null;
+                    const textoEquivalencia = equivalencia === null ? 'Equivale a — (todos los niveles valen lo mismo)' : `Equivale a ${equivalencia.toFixed(2).replace('.', ',')} / 10`;
+                    const claseEquivalencia = equivalencia === null ? 'text-slate-400' : (equivalencia >= 5 ? 'text-emerald-700' : 'text-rose-700');
                     html += `
                         <div class="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1 text-xs">
                             <div class="flex justify-between items-center">
@@ -7900,6 +7978,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                                     <i class="fa-solid fa-xmark"></i>
                                 </button>
                             </div>
+                            <div class="text-[11px] font-semibold ${claseEquivalencia}">${textoEquivalencia}</div>
                             <textarea rows="2" data-onchange="updateTempRubricaNivelDesc(${idx}, ${nIdx}, this.value)" placeholder="Descripción del nivel..." class="w-full border rounded p-1 text-[11px] text-slate-600">${escaparHtmlSeguro(nivel.desc || '')}</textarea>
                         </div>
                     `;
@@ -7943,17 +8022,22 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         }
 
         function addCriterioRubrica() {
+            prepararPesosEditorRubrica();
+            const pesosPrevios = tempRubricaEditorState.map(it => numeroPesoRubrica(it.peso) ?? 0);
+            const repartoIgual = pesosPrevios.every(w => Math.abs(w - pesosPrevios[0]) <= TOLERANCIA_PESOS_RUBRICA);
             tempRubricaEditorState.push({
+                peso: 0,
                 id: generarIdUnico('crit-rub'),
                 criteriosOficialesIds: [],
                 nombre: 'Nuevo Aspecto Evaluativo',
                 niveles: [
                     { puntos: 0, desc: 'Insuficiente' },
-                    { puntos: 1, desc: 'Suficiente' },
-                    { puntos: 2, desc: 'Notable' },
-                    { puntos: 3, desc: 'Excelente' }
+                    { puntos: 5, desc: 'Suficiente' },
+                    { puntos: 7.5, desc: 'Notable' },
+                    { puntos: 10, desc: 'Excelente' }
                 ]
             });
+            if (repartoIgual) tempRubricaEditorState.forEach(it => { it.peso = 100 / tempRubricaEditorState.length; });
             const actId = document.getElementById('rubrica-actividad-id').value;
             const act = appState.actividades.find(a => String(a.id) === String(actId));
             renderRubricaEditorList(act ? act.materiaId : null);
@@ -7989,6 +8073,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 tempRubricaEditorState[idx].criteriosOficialesIds = [];
             }
             const arr = tempRubricaEditorState[idx].criteriosOficialesIds;
+            delete tempRubricaEditorState[idx].pesosCriterios; // al cambiar los criterios, el reparto vuelve a ser a partes iguales
             const pos = arr.indexOf(criterioId);
             if (pos === -1) {
                 arr.push(criterioId);
@@ -8000,7 +8085,602 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             renderRubricaEditorList(act ? act.materiaId : null);
         }
 
-        function updateTempRubricaNivelPuntos(cIdx, nIdx, val) { tempRubricaEditorState[cIdx].niveles[nIdx].puntos = parseFloat(val) || 0; }
+        function updateTempRubricaNivelPuntos(cIdx, nIdx, val) {
+            tempRubricaEditorState[cIdx].niveles[nIdx].puntos = parseFloat(val) || 0;
+            const actId = document.getElementById('rubrica-actividad-id').value;
+            const act = appState.actividades.find(a => String(a.id) === String(actId));
+            renderRubricaEditorList(act ? act.materiaId : null);
+        }
+        function rerenderEditorRubrica() {
+            const actId = document.getElementById('rubrica-actividad-id').value;
+            const act = (appState.actividades || []).find(a => String(a.id) === String(actId));
+            renderRubricaEditorList(act ? act.materiaId : null);
+        }
+        // ===== IMPORTAR / EXPORTAR RÚBRICA (Excel, CSV y JSON) =====
+        // Los datos del archivo nunca se insertan como HTML sin escapar ni se copian con spread/Object.assign:
+        // los ítems se construyen campo a campo y los ids se generan siempre en la app.
+        const IMP_RUB = { maxBytes: 1024 * 1024, maxItems: 50, maxNiveles: 10, maxNombre: 200, maxDesc: 2000, maxCodigo: 60 };
+        const IMP_RUB_CLAVES_PROHIBIDAS = new Set(['__proto__', 'constructor', 'prototype']);
+        let estadoImportRubrica = null;
+
+        function materiaEditorRubricaActual() {
+            const actId = document.getElementById('rubrica-actividad-id')?.value;
+            return (appState.actividades || []).find(a => String(a.id) === String(actId)) || null;
+        }
+        function normalizarCodigoCriterio(v) { return String(v ?? '').normalize('NFC').replace(/\s+/g, '').toUpperCase(); }
+        function normalizarNombreItemRubrica(v) { return String(v ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+        // Excel puede proteger con un apóstrofo los textos que empiezan por = + - @ (los exporta así esta misma app).
+        function textoCeldaImportada(v) {
+            const t = String(v ?? '').replace(/\r\n?/g, '\n').trim();
+            return /^'[=+\-@]/.test(t) ? t.slice(1) : t;
+        }
+        // Número escrito por una persona: 30, 30,5, 30.5, «30 %». Devuelve null si está vacío y NaN si no es un número.
+        function numeroImportadoRubrica(v) {
+            if (typeof v === 'number') return Number.isFinite(v) ? v : NaN;
+            if (v === null || v === undefined) return null;
+            const t = String(v).replace(/[%\s ]/g, '');
+            if (t === '') return null;
+            if (!/^-?\d+(?:[.,]\d+)?$/.test(t)) return NaN;
+            return Number(t.replace(',', '.'));
+        }
+        function fmtNumImport(n) { return String(redondear2(Number(n) || 0)).replace('.', ','); }
+
+        // --- Lectura del archivo ---
+        function decodificarTextoImportado(buffer) {
+            let bytes = new Uint8Array(buffer);
+            if (bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) bytes = bytes.subarray(3);
+            try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+            catch (_) { return new TextDecoder('windows-1252').decode(bytes); } // CSV guardado por Excel en español (ANSI)
+        }
+        // CSV con comillas (admite saltos de línea dentro de comillas). Detecta ; , o tabulador en la cabecera.
+        function parsearCsvRubrica(texto) {
+            const lineasCabecera = texto.split(/\r\n|\n|\r/).filter(l => l.trim() !== '' && !/^"?#/.test(l.trim()));
+            const muestra = (lineasCabecera[0] || '').replace(/"[^"]*"/g, '');
+            const cuenta = s => muestra.split(s).length - 1;
+            const sep = [';', '\t', ','].reduce((mejor, s) => cuenta(s) > cuenta(mejor) ? s : mejor, ';');
+            const filas = [];
+            let fila = [], celda = '', comillas = false, linea = 1, lineaInicio = 1;
+            for (let i = 0; i < texto.length; i++) {
+                const c = texto[i];
+                if (comillas) {
+                    if (c === '"') { if (texto[i + 1] === '"') { celda += '"'; i++; } else comillas = false; }
+                    else { if (c === '\n') linea++; celda += c; }
+                } else if (c === '"' && celda.trim() === '') { comillas = true; celda = ''; }
+                else if (c === sep) { fila.push(celda); celda = ''; }
+                else if (c === '\n' || c === '\r') {
+                    if (c === '\r' && texto[i + 1] === '\n') i++;
+                    fila.push(celda); filas.push({ linea: lineaInicio, celdas: fila });
+                    fila = []; celda = ''; linea++; lineaInicio = linea;
+                } else celda += c;
+            }
+            if (celda !== '' || fila.length) { fila.push(celda); filas.push({ linea: lineaInicio, celdas: fila }); }
+            return filas;
+        }
+        // Separa «DIG.4.1.1 (20), DIG.4.2.1 (10,5)»: las comas dentro de paréntesis no separan.
+        function separarCriteriosCeldaRubrica(texto) {
+            const partes = [];
+            let actual = '', prof = 0;
+            for (const c of String(texto || '')) {
+                if (c === '(') prof++;
+                if (c === ')') prof = Math.max(0, prof - 1);
+                if ((c === ',' || c === ';' || c === '\n') && prof === 0) { partes.push(actual); actual = ''; } else actual += c;
+            }
+            partes.push(actual);
+            return partes.map(p => p.trim()).filter(Boolean).map(p => {
+                const m = p.match(/^(.*?)\s*(?:\(([^()]*)\))?$/);
+                return { codigo: (m ? m[1] : p).trim(), reparto: m && m[2] !== undefined ? m[2].trim() : null };
+            });
+        }
+        // Filas CSV -> ítems sin validar. Las columnas se reconocen por su nombre, en cualquier orden.
+        function itemsCrudosDesdeCsvRubrica(filas, errores) {
+            const utiles = filas.filter(f => f.celdas.some(c => String(c).trim() !== '') && !String(f.celdas[0] || '').trim().startsWith('#'));
+            if (!utiles.length) { errores.push('El archivo está vacío.'); return []; }
+            const cab = utiles[0].celdas.map(c => normalizarClaveTexto(String(c)).replace(/[^a-z0-9]+/g, ' ').trim());
+            const col = { nombre: -1, peso: -1, criterios: -1, puntos: {}, desc: {} };
+            cab.forEach((h, i) => {
+                const nivel = h.match(/^nivel (\d+)/);
+                if (nivel) {
+                    const n = Number(nivel[1]);
+                    if (/punt/.test(h)) col.puntos[n] = i; else if (/desc/.test(h)) col.desc[n] = i;
+                } else if (/^(item|aspecto|nombre)/.test(h) && col.nombre < 0) col.nombre = i;
+                else if (/^peso/.test(h) && col.peso < 0) col.peso = i;
+                else if (/^criterio/.test(h) && col.criterios < 0) col.criterios = i;
+            });
+            if (col.nombre < 0) errores.push('No encuentro la columna «Ítem». Usa la plantilla.');
+            if (col.puntos[1] === undefined) errores.push('No encuentro la columna «Nivel 1 · puntos». Usa la plantilla.');
+            if (errores.length) return [];
+            const numsNivel = [...new Set([...Object.keys(col.puntos), ...Object.keys(col.desc)].map(Number))].sort((a, b) => a - b);
+            const celda = (f, i) => (i === undefined || i < 0) ? '' : textoCeldaImportada(f.celdas[i]);
+            return utiles.slice(1).map(f => ({
+                origen: `Fila ${f.linea}`,
+                nombre: celda(f, col.nombre),
+                peso: col.peso >= 0 ? celda(f, col.peso) : null,
+                criterios: col.criterios >= 0 ? separarCriteriosCeldaRubrica(celda(f, col.criterios)) : [],
+                niveles: numsNivel.map(n => ({ etiqueta: `Nivel ${n}`, puntos: celda(f, col.puntos[n]), descriptor: celda(f, col.desc[n]) }))
+                    .filter(nv => nv.puntos !== '' || nv.descriptor !== '')
+            }));
+        }
+        function itemsCrudosDesdeJsonRubrica(texto, errores) {
+            let datos;
+            try {
+                datos = JSON.parse(texto, (clave, valor) => { if (IMP_RUB_CLAVES_PROHIBIDAS.has(clave)) throw new Error('clave prohibida'); return valor; });
+            } catch (e) {
+                errores.push(e.message === 'clave prohibida' ? 'El JSON contiene claves no permitidas (__proto__, constructor o prototype).' : 'El archivo no es un JSON válido.');
+                return [];
+            }
+            const lista = Array.isArray(datos) ? datos : (datos && Array.isArray(datos.items) ? datos.items : null);
+            if (!lista) { errores.push('El JSON debe tener una lista «items». Usa la plantilla.'); return []; }
+            const txt = v => (typeof v === 'string' || typeof v === 'number') ? textoCeldaImportada(v) : '';
+            return lista.map((it, i) => {
+                const o = (it && typeof it === 'object' && !Array.isArray(it)) ? it : {};
+                const crits = Array.isArray(o.criterios) ? o.criterios.map(c => (typeof c === 'string')
+                    ? { codigo: c.trim(), reparto: null }
+                    : { codigo: txt(c?.codigo ?? c?.id), reparto: (c && c.reparto !== undefined && c.reparto !== null && c.reparto !== '') ? txt(c.reparto) : null }) : [];
+                const niveles = Array.isArray(o.niveles) ? o.niveles.map((n, k) => ({ etiqueta: `Nivel ${k + 1}`, puntos: txt(n?.puntos), descriptor: txt(n?.descriptor ?? n?.desc) })) : [];
+                return { origen: `Ítem ${i + 1}`, nombre: txt(o.nombre), peso: (o.peso === undefined || o.peso === null) ? null : txt(o.peso), criterios: crits, niveles };
+            });
+        }
+
+        // --- Validación (función pura salvo la lectura del catálogo que recibe) ---
+        // criteriosMateria: todos los criterios de la materia (activos e inactivos).
+        function analizarRubricaImportada(crudos, criteriosMateria) {
+            const errores = [], avisos = [], desconocidos = new Map();
+            const items = [];
+            if (crudos.length === 0) errores.push('El archivo no tiene ningún ítem.');
+            if (crudos.length > IMP_RUB.maxItems) { errores.push(`Hay ${crudos.length} ítems. El máximo es ${IMP_RUB.maxItems}.`); return { items, errores, avisos, desconocidos }; }
+            // Catálogo por código normalizado (y por id interno, que es lo que escribe la exportación).
+            const porCodigo = new Map(), porId = new Map();
+            (criteriosMateria || []).forEach(c => {
+                const k = normalizarCodigoCriterio(c.codigo);
+                if (k) porCodigo.set(k, [...(porCodigo.get(k) || []), c]);
+                porId.set(String(c.id), c);
+            });
+            const conPeso = crudos.filter(c => c.peso !== null && String(c.peso).trim() !== '');
+            const hayPesos = conPeso.length > 0;
+            if (hayPesos && conPeso.length < crudos.length) {
+                errores.push(`Faltan pesos en: ${crudos.filter(c => !conPeso.includes(c)).map(c => c.origen.toLowerCase()).join(', ')}. Rellénalos todos o déjalos todos vacíos.`);
+            }
+            crudos.forEach(cr => {
+                const o = cr.origen;
+                const item = { origen: o, nombre: cr.nombre, peso: null, criterios: [], niveles: [] };
+                if (!cr.nombre) errores.push(`${o}: el ítem no tiene nombre.`);
+                else if (cr.nombre.length > IMP_RUB.maxNombre) errores.push(`${o}: el nombre supera ${IMP_RUB.maxNombre} caracteres.`);
+                if (hayPesos && cr.peso !== null && String(cr.peso).trim() !== '') {
+                    const w = numeroImportadoRubrica(cr.peso);
+                    if (Number.isNaN(w)) errores.push(`${o}, Peso: «${cr.peso}» no es un número.`);
+                    else if (w < 0 || w > 100) errores.push(`${o}, Peso: ${fmtNumImport(w)} está fuera de 0-100.`);
+                    else item.peso = w;
+                }
+                // Niveles
+                if (cr.niveles.length > IMP_RUB.maxNiveles) errores.push(`${o}: tiene ${cr.niveles.length} niveles. El máximo es ${IMP_RUB.maxNiveles}.`);
+                cr.niveles.slice(0, IMP_RUB.maxNiveles).forEach(nv => {
+                    const p = numeroImportadoRubrica(nv.puntos);
+                    if (p === null) errores.push(`${o}, ${nv.etiqueta}: faltan los puntos.`);
+                    else if (Number.isNaN(p)) errores.push(`${o}, ${nv.etiqueta} · puntos: «${nv.puntos}» no es un número.`);
+                    if (nv.descriptor.length > IMP_RUB.maxDesc) errores.push(`${o}, ${nv.etiqueta}: el descriptor supera ${IMP_RUB.maxDesc} caracteres.`);
+                    else if (!nv.descriptor) avisos.push(`${o}, ${nv.etiqueta}: descriptor vacío.`);
+                    item.niveles.push({ puntos: Number.isFinite(p) ? p : 0, desc: nv.descriptor.slice(0, IMP_RUB.maxDesc) });
+                });
+                const pts = item.niveles.map(n => n.puntos);
+                if (cr.niveles.length < 2) errores.push(`${o}: necesita al menos 2 niveles.`);
+                else if (pts.every(p => p === pts[0])) errores.push(`${o}: todos los niveles valen ${fmtNumImport(pts[0])}; el ítem no puede puntuar.`);
+                else if (cr.niveles.every(nv => Number.isFinite(numeroImportadoRubrica(nv.puntos))) && new Set(pts).size < pts.length) avisos.push(`${o}: hay niveles con los mismos puntos.`);
+                // Criterios y reparto
+                const vistos = new Set();
+                cr.criterios.forEach(c => {
+                    const clave = normalizarCodigoCriterio(c.codigo);
+                    if (!clave) return;
+                    if (clave.length > IMP_RUB.maxCodigo) { errores.push(`${o}: el código de criterio «${c.codigo.slice(0, 30)}…» es demasiado largo.`); return; }
+                    if (vistos.has(clave)) { errores.push(`${o}: el criterio ${c.codigo} aparece dos veces.`); return; }
+                    vistos.add(clave);
+                    let reparto = null;
+                    if (c.reparto !== null) {
+                        reparto = numeroImportadoRubrica(c.reparto);
+                        if (reparto === null || Number.isNaN(reparto) || reparto < 0) { errores.push(`${o}, Criterios: el reparto «${c.reparto}» de ${c.codigo} no es un número válido.`); reparto = null; }
+                    }
+                    const coincidencias = porCodigo.get(clave) || (porId.has(String(c.codigo).trim()) ? [porId.get(String(c.codigo).trim())] : []);
+                    let criterioId = null;
+                    if (coincidencias.length > 1) errores.push(`${o}: hay ${coincidencias.length} criterios con el código ${c.codigo} en la materia; no sé cuál es.`);
+                    else if (coincidencias.length === 1 && coincidencias[0].estado !== 'inactivo') criterioId = String(coincidencias[0].id);
+                    else {
+                        const d = desconocidos.get(clave) || { codigo: c.codigo, motivo: coincidencias.length ? 'está inactivo en esta materia' : 'no existe en esta materia', origenes: [] };
+                        d.origenes.push(o);
+                        desconocidos.set(clave, d);
+                    }
+                    item.criterios.push({ clave, codigo: c.codigo, criterioId, reparto });
+                });
+                const conReparto = item.criterios.filter(c => c.reparto !== null);
+                if (conReparto.length && conReparto.length < item.criterios.length) errores.push(`${o}: indica el reparto de todos los criterios o de ninguno.`);
+                else if (conReparto.length) {
+                    if (!hayPesos) errores.push(`${o}: hay reparto entre criterios pero ningún ítem tiene peso. Indica los pesos.`);
+                    else if (item.peso !== null) {
+                        const suma = conReparto.reduce((a, c) => a + c.reparto, 0);
+                        if (Math.abs(suma - item.peso) > TOLERANCIA_PESOS_RUBRICA) errores.push(`${o}: el reparto suma ${fmtNumImport(suma)} y el ítem pesa ${fmtNumImport(item.peso)}.`);
+                    }
+                }
+                if (!item.criterios.length) avisos.push(`${o}: no evalúa ningún criterio; contará en la nota de la actividad, pero no en ningún criterio.`);
+                items.push(item);
+            });
+            if (!hayPesos && crudos.length) {
+                const igual = 100 / crudos.length;
+                items.forEach(it => { it.peso = igual; });
+                avisos.push(`Sin pesos: se repartirá a partes iguales (${fmtNumImport(igual)} % cada ítem).`);
+            } else if (hayPesos && !errores.length) {
+                const total = items.reduce((a, it) => a + (it.peso || 0), 0);
+                if (Math.abs(total - 100) > TOLERANCIA_PESOS_RUBRICA) avisos.push(`Los pesos suman ${fmtNumImport(total)} %. ${total < 100 ? 'Faltan' : 'Sobran'} ${fmtNumImport(Math.abs(100 - total))} %. No podrás guardar hasta corregirlo (puedes usar «Repartir por igual»).`);
+            }
+            desconocidos.forEach(d => avisos.push(`El criterio ${d.codigo} ${d.motivo} (${d.origenes.join(', ').toLowerCase()}). Elige abajo con qué criterio emparejarlo o déjalo sin vincular.`));
+            return { items, errores, avisos, desconocidos };
+        }
+        // Ítems del modelo a partir del análisis. mapeo: clave de código desconocido -> id de criterio o '' (sin vincular).
+        function construirRubricaImportada(analisis, mapeo = {}) {
+            return analisis.items.map(it => {
+                const pesoItem = redondear2(it.peso || 0);
+                const vinculos = [];
+                let algunoDescartado = false;
+                it.criterios.forEach(c => {
+                    const id = c.criterioId || (mapeo[c.clave] ? String(mapeo[c.clave]) : '');
+                    if (!id) { if (c.reparto !== null) algunoDescartado = true; return; }
+                    const previo = vinculos.find(v => v.id === id);
+                    if (previo) { if (c.reparto !== null) previo.reparto = (previo.reparto || 0) + c.reparto; }
+                    else vinculos.push({ id, reparto: c.reparto });
+                });
+                const nuevo = {
+                    id: generarIdUnico('crit-rub'),
+                    nombre: it.nombre,
+                    peso: pesoItem,
+                    criteriosOficialesIds: vinculos.map(v => v.id),
+                    niveles: it.niveles.map(n => ({ puntos: n.puntos, desc: n.desc }))
+                };
+                if (vinculos.length && vinculos.every(v => v.reparto !== null)) {
+                    const suma = vinculos.reduce((a, v) => a + v.reparto, 0);
+                    // Si se quitó un criterio con reparto, el resto se reescala para seguir sumando el peso del ítem.
+                    const factor = algunoDescartado && suma > 0 ? pesoItem / suma : 1;
+                    const reparto = Object.create(null);
+                    vinculos.forEach(v => { reparto[v.id] = redondear2(v.reparto * factor); });
+                    nuevo.pesosCriterios = Object.assign({}, reparto);
+                }
+                return nuevo;
+            });
+        }
+        // Al reemplazar, conserva el id de los ítems cuyo nombre coincide con uno actual, para no perder la relación con las notas ya puestas.
+        function conservarIdsPorNombreRubrica(nuevos, actuales) {
+            const libres = new Map();
+            (actuales || []).forEach(it => {
+                const k = normalizarNombreItemRubrica(it.nombre);
+                if (k && !libres.has(k)) libres.set(k, String(it.id));
+            });
+            let conservados = 0;
+            nuevos.forEach(it => {
+                const k = normalizarNombreItemRubrica(it.nombre);
+                if (libres.has(k)) { it.id = libres.get(k); libres.delete(k); conservados++; }
+            });
+            return conservados;
+        }
+
+        // --- Interfaz ---
+        function abrirPanelImportarRubrica() {
+            const panel = document.getElementById('panel-importar-rubrica');
+            if (!panel) return;
+            const visible = !panel.classList.contains('hidden');
+            cancelarImportarRubrica();
+            if (!visible) panel.classList.remove('hidden');
+        }
+        function cancelarImportarRubrica() {
+            estadoImportRubrica = null;
+            const panel = document.getElementById('panel-importar-rubrica');
+            if (panel) panel.classList.add('hidden');
+            const input = document.getElementById('file-importar-rubrica');
+            if (input) input.value = '';
+            const prev = document.getElementById('preview-importar-rubrica');
+            if (prev) prev.innerHTML = '';
+            const btn = document.getElementById('btn-cargar-importar-rubrica');
+            if (btn) btn.disabled = true;
+        }
+        async function procesarArchivoImportarRubrica(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            const act = materiaEditorRubricaActual();
+            const errores = [];
+            let crudos = [];
+            const ext = (String(file.name).match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase() || '';
+            if (file.size > IMP_RUB.maxBytes) errores.push(`El archivo pesa ${fmtNumImport(file.size / 1048576)} MB. El máximo es 1 MB.`);
+            else if (['xlsx', 'xls', 'xlsm', 'ods'].includes(ext)) {
+                // Excel: se lee la primera hoja en el worker aislado (sin fórmulas ni HTML) y se trata igual que un CSV.
+                // Texto con formato (raw: false) para que «30 %» llegue como 30 y no como 0,3.
+                try {
+                    const bytes = new Uint8Array(await file.arrayBuffer());
+                    let bin = '';
+                    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+                    const matriz = await leerFilasExcelSeguro(bin, { header: 1, defval: '', blankrows: true, raw: false });
+                    crudos = itemsCrudosDesdeCsvRubrica(matriz.map((fila, i) => ({ linea: i + 1, celdas: (Array.isArray(fila) ? fila : []).map(v => v === null || v === undefined ? '' : String(v)) })), errores);
+                } catch (e) { errores.push(`No se pudo leer el archivo de Excel: ${e?.message || e}`); }
+            }
+            else if (!['csv', 'txt', 'json', 'tsv'].includes(ext)) errores.push('Formato no admitido. Sube un archivo .xlsx, .csv o .json (descarga la plantilla).');
+            else {
+                const buffer = await file.arrayBuffer();
+                const cab = new Uint8Array(buffer.slice(0, 4));
+                if (cab[0] === 0x50 && cab[1] === 0x4B) errores.push('Este archivo es un Excel con la extensión cambiada. Cámbiale la extensión a .xlsx o guárdalo desde Excel como «CSV UTF-8».');
+                else {
+                    const texto = decodificarTextoImportado(buffer);
+                    const esJson = ext === 'json' || /^\s*[\[{]/.test(texto);
+                    crudos = esJson ? itemsCrudosDesdeJsonRubrica(texto, errores) : itemsCrudosDesdeCsvRubrica(parsearCsvRubrica(texto), errores);
+                }
+            }
+            const criteriosMateria = (appState.criterios || []).filter(c => act && String(c.materiaId) === String(act.materiaId));
+            const analisis = errores.length ? { items: [], errores, avisos: [], desconocidos: new Map() } : analizarRubricaImportada(crudos, criteriosMateria);
+            estadoImportRubrica = { analisis, nombreArchivo: file.name };
+            renderPreviewImportarRubrica();
+        }
+        function renderPreviewImportarRubrica() {
+            const cont = document.getElementById('preview-importar-rubrica');
+            const btn = document.getElementById('btn-cargar-importar-rubrica');
+            if (!cont || !estadoImportRubrica) return;
+            const { analisis } = estadoImportRubrica;
+            const act = materiaEditorRubricaActual();
+            const activos = (appState.criterios || []).filter(c => act && String(c.materiaId) === String(act.materiaId) && c.estado !== 'inactivo');
+            const esc = escaparHtmlSeguro;
+            let html = '';
+            if (analisis.errores.length) {
+                html += `<div class="p-3 rounded-lg border border-rose-200 bg-rose-50 text-rose-900 text-xs space-y-1"><p class="font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i>No se puede importar. Corrige el archivo:</p><ul style="list-style:disc;margin-left:1.25rem">${analisis.errores.slice(0, 30).map(e => `<li>${esc(e)}</li>`).join('')}${analisis.errores.length > 30 ? `<li>… y ${analisis.errores.length - 30} errores más.</li>` : ''}</ul></div>`;
+            }
+            if (analisis.avisos.length) {
+                html += `<div class="p-3 rounded-lg border border-amber-200 bg-amber-50 text-amber-900 text-xs space-y-1"><p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Avisos (puedes importar y revisarlo en el editor):</p><ul style="list-style:disc;margin-left:1.25rem">${analisis.avisos.slice(0, 30).map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`;
+            }
+            if (!analisis.errores.length && analisis.desconocidos.size) {
+                const opciones = `<option value="">No vincular</option>` + activos.map(c => `<option value="${esc(c.id)}">${esc(c.codigo)}: ${esc(String(c.enunciado || '').slice(0, 60))}</option>`).join('');
+                html += `<div class="p-3 rounded-lg border border-slate-200 bg-white text-xs space-y-2"><p class="font-bold text-slate-700">Criterios no encontrados en esta materia</p>`;
+                analisis.desconocidos.forEach((d, clave) => {
+                    html += `<label class="flex flex-wrap items-center gap-2"><span class="font-mono font-bold text-amber-700 w-24 shrink-0">${esc(d.codigo)}</span><span class="text-slate-500">→</span><select data-imp-clave="${esc(clave)}" class="border border-slate-300 rounded p-1 text-xs max-w-sm">${opciones}</select></label>`;
+                });
+                html += `<p class="text-[11px] text-slate-500">Si un criterio con reparto queda sin vincular, el reparto del resto se reescala para seguir sumando el peso del ítem.</p></div>`;
+            }
+            if (!analisis.errores.length && analisis.items.length) {
+                const nombrePorId = new Map((appState.criterios || []).map(c => [String(c.id), c.codigo]));
+                html += `<div class="overflow-x-auto"><table class="w-full text-xs border border-slate-200 rounded-lg"><thead class="bg-slate-100 text-slate-600"><tr><th class="p-2 text-left">Ítem</th><th class="p-2 text-right">Peso</th><th class="p-2 text-left">Criterios</th><th class="p-2 text-left">Niveles (puntos)</th></tr></thead><tbody>`;
+                analisis.items.forEach(it => {
+                    const crits = it.criterios.map(c => {
+                        const txt = `${c.criterioId ? (nombrePorId.get(c.criterioId) || c.codigo) : c.codigo}${c.reparto !== null ? ` (${fmtNumImport(c.reparto)})` : ''}`;
+                        return `<span class="inline-block px-1.5 py-0.5 rounded mr-1 mb-1 font-mono ${c.criterioId ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${esc(txt)}</span>`;
+                    }).join('') || '<span class="text-slate-400">—</span>';
+                    html += `<tr class="border-t border-slate-200 align-top"><td class="p-2 font-semibold text-slate-800">${esc(it.nombre)}</td><td class="p-2 text-right whitespace-nowrap">${esc(fmtNumImport(it.peso))} %</td><td class="p-2">${crits}</td><td class="p-2 text-slate-600">${esc(it.niveles.map(n => fmtNumImport(n.puntos)).join(' / '))}</td></tr>`;
+                });
+                html += `</tbody></table></div>`;
+            }
+            cont.innerHTML = html;
+            if (btn) btn.disabled = !!analisis.errores.length || !analisis.items.length;
+        }
+        async function cargarImportacionRubricaEnEditor() {
+            if (!estadoImportRubrica || estadoImportRubrica.analisis.errores.length) return;
+            const act = materiaEditorRubricaActual();
+            if (!act) return;
+            const mapeo = Object.create(null);
+            document.querySelectorAll('#preview-importar-rubrica select[data-imp-clave]').forEach(sel => { mapeo[sel.getAttribute('data-imp-clave')] = sel.value; });
+            const nuevos = construirRubricaImportada(estadoImportRubrica.analisis, mapeo);
+            const anadir = document.getElementById('imp-rubrica-modo-anadir')?.checked;
+            const evaluadas = (appState.evaluaciones || []).filter(ev => String(ev.actividadId) === String(act.id) && evaluacionTieneNota(ev)).length;
+            if (!anadir && tempRubricaEditorState.length) {
+                const conservados = conservarIdsPorNombreRubrica(nuevos, tempRubricaEditorState);
+                if (evaluadas > 0) {
+                    const ok = await pedirConfirmacionApp('Reemplazar la rúbrica',
+                        `Esta actividad tiene ${evaluadas} ${evaluadas === 1 ? 'alumno corregido' : 'alumnos corregidos'}. Se conservan ${conservados} de ${nuevos.length} ítems porque se llaman igual que los actuales. Las evaluaciones con ítems que ya no existan se seguirán calculando con su copia de la rúbrica anterior. ¿Reemplazar?`,
+                        'Reemplazar', 'amber');
+                    if (!ok) return;
+                }
+                tempRubricaEditorState = nuevos;
+            } else {
+                tempRubricaEditorState = anadir ? [...tempRubricaEditorState, ...nuevos] : nuevos;
+            }
+            cancelarImportarRubrica();
+            rerenderEditorRubrica();
+            showToast(`${nuevos.length} ${nuevos.length === 1 ? 'ítem importado' : 'ítems importados'}. Revisa la rúbrica y pulsa «Guardar Rúbrica».`, 'success', 6000);
+        }
+
+        // --- Plantillas y exportación en el mismo formato ---
+        function celdaCsvRubrica(v, esTexto = true) {
+            let t = String(v ?? '');
+            if (esTexto && /^[=+\-@]/.test(t)) t = "'" + t; // que Excel no lo interprete como fórmula
+            return /[";\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+        }
+        function descargarTextoRubrica(contenido, nombre, tipo) {
+            const blob = new Blob([contenido], { type: tipo });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = nombre; a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        function nombreArchivoRubrica(prefijo, ext) {
+            const act = materiaEditorRubricaActual();
+            const base = String(act?.titulo || 'rubrica').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'rubrica';
+            return `${prefijo}_${base}.${ext}`;
+        }
+        // Formato común: [{nombre, peso, criterios:[{codigo, reparto|null}], niveles:[{puntos, descriptor}]}]
+        function rubricaEnFormatoIntercambio(items) {
+            const codigoPorId = new Map((appState.criterios || []).map(c => [String(c.id), String(c.codigo || c.id)]));
+            const pesos = pesosEfectivosRubrica(items);
+            return items.map(it => {
+                const peso = redondear2(pesos.get(String(it.id)) ?? 0);
+                const ids = obtenerCriteriosVinculadosRubrica(it);
+                const indicado = it.pesosCriterios && typeof it.pesosCriterios === 'object' ? it.pesosCriterios : null;
+                const repartoValido = indicado && ids.length && ids.every(id => numeroPesoRubrica(indicado[id]) !== null)
+                    && Math.abs(ids.reduce((a, id) => a + numeroPesoRubrica(indicado[id]), 0) - peso) <= TOLERANCIA_PESOS_RUBRICA;
+                return {
+                    nombre: String(it.nombre || ''),
+                    peso,
+                    criterios: ids.map(id => ({ codigo: codigoPorId.get(id) || id, reparto: repartoValido ? redondear2(numeroPesoRubrica(indicado[id])) : null })),
+                    niveles: (it.niveles || []).map(n => ({ puntos: parseFloat(n.puntos) || 0, descriptor: String(n.desc || '') }))
+                };
+            });
+        }
+        function csvDesdeFormatoIntercambio(items, comentarios = []) {
+            const maxNiveles = Math.max(4, ...items.map(it => it.niveles.length));
+            const cab = ['Ítem', 'Peso (%)', 'Criterios'];
+            for (let n = 1; n <= maxNiveles; n++) cab.push(`Nivel ${n} · puntos`, `Nivel ${n} · descriptor`);
+            const lineas = comentarios.map(c => celdaCsvRubrica('# ' + c, false));
+            lineas.push(cab.map(c => celdaCsvRubrica(c)).join(';'));
+            items.forEach(it => {
+                const fila = [celdaCsvRubrica(it.nombre), fmtNumImport(it.peso),
+                    celdaCsvRubrica(it.criterios.map(c => c.reparto !== null ? `${c.codigo} (${fmtNumImport(c.reparto)})` : c.codigo).join(', '))];
+                for (let n = 0; n < maxNiveles; n++) {
+                    const nv = it.niveles[n];
+                    fila.push(nv ? fmtNumImport(nv.puntos) : '', nv ? celdaCsvRubrica(nv.descriptor) : '');
+                }
+                lineas.push(fila.join(';'));
+            });
+            return '﻿' + lineas.join('\r\n') + '\r\n';
+        }
+        function jsonDesdeFormatoIntercambio(items, extra = {}) {
+            return JSON.stringify({ formato: 'edueval-rubrica', version: 1, ...extra, items }, null, 2);
+        }
+        function ejemploPlantillaRubrica() {
+            const act = materiaEditorRubricaActual();
+            const activos = (appState.criterios || []).filter(c => act && String(c.materiaId) === String(act.materiaId) && c.estado !== 'inactivo');
+            const c1 = activos[0]?.codigo || 'CODIGO.1', c2 = activos[1]?.codigo || activos[0]?.codigo || 'CODIGO.2';
+            const niveles = t => [
+                { puntos: 0, descriptor: `Insuficiente: ${t} no se realiza o tiene errores graves.` },
+                { puntos: 5, descriptor: `Suficiente: ${t} se realiza con errores que no impiden el resultado.` },
+                { puntos: 7.5, descriptor: `Notable: ${t} se realiza correctamente con algún detalle mejorable.` },
+                { puntos: 10, descriptor: `Excelente: ${t} se realiza de forma completa y precisa.` }
+            ];
+            const items = [
+                { nombre: 'Análisis del problema', peso: 30, criterios: c1 !== c2 ? [{ codigo: c1, reparto: 20 }, { codigo: c2, reparto: 10 }] : [{ codigo: c1, reparto: null }], niveles: niveles('el análisis') },
+                { nombre: 'Desarrollo de la tarea', peso: 50, criterios: [{ codigo: c2, reparto: null }], niveles: niveles('el desarrollo') },
+                { nombre: 'Presentación', peso: 20, criterios: [], niveles: niveles('la presentación') }
+            ];
+            return { items, activos };
+        }
+        // Libro de Excel con la hoja «Rúbrica» (la que se importa: siempre la primera) y, opcionalmente, instrucciones y criterios.
+        function descargarLibroRubricaXlsx(items, nombreArchivo, activos, conInstrucciones) {
+            if (typeof XLSX === 'undefined') return showToast('No se pudo generar el archivo: falta la librería de Excel.', 'error');
+            const maxNiveles = Math.max(4, ...items.map(it => it.niveles.length));
+            const cab = ['Ítem', 'Peso (%)', 'Criterios'];
+            for (let n = 1; n <= maxNiveles; n++) cab.push(`Nivel ${n} · puntos`, `Nivel ${n} · descriptor`);
+            const filas = [cab, ...items.map(it => {
+                const f = [it.nombre, it.peso, it.criterios.map(c => c.reparto !== null ? `${c.codigo} (${fmtNumImport(c.reparto)})` : c.codigo).join(', ')];
+                for (let n = 0; n < maxNiveles; n++) { const nv = it.niveles[n]; f.push(nv ? nv.puntos : '', nv ? nv.descriptor : ''); }
+                return f;
+            })];
+            const ws = XLSX.utils.aoa_to_sheet(filas); // los textos se guardan como texto: nunca se convierten en fórmulas
+            ws['!cols'] = [{ wch: 28 }, { wch: 9 }, { wch: 30 }, ...Array.from({ length: maxNiveles }, () => [{ wch: 8 }, { wch: 40 }]).flat()];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Rúbrica');
+            if (conInstrucciones) {
+                const ayuda = XLSX.utils.aoa_to_sheet([
+                    ['Cómo rellenar la hoja «Rúbrica» (es la única que se importa y debe ser la primera)'], [''],
+                    ['Ítem', 'Nombre del aspecto que se evalúa. Una fila por ítem.'],
+                    ['Peso (%)', 'Lo que vale el ítem en la nota de la actividad. Los ítems suman 100. Si dejas todos vacíos, se reparte por igual.'],
+                    ['Criterios', 'Códigos de la hoja «Criterios», separados por comas. Entre paréntesis, el reparto del peso del ítem entre sus criterios: DIG.4.1.1 (20), DIG.4.2.1 (10). Debe sumar el peso del ítem. Sin paréntesis, a partes iguales.'],
+                    ['Niveles', 'De 2 a 10 por ítem. Puedes añadir columnas «Nivel 5 · puntos» y «Nivel 5 · descriptor». El nivel más bajo equivale a 0 y el más alto a 10.'],
+                    ['Criterios inexistentes', 'Si un código no existe en la materia, al importar podrás emparejarlo con uno existente o dejarlo sin vincular.']
+                ]);
+                ayuda['!cols'] = [{ wch: 22 }, { wch: 110 }];
+                XLSX.utils.book_append_sheet(wb, ayuda, 'Instrucciones');
+            }
+            if (activos) {
+                const crit = XLSX.utils.aoa_to_sheet([['Código', 'Competencia', 'Enunciado'], ...activos.map(c => [String(c.codigo || ''), String(c.competencia || ''), String(c.enunciado || '')])]);
+                crit['!cols'] = [{ wch: 14 }, { wch: 30 }, { wch: 90 }];
+                XLSX.utils.book_append_sheet(wb, crit, 'Criterios');
+            }
+            XLSX.writeFile(wb, nombreArchivo);
+        }
+        function criteriosActivosEditorRubrica() {
+            const act = materiaEditorRubricaActual();
+            return (appState.criterios || []).filter(c => act && String(c.materiaId) === String(act.materiaId) && c.estado !== 'inactivo');
+        }
+        function descargarPlantillaRubrica(formato) {
+            const { items, activos } = ejemploPlantillaRubrica();
+            if (formato === 'xlsx') {
+                descargarLibroRubricaXlsx(items, 'plantilla_rubrica_edueval.xlsx', activos, true);
+                return showToast('Plantilla de Excel descargada. Rellena la hoja «Rúbrica» y súbela tal cual (.xlsx).', 'success', 6000);
+            }
+            if (formato === 'json') {
+                descargarTextoRubrica(jsonDesdeFormatoIntercambio(items, {
+                    ayuda: 'peso: % del ítem en la nota de la actividad (los ítems suman 100). criterios: código y, opcionalmente, reparto en puntos del total (suma el peso del ítem; sin reparto se divide a partes iguales). niveles: de 2 a 10, con puntos y descriptor.',
+                    criteriosDisponibles: activos.map(c => String(c.codigo || ''))
+                }), 'plantilla_rubrica_edueval.json', 'application/json;charset=utf-8');
+            } else {
+                descargarTextoRubrica(csvDesdeFormatoIntercambio(items, [
+                    'Plantilla de rúbrica para EduEval. Las líneas que empiezan por # se ignoran. Una fila por ítem.',
+                    'Peso (%): lo que vale el ítem en la nota de la actividad; los ítems suman 100. Si dejas todos vacíos, se reparte por igual.',
+                    'Criterios: códigos separados por comas. Entre paréntesis, el reparto del peso del ítem entre sus criterios (debe sumar el peso del ítem). Sin paréntesis: a partes iguales.',
+                    'Niveles: de 2 a 10; puedes añadir columnas «Nivel 5 · puntos» y «Nivel 5 · descriptor». El nivel más bajo equivale a 0 y el más alto a 10.',
+                    `Criterios de esta materia: ${activos.map(c => c.codigo).join(', ') || '(ninguno)'}`
+                ]), 'plantilla_rubrica_edueval.csv', 'text/csv;charset=utf-8');
+            }
+            showToast('Plantilla descargada. Si la editas en Excel, guárdala como «CSV UTF-8».', 'success', 6000);
+        }
+        function exportarRubricaFormatoImportacion(formato) {
+            const items = (tempRubricaEditorState || []).filter(it => Array.isArray(it.niveles) && it.niveles.length);
+            if (!items.length) return showToast('La rúbrica no tiene ítems que exportar.', 'error');
+            const datos = rubricaEnFormatoIntercambio(items);
+            if (formato === 'xlsx') descargarLibroRubricaXlsx(datos, nombreArchivoRubrica('rubrica', 'xlsx'), criteriosActivosEditorRubrica(), false);
+            else if (formato === 'json') descargarTextoRubrica(jsonDesdeFormatoIntercambio(datos), nombreArchivoRubrica('rubrica', 'json'), 'application/json;charset=utf-8');
+            else descargarTextoRubrica(csvDesdeFormatoIntercambio(datos), nombreArchivoRubrica('rubrica', 'csv'), 'text/csv;charset=utf-8');
+            showToast('Rúbrica exportada en formato de importación.', 'success');
+        }
+
+        // Rúbricas sin pesos: se proponen los equivalentes al cálculo anterior (proporcionales a los puntos); ítems nuevos sin peso: 0.
+        function prepararPesosEditorRubrica() {
+            if (!tempRubricaEditorState.length) return;
+            if (!rubricaTienePesos(tempRubricaEditorState)) {
+                const pesos = pesosEfectivosRubrica(tempRubricaEditorState);
+                const total = [...pesos.values()].reduce((a, b) => a + b, 0);
+                tempRubricaEditorState.forEach(it => { it.peso = total > 0 ? pesos.get(String(it.id)) : 100 / tempRubricaEditorState.length; });
+            } else {
+                tempRubricaEditorState.forEach(it => { if (numeroPesoRubrica(it.peso) === null) it.peso = 0; });
+            }
+        }
+        function updateTempRubricaPeso(idx, val) {
+            const n = numeroPesoRubrica(val);
+            tempRubricaEditorState[idx].peso = n === null ? 0 : Math.min(100, n);
+            rerenderEditorRubrica();
+        }
+        function updateTempRubricaPesoCriterio(idx, criterioId, val) {
+            const item = tempRubricaEditorState[idx];
+            const n = numeroPesoRubrica(val);
+            const reparto = (item.pesosCriterios && typeof item.pesosCriterios === 'object') ? { ...item.pesosCriterios } : {};
+            if (n === null) delete reparto[criterioId]; else reparto[criterioId] = n;
+            if (Object.keys(reparto).length) item.pesosCriterios = reparto; else delete item.pesosCriterios;
+            rerenderEditorRubrica();
+        }
+        function repartirPesosRubrica(modo) {
+            if (!tempRubricaEditorState.length) return;
+            if (modo === 'puntos') {
+                const sinPesos = tempRubricaEditorState.map(({ peso, ...resto }) => resto);
+                const pesos = pesosEfectivosRubrica(sinPesos);
+                const total = [...pesos.values()].reduce((a, b) => a + b, 0);
+                tempRubricaEditorState.forEach(it => { it.peso = total > 0 ? pesos.get(String(it.id)) : 100 / tempRubricaEditorState.length; });
+            } else {
+                tempRubricaEditorState.forEach(it => { it.peso = 100 / tempRubricaEditorState.length; });
+            }
+            tempRubricaEditorState.forEach(it => { delete it.pesosCriterios; });
+            rerenderEditorRubrica();
+        }
+        // Devuelve un texto de error o null. Limpia repartos de criterios que ya no aplican.
+        function validarPesosRubrica(rubrica) {
+            if (!Array.isArray(rubrica) || !rubrica.length) return null;
+            const fmt = n => String(redondear2(n)).replace('.', ',');
+            let total = 0;
+            for (let i = 0; i < rubrica.length; i++) {
+                const w = numeroPesoRubrica(rubrica[i].peso);
+                if (w === null || w > 100) return `El ítem #${i + 1} tiene un peso no válido (debe estar entre 0 y 100).`;
+                total += w;
+            }
+            if (Math.abs(total - 100) > TOLERANCIA_PESOS_RUBRICA) return `Los pesos de los ítems suman ${fmt(total)} %; deben sumar 100 %. Puedes usar «Repartir por igual».`;
+            for (let i = 0; i < rubrica.length; i++) {
+                const item = rubrica[i];
+                if (!item.pesosCriterios || typeof item.pesosCriterios !== 'object') { delete item.pesosCriterios; continue; }
+                const ids = obtenerCriteriosVinculadosRubrica(item);
+                const reparto = {};
+                ids.forEach(id => { const v = numeroPesoRubrica(item.pesosCriterios[id]); if (v !== null) reparto[id] = v; });
+                if (ids.length < 2 || !Object.keys(reparto).length) { delete item.pesosCriterios; continue; }
+                if (Object.keys(reparto).length !== ids.length) return `En el ítem #${i + 1}, rellena el reparto de todos sus criterios o deja todos vacíos.`;
+                const suma = Object.values(reparto).reduce((a, b) => a + b, 0);
+                if (Math.abs(suma - numeroPesoRubrica(item.peso)) > TOLERANCIA_PESOS_RUBRICA) return `En el ítem #${i + 1}, el reparto entre criterios suma ${fmt(suma)} y debe sumar ${fmt(numeroPesoRubrica(item.peso))} (o déjalo vacío para repartir a partes iguales).`;
+                item.pesosCriterios = reparto;
+            }
+            return null;
+        }
         function updateTempRubricaNivelDesc(cIdx, nIdx, val) { tempRubricaEditorState[cIdx].niveles[nIdx].desc = val; }
 
         // MOTOR DE CÁLCULO DE NOTAS LOMLOE
@@ -8078,6 +8758,75 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             return !contexto?.grupo || String(contexto.grupo) === String(alumno?.grupo || '');
         }
 
+        // ===== EduEval 2.26: pesos por ítem de rúbrica =====
+        // item.peso: peso del ítem en la nota de la actividad (0-100; los de una rúbrica suman 100).
+        // item.pesosCriterios: reparto opcional de ese peso entre sus criterios, en puntos del total de la actividad.
+        // Rúbricas sin pesos (anteriores a esta versión): cada ítem pesa según su rango de puntos, igual que el cálculo anterior.
+        const TOLERANCIA_PESOS_RUBRICA = 0.05;
+        function numeroPesoRubrica(valor) {
+            const n = typeof valor === 'number' ? valor : (typeof valor === 'string' && valor.trim() !== '' ? Number(valor.trim().replace(',', '.')) : NaN);
+            return Number.isFinite(n) && n >= 0 ? n : null;
+        }
+        function rangoItemRubrica(item) {
+            const pts = (item?.niveles || []).map(n => parseFloat(n.puntos) || 0);
+            return pts.length ? { min: Math.min(...pts), max: Math.max(...pts) } : null;
+        }
+        function rubricaTienePesos(rubrica) {
+            return Array.isArray(rubrica) && rubrica.some(item => numeroPesoRubrica(item?.peso) !== null);
+        }
+        // Peso efectivo (0-100) de cada ítem, por id.
+        function pesosEfectivosRubrica(rubrica) {
+            const lista = Array.isArray(rubrica) ? rubrica : [];
+            const pesos = new Map();
+            if (rubricaTienePesos(lista)) {
+                lista.forEach(item => pesos.set(String(item.id), numeroPesoRubrica(item.peso) ?? 0));
+                return pesos;
+            }
+            const rangos = lista.map(item => { const r = rangoItemRubrica(item); return r ? r.max - r.min : 0; });
+            const total = rangos.reduce((a, b) => a + b, 0);
+            lista.forEach((item, i) => pesos.set(String(item.id), total > 0 ? rangos[i] / total * 100 : 0));
+            return pesos;
+        }
+        // Reparto del peso de un ítem entre sus criterios: el indicado si está completo y suma el peso del ítem; si no, a partes iguales.
+        function repartoCriteriosItemRubrica(item, pesoItem) {
+            const ids = obtenerCriteriosVinculadosRubrica(item);
+            const reparto = {};
+            if (!ids.length) return reparto;
+            const indicado = item?.pesosCriterios && typeof item.pesosCriterios === 'object' && !Array.isArray(item.pesosCriterios) ? item.pesosCriterios : null;
+            if (indicado) {
+                const valores = ids.map(id => numeroPesoRubrica(indicado[id]));
+                if (valores.every(v => v !== null) && Math.abs(valores.reduce((a, b) => a + b, 0) - pesoItem) <= TOLERANCIA_PESOS_RUBRICA) {
+                    ids.forEach((id, i) => { reparto[id] = valores[i]; });
+                    return reparto;
+                }
+            }
+            ids.forEach(id => { reparto[id] = pesoItem / ids.length; });
+            return reparto;
+        }
+        // Nota 0-10 de un ítem: el nivel más bajo equivale a 0 y el más alto a 10.
+        function notaItemRubrica(item, valor) {
+            const r = rangoItemRubrica(item);
+            if (!r || !esPuntuacionEvaluada(valor)) return null;
+            const v = parseFloat(valor);
+            const n = r.max > r.min ? (v - r.min) / (r.max - r.min) * 10 : (v > 0 ? 10 : 0);
+            return Math.max(0, Math.min(10, n));
+        }
+        // Rúbrica con la que se calcula una evaluación: niveles y vínculos de su copia guardada y pesos de la rúbrica actual de la actividad.
+        // Los pesos actuales solo se aplican si todos los ítems de la copia siguen existiendo (por id); si no, se usa la copia tal cual.
+        function rubricaParaCalculo(ev, act) {
+            const actual = Array.isArray(act?.rubrica) ? act.rubrica : [];
+            const base = Array.isArray(ev?.rubricaSnapshot) ? ev.rubricaSnapshot : actual;
+            if (base === actual || !rubricaTienePesos(actual)) return base;
+            const porId = new Map(actual.map(item => [String(item.id), item]));
+            if (!base.every(item => porId.has(String(item.id)))) return base;
+            return base.map(item => {
+                const a = porId.get(String(item.id));
+                const copia = { ...item, peso: numeroPesoRubrica(a.peso) ?? 0 };
+                if (a.pesosCriterios && typeof a.pesosCriterios === 'object') copia.pesosCriterios = a.pesosCriterios; else delete copia.pesosCriterios;
+                return copia;
+            });
+        }
+
         function calcularRangoRubrica(rubrica) {
             let minTotal = 0;
             let maxTotal = 0;
@@ -8095,6 +8844,19 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             if (!Array.isArray(rubrica) || rubrica.length === 0) return null;
             const itemsEvaluados = rubrica.filter(item => esPuntuacionEvaluada(puntuacionesPorItem?.[item.id]));
             if (itemsEvaluados.length === 0) return null;
+            if (rubricaTienePesos(rubrica)) {
+                // Media ponderada por el peso de cada ítem, sobre los ítems evaluados (una corrección parcial no cuenta los demás como cero).
+                const pesos = pesosEfectivosRubrica(rubrica);
+                let sumaPesos = 0, sumaNotas = 0;
+                itemsEvaluados.forEach(item => {
+                    const nota = notaItemRubrica(item, puntuacionesPorItem[item.id]);
+                    if (nota === null) return;
+                    const w = pesos.get(String(item.id)) || 0;
+                    sumaPesos += w; sumaNotas += w * nota;
+                });
+                return sumaPesos > 0 ? Math.max(0, Math.min(10, redondear2(sumaNotas / sumaPesos))) : null;
+            }
+            // Rúbricas sin pesos: cálculo anterior (equivale a ponderar cada ítem por su rango de puntos).
             const { min, max } = calcularRangoRubrica(itemsEvaluados);
             let sumaObtenida = 0;
             itemsEvaluados.forEach(item => { sumaObtenida += parseFloat(puntuacionesPorItem[item.id]); });
@@ -8138,48 +8900,52 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                         if (!destino[cid]) destino[cid] = [];
                         // Evaluación ordinaria: cada ejercicio evaluado cuenta como una evidencia del criterio, igual que cada ítem de una rúbrica.
                         // Recuperación: se mantiene la nota del examen en ese criterio (el cálculo de la «mejor recuperación» no cambia).
-                        if (contexto.esRecuperacion) destino[cid].push(resultadoExamen.notasCriterio[cid]);
-                        else detalle.ejercicios.forEach(({ nota }) => destino[cid].push(nota));
+                        // Con los pesos por actividad (v2.26), el examen aporta una nota por criterio con un peso igual al porcentaje de
+                        // ejercicios evaluados que lo trabajan; dentro del examen se mantiene el cálculo anterior (media de sus ejercicios).
+                        if (contexto.esRecuperacion) destino[cid].push({ nota: resultadoExamen.notasCriterio[cid], peso: 100 });
+                        else {
+                            const notasEj = detalle.ejercicios.map(({ nota }) => nota);
+                            const pesoExamen = resultadoExamen.evaluados.length ? notasEj.length / resultadoExamen.evaluados.length * 100 : 0;
+                            if (notasEj.length) destino[cid].push({ nota: notasEj.reduce((a, b) => a + b, 0) / notasEj.length, peso: pesoExamen });
+                        }
                         if (!detalleEvidencias[cid]) detalleEvidencias[cid] = [];
                         detalle.ejercicios.forEach(({ejercicio,nota,obtenido,max}) => detalleEvidencias[cid].push({actividad:contexto.tituloActividad||act?.titulo||'Examen',item:String(ejercicio.enunciado||'Ejercicio').slice(0,100),puntuacion:obtenido,maximo:max,nota,recuperacion:contexto.esRecuperacion,grupo:contexto.grupo,trimestre:contexto.trimestre,materiaId:contexto.materiaId}));
                     });
                     return;
                 }
 
-                const rubricaEvaluada = Array.isArray(ev.rubricaSnapshot) ? ev.rubricaSnapshot : act?.rubrica;
+                const rubricaEvaluada = rubricaParaCalculo(ev, act);
                 if (!Array.isArray(rubricaEvaluada) || rubricaEvaluada.length === 0) return;
 
+                // Dentro de la actividad, la nota de cada criterio es la media de sus ítems ponderada por la parte del peso de cada ítem
+                // asignada a ese criterio. La actividad aporta esa nota con un peso igual a lo que vale el criterio en ella.
+                const pesosItems = pesosEfectivosRubrica(rubricaEvaluada);
+                const soloFinal = ev.notaSoloFinal && esPuntuacionEvaluada(ev.notaFinal);
+                const porCriterio = {};
                 rubricaEvaluada.forEach(item => {
-                    const criteriosIds = Array.isArray(item.criteriosOficialesIds)
-                        ? item.criteriosOficialesIds
-                        : (item.criterioOficialId ? [item.criterioOficialId] : []);
+                    const criteriosIds = obtenerCriteriosVinculadosRubrica(item);
                     if (criteriosIds.length === 0) return;
-
-                    const ptsNiveles = (item.niveles || []).map(n => parseFloat(n.puntos) || 0);
-                    if (ptsNiveles.length === 0) return;
-
-                    const minItem = Math.min(...ptsNiveles);
-                    const maxItem = Math.max(...ptsNiveles);
-                    const soloFinal = ev.notaSoloFinal && esPuntuacionEvaluada(ev.notaFinal);
-                    const puntuacionGuardada = soloFinal ? minItem + (Number(ev.notaFinal) / 10) * (maxItem - minItem) : ev.puntuaciones?.[item.id];
+                    const rango = rangoItemRubrica(item);
+                    if (!rango) return;
+                    const puntuacionGuardada = soloFinal ? rango.min + (Number(ev.notaFinal) / 10) * (rango.max - rango.min) : ev.puntuaciones?.[item.id];
                     if (!esPuntuacionEvaluada(puntuacionGuardada)) return;
                     const val = parseFloat(puntuacionGuardada);
-
-                    let notaItem = 0;
-                    if (maxItem > minItem) {
-                        notaItem = ((val - minItem) / (maxItem - minItem)) * 10;
-                    } else if (val > 0) {
-                        notaItem = 10;
-                    }
-                    notaItem = Math.max(0, Math.min(10, notaItem));
+                    const notaItem = notaItemRubrica(item, val);
+                    const reparto = repartoCriteriosItemRubrica(item, pesosItems.get(String(item.id)) || 0);
 
                     criteriosIds.forEach(cid => {
-                        if (!cid) return;
-                        if (!destino[cid]) destino[cid] = [];
-                        destino[cid].push(notaItem);
+                        const w = reparto[cid] || 0;
+                        if (!porCriterio[cid]) porCriterio[cid] = { suma: 0, peso: 0 };
+                        porCriterio[cid].suma += w * notaItem;
+                        porCriterio[cid].peso += w;
                         if (!detalleEvidencias[cid]) detalleEvidencias[cid] = [];
-                        detalleEvidencias[cid].push({ actividad: contexto.tituloActividad || act?.titulo || 'Actividad', item: item.nombre || 'Ítem de rúbrica', puntuacion: val, maximo: maxItem, nota: notaItem, recuperacion: contexto.esRecuperacion, grupo: contexto.grupo, trimestre: contexto.trimestre, materiaId: contexto.materiaId });
+                        detalleEvidencias[cid].push({ actividad: contexto.tituloActividad || act?.titulo || 'Actividad', item: item.nombre || 'Ítem de rúbrica', puntuacion: val, maximo: rango.max, nota: notaItem, peso: w, recuperacion: contexto.esRecuperacion, grupo: contexto.grupo, trimestre: contexto.trimestre, materiaId: contexto.materiaId });
                     });
+                });
+                Object.entries(porCriterio).forEach(([cid, d]) => {
+                    if (d.peso <= 0) return;
+                    if (!destino[cid]) destino[cid] = [];
+                    destino[cid].push({ nota: d.suma / d.peso, peso: d.peso });
                 });
             });
 
@@ -8192,11 +8958,13 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             todosCriteriosIds.forEach(cid => {
                 const listaOrd = acumuladoOrdinario[cid] || [];
                 const listaRec = acumuladoRecuperacion[cid] || [];
-                const mediaOrd = listaOrd.length > 0
-                    ? listaOrd.reduce((acc, n) => acc + n, 0) / listaOrd.length
+                // Entre actividades: media ponderada por lo que vale el criterio en cada una (v2.26).
+                const sumaPesosOrd = listaOrd.reduce((acc, e) => acc + e.peso, 0);
+                const mediaOrd = sumaPesosOrd > 0
+                    ? listaOrd.reduce((acc, e) => acc + e.nota * e.peso, 0) / sumaPesosOrd
                     : null;
                 const mejorRec = listaRec.length > 0
-                    ? Math.max(...listaRec)
+                    ? Math.max(...listaRec.map(e => e.nota))
                     : null;
 
                 let mediaFinal = mediaOrd;
@@ -8213,7 +8981,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     resultado[cid] = {
                         media: redondear2(mediaFinal),
                         mediaExacta: mediaFinal,
-                        evidencias: listaOrd.length + listaRec.length,
+                        evidencias: (detalleEvidencias[cid] || []).length,
                         recuperado,
                         recuperacionAplicada,
                         mediaOrdinaria: mediaOrd !== null ? redondear2(mediaOrd) : null,
@@ -8263,13 +9031,32 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const idx = (appState.actividades || []).findIndex(a => String(a.id) === String(actId));
             if (idx === -1) return;
 
+            prepararPesosEditorRubrica();
+            const errorPesos = validarPesosRubrica(tempRubricaEditorState);
+            if (errorPesos) { rerenderEditorRubrica(); return showToast(errorPesos, 'error', 9000); }
+
+            // Las notas ya guardadas de esta actividad se recalculan con los pesos nuevos (las puntuaciones no cambian).
+            const nuevaRubrica = JSON.parse(JSON.stringify(tempRubricaEditorState));
+            const actividadNueva = { ...appState.actividades[idx], rubrica: nuevaRubrica };
+            const recalculadas = (appState.evaluaciones || [])
+                .filter(ev => String(ev.actividadId) === String(actividadNueva.id) && !ev.notaSoloFinal && !Array.isArray(ev.examenSnapshot) && evaluacionTieneNota(ev))
+                .map(ev => {
+                    const evConCopia = Array.isArray(ev.rubricaSnapshot) ? ev : { ...ev, rubricaSnapshot: appState.actividades[idx].rubrica };
+                    return [ev, calcularNotaActividad(rubricaParaCalculo(evConCopia, actividadNueva), ev.puntuaciones)];
+                })
+                .filter(([ev, nota]) => nota !== null && Math.abs(nota - Number(ev.notaFinal)) > 0.004);
+            if (recalculadas.length && !await registrarPuntoRestauracion('Antes de cambiar los pesos de la rúbrica', true)) {
+                return showToast('No se pudo guardar el punto de restauración. No se ha cambiado la rúbrica.', 'error');
+            }
+
             conservarRubricaEnEvaluaciones(appState.actividades[idx]);
-            appState.actividades[idx].rubrica = JSON.parse(JSON.stringify(tempRubricaEditorState));
+            appState.actividades[idx].rubrica = nuevaRubrica;
+            recalculadas.forEach(([ev, nota]) => { ev.notaFinal = nota; });
             if (!await saveState()) return;
             closeModals();
             renderActividades();
             populateOcrDropdowns();
-            showToast("Rúbrica guardada correctamente", "success");
+            showToast(recalculadas.length ? `Rúbrica guardada. Se han recalculado ${recalculadas.length} nota(s) de esta actividad con los nuevos pesos (hay un punto de restauración previo).` : "Rúbrica guardada correctamente", "success", recalculadas.length ? 9000 : 3000);
         }
 
         async function eliminarRubricaCompleta() {
@@ -9281,7 +10068,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 const desgloseCompetencias = calcularDesgloseCompetenciasLOMLOE(criteriosMat, notasCrit);
                 const mediaFinal = desgloseCompetencias.mediaFinal;
                 const desgloseCompetenciasHtml = desgloseCompetencias.competencias.length > 0
-                    ? `<div class="border rounded-xl overflow-hidden"><table class="w-full text-left text-xs"><thead class="bg-slate-100 border-b text-slate-600 font-semibold"><tr><th class="p-2.5">Competencia específica</th><th class="p-2.5">Criterios y evidencias</th><th class="p-2.5 text-right">Media competencia</th></tr></thead><tbody class="divide-y">${desgloseCompetencias.competencias.map(comp => `<tr><td class="p-2.5 align-top font-semibold text-slate-800">${escaparHtmlSeguro(comp.nombre)}<div class="text-[10px] font-normal text-slate-500 mt-1">${comp.ponderada ? `Solo criterios con peso positivo · suma ${comp.sumaPesos}%` : 'Criterios con el mismo peso'}</div></td><td class="p-2.5"><div class="space-y-2">${comp.criterios.map(({ criterio, info }) => `<div class="border-l-2 border-slate-200 pl-2"><div class="flex flex-wrap justify-between gap-x-3"><span><strong class="font-mono">${escaparHtmlSeguro(criterio.codigo)}</strong> · ${info.media.toFixed(2)}/10 · peso ${comp.ponderada ? (parseFloat(criterio.peso) > 0 ? criterio.peso + '%' : 'sin peso; no pondera') : 'igual'}</span><span class="text-slate-500">${info.evidencias} evid.</span></div>${info.detalleEvidencias?.length ? `<div class="text-[10px] text-slate-500">${info.detalleEvidencias.map(ev => `${escaparHtmlSeguro(ev.actividad)} / ${escaparHtmlSeguro(ev.item)}: ${ev.puntuacion}/${ev.maximo} puntos → ${ev.nota.toFixed(2)}/10${ev.recuperacion ? ' (recuperación)' : ''}${ev.trimestre ? ` · ${ev.trimestre}ª Ev` : ''}${ev.grupo ? ` · Grupo ${escaparHtmlSeguro(ev.grupo)}` : ''}`).join(' · ')}</div>` : ''}${info.mediaOrdinaria !== null || info.mejorRecuperacion !== null ? `<div class="text-[10px] ${info.recuperacionAplicada ? 'text-emerald-700' : 'text-slate-500'}">Ordinaria: ${info.mediaOrdinaria !== null ? info.mediaOrdinaria.toFixed(2) : 'sin evidencias'} · Mejor recuperación: ${info.mejorRecuperacion !== null ? info.mejorRecuperacion.toFixed(2) : 'sin evidencia'} · ${info.recuperacionAplicada ? 'se aplica la recuperación' : 'se mantiene la nota ordinaria'}</div>` : ''}</div>`).join('')}</div></td><td class="p-2.5 text-right align-top font-extrabold">${comp.media.toFixed(2)}</td></tr>`).join('')}</tbody><tfoot class="bg-brand-50 border-t"><tr><td colspan="2" class="p-2.5 font-semibold">Media final: promedio simple de ${desgloseCompetencias.competencias.length} competencia(s) evaluada(s)</td><td class="p-2.5 text-right font-extrabold text-brand-700">${desgloseCompetencias.mediaFinal.toFixed(2)} / 10</td></tr></tfoot></table></div>`
+                    ? `<div class="border rounded-xl overflow-hidden"><table class="w-full text-left text-xs"><thead class="bg-slate-100 border-b text-slate-600 font-semibold"><tr><th class="p-2.5">Competencia específica</th><th class="p-2.5">Criterios y evidencias</th><th class="p-2.5 text-right">Media competencia</th></tr></thead><tbody class="divide-y">${desgloseCompetencias.competencias.map(comp => `<tr><td class="p-2.5 align-top font-semibold text-slate-800">${escaparHtmlSeguro(comp.nombre)}<div class="text-[10px] font-normal text-slate-500 mt-1">${comp.ponderada ? `Solo criterios con peso positivo · suma ${comp.sumaPesos}%` : 'Criterios con el mismo peso'}</div></td><td class="p-2.5"><div class="space-y-2">${comp.criterios.map(({ criterio, info }) => `<div class="border-l-2 border-slate-200 pl-2"><div class="flex flex-wrap justify-between gap-x-3"><span><strong class="font-mono">${escaparHtmlSeguro(criterio.codigo)}</strong> · ${info.media.toFixed(2)}/10 · peso ${comp.ponderada ? (parseFloat(criterio.peso) > 0 ? criterio.peso + '%' : 'sin peso; no pondera') : 'igual'}</span><span class="text-slate-500">${info.evidencias} evid.</span></div>${info.detalleEvidencias?.length ? `<div class="text-[10px] text-slate-500">${info.detalleEvidencias.map(ev => `${escaparHtmlSeguro(ev.actividad)} / ${escaparHtmlSeguro(ev.item)}: ${ev.puntuacion}/${ev.maximo} puntos → ${ev.nota.toFixed(2)}/10${typeof ev.peso === 'number' ? ` (peso ${escaparHtmlSeguro(String(redondear2(ev.peso)).replace('.', ','))})` : ''}${ev.recuperacion ? ' (recuperación)' : ''}${ev.trimestre ? ` · ${ev.trimestre}ª Ev` : ''}${ev.grupo ? ` · Grupo ${escaparHtmlSeguro(ev.grupo)}` : ''}`).join(' · ')}</div>` : ''}${info.mediaOrdinaria !== null || info.mejorRecuperacion !== null ? `<div class="text-[10px] ${info.recuperacionAplicada ? 'text-emerald-700' : 'text-slate-500'}">Ordinaria: ${info.mediaOrdinaria !== null ? info.mediaOrdinaria.toFixed(2) : 'sin evidencias'} · Mejor recuperación: ${info.mejorRecuperacion !== null ? info.mejorRecuperacion.toFixed(2) : 'sin evidencia'} · ${info.recuperacionAplicada ? 'se aplica la recuperación' : 'se mantiene la nota ordinaria'}</div>` : ''}</div>`).join('')}</div></td><td class="p-2.5 text-right align-top font-extrabold">${comp.media.toFixed(2)}</td></tr>`).join('')}</tbody><tfoot class="bg-brand-50 border-t"><tr><td colspan="2" class="p-2.5 font-semibold">Media final: promedio simple de ${desgloseCompetencias.competencias.length} competencia(s) evaluada(s)</td><td class="p-2.5 text-right font-extrabold text-brand-700">${desgloseCompetencias.mediaFinal.toFixed(2)} / 10</td></tr></tfoot></table></div>`
                     : `<p class="text-xs text-slate-500 py-3">No hay competencias con criterios evaluados en este periodo.</p>`;
                 const notaActa = mediaFinal !== null ? Math.max(1, Math.min(10, Math.round(mediaFinal))) : null;
 
@@ -9434,7 +10221,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                                 ${actividadesInformeAlumno.map(act => {
                                     const ev = (appState.evaluaciones || []).find(e => String(e.actividadId) === String(act.id) && String(e.alumnoId) === String(aluId));
                                     const contextoActividadAlumno = ev ? obtenerContextoAcademicoEvaluacion(ev, act) : null;
-                                    const rubricaEvaluada = Array.isArray(ev?.rubricaSnapshot) ? ev.rubricaSnapshot : act.rubrica;
+                                    const rubricaEvaluada = ev ? rubricaParaCalculo(ev, act) : act.rubrica;
+                                    const pesosItemsInforme = pesosEfectivosRubrica(rubricaEvaluada);
                                     const estadoActividadAlumno = obtenerEstadoEvaluacion(ev, rubricaEvaluada);
                                     const puntuacionesExamenInforme = ev?.examenSnapshot ? normalizarPuntuacionesExamenSobre10(ev.examenSnapshot, ev.puntuacionesEjercicios || {}, ev.escalaPuntuacionEjercicios === 10) : {};
                                     const itemsHtml = (ev && Array.isArray(ev.examenSnapshot))
@@ -9446,7 +10234,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                                                 const maxPt = Math.max(...(it.niveles || []).map(n => parseFloat(n.puntos) || 0), 0);
                                                 const niv = (it.niveles || []).find(n => (parseFloat(n.puntos) || 0) === pt);
                                                 return `<div class="flex justify-between items-start gap-2 text-[11px] text-slate-600">
-                                                    <span>• <strong>${escaparHtmlSeguro(it.nombre)}</strong>${niv?.desc ? `: <span class="text-slate-400">${escaparHtmlSeguro(niv.desc)}</span>` : ''}</span>
+                                                    <span>• <strong>${escaparHtmlSeguro(it.nombre)}</strong> <span class="text-slate-400">(${escaparHtmlSeguro(String(redondear2(pesosItemsInforme.get(String(it.id)) || 0)).replace('.', ','))} %)</span>${niv?.desc ? `: <span class="text-slate-400">${escaparHtmlSeguro(niv.desc)}</span>` : ''}</span>
                                                     <span class="font-mono font-bold whitespace-nowrap text-slate-700">${isNaN(pt) ? 'Sin evaluar' : pt + '/' + maxPt}</span>
                                                 </div>`;
                                             }).join('')}
@@ -10255,6 +11043,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                         idsRubrica.add(itemId);
                     }
                     if (item.criteriosOficialesIds !== undefined && !Array.isArray(item.criteriosOficialesIds)) return { valido: false, motivo: 'Un vínculo de criterios de rúbrica no tiene formato de lista.' };
+                    if (item.peso !== undefined && (typeof item.peso !== 'number' || !Number.isFinite(item.peso) || item.peso < 0 || item.peso > 100)) return { valido: false, motivo: 'Un ítem de rúbrica tiene un peso no válido (debe estar entre 0 y 100).' };
+                    if (item.pesosCriterios !== undefined && (!item.pesosCriterios || typeof item.pesosCriterios !== 'object' || Array.isArray(item.pesosCriterios) || Object.values(item.pesosCriterios).some(v => typeof v !== 'number' || !Number.isFinite(v) || v < 0))) return { valido: false, motivo: 'Un ítem de rúbrica tiene un reparto de pesos entre criterios no válido.' };
                     const vinculados = Array.isArray(item.criteriosOficialesIds) ? item.criteriosOficialesIds : (item.criterioOficialId ? [item.criterioOficialId] : []);
                     for (const criterioId of vinculados) {
                         const criterio = criteriosPorId.get(String(criterioId));
@@ -10306,7 +11096,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.24', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.29', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
