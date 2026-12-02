@@ -4,7 +4,7 @@ EduEval Local - Licencias de componentes de terceros
 EduEval Local incluye los siguientes componentes de terceros, que se distribuyen
 con sus propias licencias. Se reproducen aqui sus avisos y textos.
 
-1) SheetJS Community Edition 0.18.5 (xlsx.js, con tablas de codificacion cptable)
+1) SheetJS Community Edition 0.20.3 (xlsx.js, con tablas de codificacion cptable)
    (C) 2013-present SheetJS LLC - https://sheetjs.com
    Licencia: Apache License 2.0
    Uso: lectura y creacion de archivos Excel y CSV.
