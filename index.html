@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-TJmhxsiup73G2KM1bmM+ABxs+144kUxnlzloGfnXzBY='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-LtuAbhC2FYAuVeb+El4i1XCdUW2hsTM0uwcmx2FtIYI='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -323,7 +323,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.29 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.31 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -514,6 +514,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                         </button>
                         <button data-onclick="openModalImportarAlumnos()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow">
                             <i class="fa-solid fa-file-excel mr-1.5"></i> Importar Excel / CSV
+                        </button>
+                        <button data-onclick="openModalImportarSeneca()" title="Vincula tu alumnado con Séneca usando el archivo que descarga la extensión EduEval-Séneca" class="bg-sky-600 hover:bg-sky-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow">
+                            <i class="fa-solid fa-link mr-1.5"></i> Importar de Séneca
                         </button>
                     </div>
                 </div>
@@ -1291,6 +1294,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li>Elige la <strong>materia</strong> a la que se asigna y pulsa <strong>Completar Importación</strong>.</li>
 </ol>
 <p>Si un alumno ya existe en esa materia (mismo email, o mismo nombre y apellidos), sus datos se actualizan en lugar de duplicarse. Si das clase de varias materias al mismo grupo, repite la importación eligiendo cada materia.</p></div></details>
+                        <details class="ay-item" id="ay-q-3-5" data-kw="seneca vincular vinculo identificador emparejar extension cuaderno alumna alumnado alumno importar"><summary>¿Cómo vinculo mi alumnado con Séneca?</summary><div class="ay-resp"><ol>
+<li>En el Cuaderno de Séneca, con la extensión EduEval-Séneca, descarga el archivo de alumnado de la clase.</li>
+<li>En <strong>Gestión Alumnado</strong> pulsa <strong>Importar de Séneca</strong>, elige ese archivo y la materia de EduEval.</li>
+<li>Revisa la tabla: <em>Exacto</em> (mismo nombre), <em>Probable</em> (nombre parecido: compruébalo), <em>Ambiguo</em> (elige tú a quién corresponde) y <em>Nuevo</em> (no está en EduEval: puedes crearlo). Marca <strong>Confirmar</strong> en las filas que quieras guardar; las que dejes sin marcar no se guardan.</li>
+<li>Pulsa <strong>Guardar</strong>. A partir de entonces cada alumno se reconoce por su identificador de Séneca, no por el nombre.</li>
+</ol>
+<p>No se borra ni se renombra a nadie. Si alguien de EduEval no aparece en el archivo, solo se avisa. En la ficha de cada alumno puedes <strong>Quitar vínculo</strong>.</p>
+<p class="ay-aviso">El archivo contiene nombres de tu alumnado: bórralo después de importarlo y no lo subas a la nube. Si viene del entorno de pruebas de Séneca, EduEval lo avisa: esos identificadores no sirven para el Séneca real.</p></div></details>
                         <details class="ay-item" id="ay-q-3-2" data-kw="alumna alumnado alumno backup borrar calificacion calificaciones copia discente eliminar estudiante estudiantes nota notas puntuacion quitar respaldo seguridad suprimir"><summary>¿Puedo filtrar y ordenar el alumnado?</summary><div class="ay-resp"><p>Sí. Usa los filtros de materia y de grupo, y pulsa las cabeceras «Apellidos, Nombre» o «Grupo» para ordenar. Desde cada fila puedes <strong>Editar</strong> o <strong>Borrar</strong> al alumno.</p>
 <p class="ay-aviso">Al borrar un alumno se pierden también sus calificaciones. Haz una copia de seguridad antes si tienes dudas.</p></div></details>
                         <details class="ay-item" id="ay-q-3-3" data-kw="alumna alumnado alumno discente estudiante estudiantes"><summary>¿Es importante el correo del alumno?</summary><div class="ay-resp"><p>Es opcional, pero muy útil: las importaciones de Moodle y de Classroom identifican al alumnado primero por correo y, si no coincide, por nombre y apellidos. Si los correos de tu archivo coinciden con los de EduEval, la importación es más fiable.</p></div></details>
@@ -1765,6 +1776,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                     <label for="alum-portfolio" class="block text-xs font-semibold text-slate-600 mb-1">URL Portfolio (Google Sites) <span class="text-slate-400 font-normal">(opcional)</span></label>
                     <input type="url" id="alum-portfolio" placeholder="https://sites.google.com/view/..." class="w-full border border-slate-300 rounded-lg p-2 text-sm">
                 </div>
+                <div id="alum-seneca-info" class="hidden bg-sky-50 border border-sky-200 rounded-lg p-2 text-xs text-sky-900 flex justify-between items-center gap-2">
+                    <span id="alum-seneca-texto"></span>
+                    <button type="button" data-onclick="quitarVinculoSenecaAlumno()" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap">Quitar vínculo</button>
+                </div>
             </div>
             <div class="flex justify-end space-x-2 pt-3 border-t">
                 <button data-onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
@@ -1897,7 +1912,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.29 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.31 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -2461,6 +2476,43 @@ SOFTWARE.</pre></details>
             <div class="flex justify-end space-x-2 pt-3 border-t">
                 <button data-onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
                 <button data-onclick="ejecutarImportacionAlumnos()" id="btn-importar-excel" disabled class="px-4 py-2 text-xs font-semibold bg-emerald-600 disabled:bg-slate-300 text-white rounded-lg hover:bg-emerald-700">Completar Importación</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL IMPORTAR ALUMNADO DE SÉNECA (archivo de la extensión EduEval-Séneca) -->
+    <div id="modal-importar-seneca" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-4xl p-6 space-y-4 max-h-[92vh] flex flex-col">
+            <div class="flex justify-between items-start border-b pb-3">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Importar alumnado de Séneca</h3>
+                    <p class="text-xs text-slate-500">Empareja el alumnado de una clase de Séneca con el de una materia de EduEval y guarda su identificador de Séneca. Nada se guarda hasta que pulses «Guardar».</p>
+                </div>
+                <button type="button" data-onclick="closeModals()" aria-label="Cerrar" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                    <label for="file-importar-seneca" class="block font-semibold mb-1">Archivo de la extensión (.json)</label>
+                    <input type="file" id="file-importar-seneca" accept=".json,application/json" class="w-full border border-slate-300 rounded-lg p-2 text-xs" data-onchange="leerArchivoSeneca(event)">
+                </div>
+                <div>
+                    <label for="seneca-materia" class="block font-semibold mb-1">Materia de EduEval</label>
+                    <select id="seneca-materia" class="w-full border border-slate-300 rounded-lg p-2 text-xs" data-onchange="analizarImportacionSeneca()"></select>
+                </div>
+            </div>
+            <div id="seneca-resumen" class="space-y-2 text-xs"></div>
+            <div id="seneca-acciones" class="hidden flex flex-wrap gap-2 text-xs">
+                <button type="button" data-onclick="confirmarFilasSeneca('exacto')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50">Confirmar todos los exactos</button>
+                <button type="button" data-onclick="confirmarFilasSeneca('nuevo')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50">Crear todos los nuevos</button>
+            </div>
+            <div id="seneca-tabla" class="overflow-y-auto flex-1 border border-slate-200 rounded-lg hidden"></div>
+            <div id="seneca-ausentes" class="text-xs"></div>
+            <div class="flex justify-between items-center gap-2 pt-3 border-t">
+                <p id="seneca-contador" class="text-xs text-slate-600"></p>
+                <div class="flex gap-2">
+                    <button type="button" data-onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
+                    <button type="button" id="btn-guardar-seneca" disabled data-onclick="guardarImportacionSeneca()" class="px-4 py-2 text-xs font-semibold bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white rounded-lg">Guardar</button>
+                </div>
             </div>
         </div>
     </div>
@@ -5816,7 +5868,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.29', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.31', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -6599,6 +6651,7 @@ SOFTWARE.</pre></details>
                 'act-materia',
                 'examen-materia',
                 'col-map-materia',
+                'seneca-materia',
                 'filtro-alumno-materia'
             ];
 
@@ -9757,7 +9810,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                         <td class="py-3 px-4 text-xs"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">${escaparHtmlSeguro(al.grupo || '-')}</span></td>
                         <td class="py-3 px-4 font-mono text-xs text-slate-600">${escaparHtmlSeguro(al.email || '-')}</td>
                         <td class="py-3 px-4">${portfolioCell}</td>
-                        <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Activo</span></td>
+                        <td class="py-3 px-4 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Activo</span>${al.seneca && al.seneca.alumnoId ? ` <span title="${escaparHtmlSeguro(textoVinculoSeneca(al.seneca))}" class="px-2 py-0.5 rounded-full text-xs font-semibold ${al.seneca.entorno === 'produccion' ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800'}"><i class="fa-solid fa-link mr-1"></i>Séneca${al.seneca.entorno === 'produccion' ? '' : ' (pruebas)'}</span>` : ''}</td>
                         <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
                             <button data-action="editar-alumno" data-id="${escaparHtmlSeguro(safeId)}" type="button" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100 transition">
                                 <i class="fa-solid fa-pen mr-1 pointer-events-none"></i> Editar
@@ -9781,6 +9834,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             document.getElementById('alum-grupo').value = '';
             document.getElementById('alum-email').value = '';
             document.getElementById('alum-portfolio').value = '';
+            mostrarVinculoSenecaEnFicha(null);
             document.getElementById('modal-alumno').classList.remove('hidden');
         }
 
@@ -9796,6 +9850,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             document.getElementById('alum-materia').value = al.materiaId || '';
             document.getElementById('alum-email').value = al.email || '';
             document.getElementById('alum-portfolio').value = al.portfolioUrl || '';
+            mostrarVinculoSenecaEnFicha(al);
         }
 
         async function guardarAlumno() {
@@ -9990,6 +10045,372 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             closeModals();
             updateAllViews();
             showToast(`Importación completada: ${nuevos} nuevos, ${actualizados} actualizados` + (homonimos ? `. Atención: ${homonimos} fila(s) con nombre repetido en el archivo se han tratado como personas distintas; revisa que sea correcto.` : ''), homonimos ? "info" : "success", homonimos ? 12000 : undefined);
+        }
+
+        // ===== IMPORTAR ALUMNADO DE SÉNECA (archivo de la extensión EduEval-Séneca) =====
+        // Cada fila del archivo trae el identificador de Séneca del alumno (estable entre cursos), su matrícula del curso,
+        // nombre, apellidos y unidad. Se empareja con el alumnado de UNA materia y solo se guarda lo que el docente confirma.
+        // Campo opcional en el alumno: seneca = { alumnoId, matricula, grupoId, unidad, curso, entorno, vinculado }.
+        const FORMATO_SENECA_ALUMNADO = 'edueval-seneca-alumnado';
+        let estadoImportSeneca = null;
+
+        function normalizarNombreSeneca(txt) {
+            return normalizarClaveTexto(String(txt || '').replace(/[-‐-―.,;:'’`´"_()]/g, ' '));
+        }
+        function claveNombreSeneca(apellidos, nombre) { return normalizarNombreSeneca(`${apellidos || ''} ${nombre || ''}`); }
+        function _tokensSeneca(t) { return normalizarNombreSeneca(t).split(' ').filter(Boolean); }
+        // true si todas las palabras de a están en b y b tiene alguna más
+        function _esSubconjuntoTokens(a, b) {
+            if (!a.length || a.length >= b.length) return false;
+            const resto = [...b];
+            return a.every(x => { const i = resto.indexOf(x); if (i < 0) return false; resto.splice(i, 1); return true; });
+        }
+        // true si a y b difieren como mucho en una letra (cambiada, de más o de menos)
+        function _difierenEnUnaLetra(a, b) {
+            if (a === b) return true;
+            if (Math.abs(a.length - b.length) > 1) return false;
+            let i = 0, j = 0, dif = 0;
+            while (i < a.length && j < b.length) {
+                if (a[i] === b[j]) { i++; j++; continue; }
+                if (++dif > 1) return false;
+                if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+            }
+            return dif + (a.length - i) + (b.length - j) <= 1;
+        }
+        // Devuelve el motivo del parecido o '' si no se parecen lo suficiente
+        function nombresParecidosSeneca(s, al) {
+            const apS = _tokensSeneca(s.apellidos), noS = _tokensSeneca(s.nombre);
+            const apA = _tokensSeneca(al.apellidos), noA = _tokensSeneca(al.nombre);
+            const todosS = [...apS, ...noS].sort().join(' '), todosA = [...apA, ...noA].sort().join(' ');
+            if (todosS && todosS === todosA) return 'las mismas palabras en otro orden';
+            const igual = (x, y) => x.length > 0 && x.join(' ') === y.join(' ');
+            if (igual(apS, apA) && (_esSubconjuntoTokens(noS, noA) || _esSubconjuntoTokens(noA, noS))) return 'nombre compuesto incompleto';
+            if (igual(noS, noA) && (_esSubconjuntoTokens(apS, apA) || _esSubconjuntoTokens(apA, apS))) return 'falta un apellido';
+            const kS = claveNombreSeneca(s.apellidos, s.nombre).replace(/ /g, ''), kA = claveNombreSeneca(al.apellidos, al.nombre).replace(/ /g, '');
+            if (kS.length >= 8 && _difierenEnUnaLetra(kS, kA)) return 'una letra distinta';
+            return '';
+        }
+
+        function validarArchivoSeneca(datos) {
+            if (!datos || typeof datos !== 'object' || Array.isArray(datos)) return { errores: ['El archivo no tiene el formato esperado.'] };
+            if (datos.formato !== FORMATO_SENECA_ALUMNADO) return { errores: ['Este archivo no es un listado de alumnado de Séneca generado por la extensión EduEval-Séneca.'] };
+            if (datos.version !== 1) return { errores: ['Esta versión del archivo no es compatible con esta versión de EduEval.'] };
+            if (!Array.isArray(datos.alumnado) || datos.alumnado.length === 0) return { errores: ['El archivo no contiene alumnado.'] };
+            if (datos.alumnado.length > 1000) return { errores: ['El archivo tiene demasiadas filas para ser una clase.'] };
+            const txt = (v, max) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : (typeof v === 'number' && Number.isFinite(v) ? String(v) : '');
+            const errores = [], vistos = new Set(), alumnado = [];
+            datos.alumnado.forEach((f, i) => {
+                const n = i + 1;
+                if (!f || typeof f !== 'object' || Array.isArray(f)) return errores.push(`Fila ${n}: no es válida.`);
+                const alumnoId = txt(f.alumnoId, 20), nombre = txt(f.nombre, 120), apellidos = txt(f.apellidos, 160);
+                if (!/^\d{1,15}$/.test(alumnoId)) return errores.push(`Fila ${n}: falta el identificador de Séneca o no es un número.`);
+                if (!nombre && !apellidos) return errores.push(`Fila ${n}: falta el nombre.`);
+                if (vistos.has(alumnoId)) return errores.push(`Fila ${n}: el identificador de Séneca está repetido en el archivo.`);
+                vistos.add(alumnoId);
+                const matricula = txt(f.matricula, 20);
+                alumnado.push({ alumnoId, matricula: /^\d{1,15}$/.test(matricula) ? matricula : '', nombre, apellidos, unidad: txt(f.unidad, 60) });
+            });
+            const g = datos.grupo && typeof datos.grupo === 'object' && !Array.isArray(datos.grupo) ? datos.grupo : {};
+            const grupoId = txt(g.id, 20);
+            return { errores, datos: {
+                entorno: datos.entorno === 'produccion' ? 'produccion' : 'formacion',
+                cursoAcademico: txt(datos.cursoAcademico, 20),
+                grupo: { id: /^\d{1,15}$/.test(grupoId) ? grupoId : '', texto: txt(g.texto, 200) },
+                alumnado
+            } };
+        }
+
+        function _vinculadoEnEntorno(al, entorno) { return !!(al && al.seneca && al.seneca.alumnoId && al.seneca.entorno === entorno); }
+
+        // Empareja las filas de Séneca con el alumnado de una materia. No modifica nada.
+        // tipo: vinculado (mismo identificador) | exacto (mismo nombre) | probable (un único parecido) | ambiguo | nuevo
+        function emparejarAlumnadoSeneca(alumnadoSeneca, alumnosMateria, entorno) {
+            const porIdSeneca = new Map();
+            alumnosMateria.forEach(al => { if (_vinculadoEnEntorno(al, entorno) && !porIdSeneca.has(String(al.seneca.alumnoId))) porIdSeneca.set(String(al.seneca.alumnoId), al); });
+            // Solo se proponen personas sin vínculo en este entorno: las vinculadas a otra persona de Séneca no se ofrecen.
+            const libres = alumnosMateria.filter(al => !_vinculadoEnEntorno(al, entorno));
+            const filas = alumnadoSeneca.map(s => {
+                const ya = porIdSeneca.get(String(s.alumnoId));
+                if (ya) {
+                    const cambiado = claveNombreSeneca(ya.apellidos, ya.nombre) !== claveNombreSeneca(s.apellidos, s.nombre);
+                    return { s, tipo: 'vinculado', candidatos: [ya.id], destino: ya.id, ok: true,
+                        aviso: cambiado ? `En EduEval se llama «${ya.apellidos}, ${ya.nombre}». No se cambia el nombre.` : '' };
+                }
+                const clave = claveNombreSeneca(s.apellidos, s.nombre);
+                const exactos = libres.filter(al => claveNombreSeneca(al.apellidos, al.nombre) === clave);
+                if (exactos.length === 1) return { s, tipo: 'exacto', candidatos: [exactos[0].id], destino: exactos[0].id, ok: false, aviso: '' };
+                if (exactos.length > 1) return { s, tipo: 'ambiguo', candidatos: exactos.map(a => a.id), destino: '', ok: false, aviso: 'Hay varias personas con este nombre en EduEval: elige cuál es.' };
+                const parecidos = libres.map(al => ({ al, motivo: nombresParecidosSeneca(s, al) })).filter(x => x.motivo);
+                if (parecidos.length === 1) return { s, tipo: 'probable', candidatos: [parecidos[0].al.id], destino: parecidos[0].al.id, ok: false, aviso: `Parecido: ${parecidos[0].motivo}. Compruébalo antes de confirmar.` };
+                if (parecidos.length > 1) return { s, tipo: 'ambiguo', candidatos: parecidos.map(x => x.al.id), destino: '', ok: false, aviso: 'Hay varios nombres parecidos en EduEval: elige cuál es.' };
+                return { s, tipo: 'nuevo', candidatos: [], destino: '__nuevo', ok: false, aviso: '' };
+            });
+            // Si la misma persona de EduEval es la propuesta de varias filas (por ejemplo, homónimos en Séneca), se elige a mano.
+            const usos = new Map();
+            filas.forEach(f => { if (f.tipo === 'exacto' || f.tipo === 'probable') usos.set(String(f.destino), (usos.get(String(f.destino)) || 0) + 1); });
+            filas.forEach(f => {
+                if ((f.tipo === 'exacto' || f.tipo === 'probable') && usos.get(String(f.destino)) > 1) {
+                    f.tipo = 'ambiguo'; f.destino = ''; f.aviso = 'Varias filas de Séneca se parecen a la misma persona de EduEval: elige a mano.';
+                }
+            });
+            return { filas };
+        }
+
+        function alumnosDeMateriaSeneca(materiaId) { return (appState.alumnos || []).filter(al => String(al.materiaId) === String(materiaId)); }
+
+        function textoVinculoSeneca(s) {
+            if (!s || !s.alumnoId) return '';
+            return `Vinculado con Séneca${s.entorno === 'produccion' ? '' : ' (entorno de pruebas)'}` + (s.unidad ? ` · ${s.unidad}` : '') + (s.curso ? ` · ${s.curso}` : '') + (s.vinculado ? ` · desde ${s.vinculado}` : '');
+        }
+
+        function mostrarVinculoSenecaEnFicha(al) {
+            const caja = document.getElementById('alum-seneca-info');
+            if (!caja) return;
+            const t = al && al.seneca && al.seneca.alumnoId ? textoVinculoSeneca(al.seneca) : '';
+            document.getElementById('alum-seneca-texto').textContent = t;
+            caja.classList.toggle('hidden', !t);
+        }
+
+        async function quitarVinculoSenecaAlumno() {
+            const id = document.getElementById('alum-id-edit').value;
+            const al = (appState.alumnos || []).find(a => String(a.id) === String(id));
+            if (!al || !al.seneca) return;
+            const ok = await pedirConfirmacionApp('Quitar vínculo con Séneca', `«${al.apellidos}, ${al.nombre}» dejará de estar vinculado con Séneca. Sus datos y calificaciones en EduEval no cambian. Puedes volver a vincularlo con «Importar de Séneca».`, 'Quitar vínculo', 'amber');
+            if (!ok) return;
+            delete al.seneca;
+            if (!await saveState()) return;
+            mostrarVinculoSenecaEnFicha(al);
+            renderAlumnado();
+            showToast('Vínculo con Séneca quitado', 'info');
+        }
+
+        function openModalImportarSeneca() {
+            closeModals();
+            populateSelectOptions();
+            estadoImportSeneca = null;
+            document.getElementById('file-importar-seneca').value = '';
+            analizarImportacionSeneca();
+            document.getElementById('modal-importar-seneca').classList.remove('hidden');
+        }
+
+        function leerArchivoSeneca(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const fallo = msg => {
+                estadoImportSeneca = null;
+                analizarImportacionSeneca();
+                const caja = document.createElement('div');
+                caja.className = 'bg-rose-50 border border-rose-200 text-rose-900 rounded-lg p-2';
+                caja.style.whiteSpace = 'pre-line';
+                caja.textContent = msg; // puede contener texto del archivo: siempre como texto
+                document.getElementById('seneca-resumen').appendChild(caja);
+            };
+            if (file.size > 2 * 1024 * 1024) return fallo('El archivo es demasiado grande para ser el listado de una clase.');
+            const reader = new FileReader();
+            reader.onload = () => {
+                let datos;
+                try { datos = JSON.parse(String(reader.result).replace(/^﻿/, '')); } catch (_) { return fallo('No se pudo leer el archivo: no es un JSON válido.'); }
+                const r = validarArchivoSeneca(datos);
+                if (r.errores.length) return fallo('No se puede importar este archivo:\n' + r.errores.slice(0, 8).join('\n') + (r.errores.length > 8 ? `\n… y ${r.errores.length - 8} más.` : ''));
+                estadoImportSeneca = { datos: r.datos, materiaId: '', filas: [] };
+                analizarImportacionSeneca();
+            };
+            reader.onerror = () => fallo('No se pudo leer el archivo.');
+            reader.readAsText(file);
+        }
+
+        function analizarImportacionSeneca() {
+            const resumen = document.getElementById('seneca-resumen');
+            const tabla = document.getElementById('seneca-tabla');
+            resumen.innerHTML = '';
+            if (!estadoImportSeneca) {
+                tabla.innerHTML = ''; tabla.classList.add('hidden');
+                document.getElementById('seneca-acciones').classList.add('hidden');
+                document.getElementById('seneca-ausentes').innerHTML = '';
+                actualizarContadorSeneca();
+                return;
+            }
+            const d = estadoImportSeneca.datos;
+            const materiaId = document.getElementById('seneca-materia').value;
+            estadoImportSeneca.materiaId = materiaId;
+            estadoImportSeneca.filas = emparejarAlumnadoSeneca(d.alumnado, alumnosDeMateriaSeneca(materiaId), d.entorno).filas;
+            const partes = [`<div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong>Clase de Séneca:</strong> ${escaparHtmlSeguro(d.grupo.texto || 'sin nombre')}${d.cursoAcademico ? ' · Curso ' + escaparHtmlSeguro(d.cursoAcademico) : ''} · ${d.alumnado.length} alumnos</div>`];
+            if (d.entorno !== 'produccion') partes.push('<div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2"><i class="fa-solid fa-triangle-exclamation mr-1"></i><strong>Archivo del entorno de pruebas de Séneca.</strong> Sus identificadores no sirven para el Séneca real: úsalo solo para probar. Cuando importes el archivo del Séneca real, estos vínculos de prueba se sustituirán.</div>');
+            if (!materiaId) partes.push('<div class="bg-rose-50 border border-rose-200 text-rose-900 rounded-lg p-2">Primero crea la materia en «Materias y Criterios».</div>');
+            resumen.innerHTML = partes.join('');
+            dibujarTablaSeneca();
+        }
+
+        const ETIQUETAS_SENECA = {
+            vinculado: ['Ya vinculado', 'bg-emerald-100 text-emerald-800'],
+            exacto: ['Exacto', 'bg-sky-100 text-sky-800'],
+            probable: ['Probable', 'bg-amber-100 text-amber-800'],
+            ambiguo: ['Ambiguo', 'bg-rose-100 text-rose-800'],
+            nuevo: ['Nuevo', 'bg-violet-100 text-violet-800']
+        };
+
+        function dibujarTablaSeneca() {
+            const e = estadoImportSeneca;
+            const tabla = document.getElementById('seneca-tabla');
+            const alumnos = alumnosDeMateriaSeneca(e.materiaId);
+            const porId = new Map(alumnos.map(a => [String(a.id), a]));
+            const libres = alumnos.filter(al => !_vinculadoEnEntorno(al, e.datos.entorno))
+                .sort((a, b) => `${a.apellidos}, ${a.nombre}`.localeCompare(`${b.apellidos}, ${b.nombre}`, 'es', { sensitivity: 'base' }));
+            const nombreAl = a => a ? `${a.apellidos}, ${a.nombre}${a.grupo ? ' (' + a.grupo + ')' : ''}` : '';
+            const filasHtml = e.filas.map((f, i) => {
+                const [etiqueta, color] = ETIQUETAS_SENECA[f.tipo];
+                let celda, check;
+                if (f.tipo === 'vinculado') {
+                    celda = `<span class="font-semibold">${escaparHtmlSeguro(nombreAl(porId.get(String(f.destino))))}</span>`;
+                    check = '<span class="text-slate-500">—</span>';
+                } else {
+                    const cand = new Set(f.candidatos.map(String));
+                    const opt = (v, t) => `<option value="${escaparHtmlSeguro(v)}"${String(f.destino) === String(v) ? ' selected' : ''}>${escaparHtmlSeguro(t)}</option>`;
+                    const primeros = libres.filter(a => cand.has(String(a.id))), otros = libres.filter(a => !cand.has(String(a.id)));
+                    celda = `<select data-fila="${i}" data-onchange="cambiarDestinoSeneca(this)" aria-label="Alumno de EduEval para la fila ${i + 1}" class="w-full border border-slate-300 rounded p-1 text-xs">`
+                        + (f.destino === '' ? opt('', '— Elige —') : '')
+                        + opt('__nuevo', '+ Crear nuevo en EduEval')
+                        + (primeros.length ? `<optgroup label="Coincidencias">${primeros.map(a => opt(a.id, nombreAl(a))).join('')}</optgroup>` : '')
+                        + (otros.length ? `<optgroup label="Resto de la materia">${otros.map(a => opt(a.id, nombreAl(a))).join('')}</optgroup>` : '')
+                        + '</select>';
+                    check = `<input type="checkbox" data-fila="${i}" data-onchange="cambiarConfirmacionSeneca(this)" aria-label="Confirmar la fila ${i + 1}"${f.ok ? ' checked' : ''}>`;
+                }
+                return `<tr>
+                    <td class="py-2 px-3 text-center">${check}</td>
+                    <td class="py-2 px-3"><div class="font-semibold text-slate-800">${escaparHtmlSeguro(f.s.apellidos)}, ${escaparHtmlSeguro(f.s.nombre)}</div><div class="text-[11px] text-slate-500">${escaparHtmlSeguro(f.s.unidad)}</div></td>
+                    <td class="py-2 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${color}">${etiqueta}</span></td>
+                    <td class="py-2 px-3">${celda}${f.aviso ? `<div class="text-[11px] text-amber-700 mt-1">${escaparHtmlSeguro(f.aviso)}</div>` : ''}</td>
+                </tr>`;
+            }).join('');
+            tabla.innerHTML = `<table class="w-full text-left text-xs"><thead class="bg-slate-100 text-slate-600 font-semibold uppercase text-[10px]"><tr><th class="py-2 px-3 text-center">Confirmar</th><th class="py-2 px-3">Séneca</th><th class="py-2 px-3">Resultado</th><th class="py-2 px-3">EduEval</th></tr></thead><tbody class="divide-y divide-slate-100">${filasHtml}</tbody></table>`;
+            tabla.classList.toggle('hidden', !e.materiaId);
+            document.getElementById('seneca-acciones').classList.toggle('hidden', !e.materiaId);
+            dibujarAusentesSeneca();
+            actualizarContadorSeneca();
+        }
+
+        function dibujarAusentesSeneca() {
+            const caja = document.getElementById('seneca-ausentes');
+            const e = estadoImportSeneca;
+            if (!e || !e.materiaId) { caja.innerHTML = ''; return; }
+            const elegidos = new Set(e.filas.map(f => String(f.destino)));
+            const ausentes = alumnosDeMateriaSeneca(e.materiaId).filter(a => !elegidos.has(String(a.id)))
+                .sort((a, b) => `${a.apellidos}, ${a.nombre}`.localeCompare(`${b.apellidos}, ${b.nombre}`, 'es', { sensitivity: 'base' }));
+            caja.innerHTML = ausentes.length ? `<details class="bg-slate-50 border border-slate-200 rounded-lg p-2"><summary class="cursor-pointer font-semibold text-slate-700">No están en este archivo de Séneca: ${ausentes.length} alumnos de esta materia</summary><p class="text-[11px] text-slate-500 mt-1">No se borra a nadie. Puede que estén en otra clase de Séneca o que ya no estén matriculados.</p><p class="mt-1 text-slate-700">${ausentes.map(a => escaparHtmlSeguro(`${a.apellidos}, ${a.nombre}${a.grupo ? ' (' + a.grupo + ')' : ''}`)).join(' · ')}</p></details>` : '';
+        }
+
+        function _cambiosVinculadoSeneca(f, previo, d) {
+            const s = previo || {};
+            return s.matricula !== f.s.matricula || s.unidad !== f.s.unidad || (s.grupoId || '') !== d.grupo.id || (s.curso || '') !== d.cursoAcademico;
+        }
+
+        function actualizarContadorSeneca() {
+            const p = document.getElementById('seneca-contador');
+            const btn = document.getElementById('btn-guardar-seneca');
+            const e = estadoImportSeneca;
+            if (!e || !e.materiaId) { p.textContent = ''; btn.disabled = true; return; }
+            const porId = new Map(alumnosDeMateriaSeneca(e.materiaId).map(a => [String(a.id), a]));
+            const c = { vinculados: 0, actualizar: 0, vincular: 0, crear: 0, pendientes: 0 };
+            e.filas.forEach(f => {
+                if (f.tipo === 'vinculado') { c.vinculados++; if (_cambiosVinculadoSeneca(f, (porId.get(String(f.destino)) || {}).seneca, e.datos)) c.actualizar++; }
+                else if (!f.ok) c.pendientes++;
+                else if (f.destino === '__nuevo') c.crear++;
+                else c.vincular++;
+            });
+            p.textContent = `Ya vinculados: ${c.vinculados} · Se vincularán: ${c.vincular} · Se crearán: ${c.crear} · Sin confirmar (no se guardan): ${c.pendientes}`;
+            btn.disabled = c.vincular + c.crear + c.actualizar === 0;
+        }
+
+        function _filaSeneca(el) {
+            const i = parseInt(el.getAttribute('data-fila'), 10);
+            return estadoImportSeneca && estadoImportSeneca.filas[i];
+        }
+        function cambiarDestinoSeneca(el) {
+            const f = _filaSeneca(el);
+            if (!f) return;
+            f.destino = el.value;
+            f.ok = el.value !== '';
+            dibujarTablaSeneca();
+        }
+        function cambiarConfirmacionSeneca(el) {
+            const f = _filaSeneca(el);
+            if (!f) return;
+            if (el.checked && !f.destino) { el.checked = false; return showToast('Elige primero a qué alumno de EduEval corresponde.', 'error'); }
+            f.ok = el.checked;
+            actualizarContadorSeneca();
+        }
+        function confirmarFilasSeneca(tipo) {
+            if (!estadoImportSeneca) return;
+            estadoImportSeneca.filas.forEach(f => { if (f.tipo === tipo && f.destino) f.ok = true; });
+            dibujarTablaSeneca();
+        }
+
+        // Comprueba las filas confirmadas. Devuelve un mensaje de error o '' si se pueden guardar.
+        function comprobarFilasSeneca(filas, alumnosMateria, entorno) {
+            const porId = new Map(alumnosMateria.map(a => [String(a.id), a]));
+            const usados = new Set();
+            for (const f of filas) {
+                if (f.tipo === 'vinculado' || !f.ok) continue;
+                const quien = `${f.s.apellidos}, ${f.s.nombre}`;
+                if (!f.destino) return `Elige a qué alumno de EduEval corresponde «${quien}».`;
+                const otro = alumnosMateria.find(a => _vinculadoEnEntorno(a, entorno) && String(a.seneca.alumnoId) === String(f.s.alumnoId) && String(a.id) !== String(f.destino));
+                if (otro) return `El identificador de Séneca de «${quien}» ya pertenece a «${otro.apellidos}, ${otro.nombre}».`;
+                if (f.destino === '__nuevo') continue;
+                const al = porId.get(String(f.destino));
+                if (!al) return 'Uno de los alumnos elegidos ya no existe. Vuelve a abrir el asistente.';
+                if (usados.has(String(f.destino))) return `«${al.apellidos}, ${al.nombre}» está elegido en dos filas de Séneca. Corrige una de ellas.`;
+                if (_vinculadoEnEntorno(al, entorno) && String(al.seneca.alumnoId) !== String(f.s.alumnoId)) return `«${al.apellidos}, ${al.nombre}» ya está vinculado con otra persona de Séneca.`;
+                usados.add(String(f.destino));
+            }
+            return '';
+        }
+
+        async function guardarImportacionSeneca() {
+            const e = estadoImportSeneca;
+            if (!e || !e.materiaId) return;
+            const d = e.datos;
+            const alumnos = alumnosDeMateriaSeneca(e.materiaId);
+            const error = comprobarFilasSeneca(e.filas, alumnos, d.entorno);
+            if (error) return showToast(error, 'error', 8000);
+            const confirmadas = e.filas.filter(f => f.tipo !== 'vinculado' && f.ok);
+            const nCrear = confirmadas.filter(f => f.destino === '__nuevo').length, nVincular = confirmadas.length - nCrear;
+            const materia = (appState.materias || []).find(m => String(m.id) === String(e.materiaId));
+            const ok = await pedirConfirmacionApp('Guardar vínculos con Séneca',
+                `Materia: ${materia ? materia.nombre : ''}\nSe vincularán ${nVincular} alumnos y se crearán ${nCrear} nuevos.`
+                + (d.entorno !== 'produccion' ? '\n\nAtención: el archivo es del entorno de pruebas de Séneca.' : '')
+                + '\n\nAntes se guardará un punto de restauración. No se borra ni se renombra a nadie.', 'Guardar', 'amber');
+            if (!ok) return;
+            if (!await registrarPuntoRestauracion('Antes de importar alumnado de Séneca', true)) {
+                return showToast('No se pudo guardar la copia previa. Se ha cancelado la importación.', 'error');
+            }
+            const porId = new Map(alumnos.map(a => [String(a.id), a]));
+            const hoy = new Date().toISOString().split('T')[0];
+            const datosSeneca = (f, previo) => ({
+                alumnoId: f.s.alumnoId, matricula: f.s.matricula, grupoId: d.grupo.id, unidad: f.s.unidad, curso: d.cursoAcademico, entorno: d.entorno,
+                vinculado: previo && previo.vinculado && String(previo.alumnoId) === String(f.s.alumnoId) && previo.entorno === d.entorno ? previo.vinculado : hoy
+            });
+            let vinculados = 0, creados = 0, actualizados = 0;
+            e.filas.forEach(f => {
+                if (f.tipo === 'vinculado') {
+                    const al = porId.get(String(f.destino));
+                    if (al && _cambiosVinculadoSeneca(f, al.seneca, d)) { al.seneca = datosSeneca(f, al.seneca); actualizados++; }
+                    return;
+                }
+                if (!f.ok) return;
+                if (f.destino === '__nuevo') {
+                    appState.alumnos.push({ id: generarIdUnico('alu'), pseudonimo: generarSeudonimoUnico(), nombre: f.s.nombre, apellidos: f.s.apellidos, grupo: f.s.unidad, materiaId: e.materiaId, email: '', portfolioUrl: '', seneca: datosSeneca(f, null) });
+                    creados++;
+                } else {
+                    const al = porId.get(String(f.destino));
+                    al.seneca = datosSeneca(f, al.seneca);
+                    vinculados++;
+                }
+            });
+            if (!await saveState()) return;
+            estadoImportSeneca = null;
+            closeModals();
+            updateAllViews();
+            showToast(`Séneca: ${vinculados} vinculados, ${creados} creados` + (actualizados ? `, ${actualizados} actualizados` : ''), 'success', 6000);
         }
 
         // INFORMES LOMLOE
@@ -11111,7 +11532,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.29', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.31', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
