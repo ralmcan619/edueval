@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-Q/6WTxjw66zizXbVJxPDfo0+7JoFvNI2pSU8zv7nk7s='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-f4UvFbjzT8fIdAE5+0BIMB2DUVfcCTy5ARmMqQtyLlA='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -338,7 +338,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.24 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.25 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1912,7 +1912,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.24 LOMLOE · Versión de pruebas</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.25 LOMLOE · Versión de pruebas</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -5776,7 +5776,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.24', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.25', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -7593,7 +7593,7 @@ ${catalogoCriteriosTexto}
 Instrucciones:
 1. Divide la rúbrica en los ítems o aspectos evaluables necesarios (entre 3 y 6 ítems según los ejercicios pedidos).
 2. Para cada ítem, vincula en "criteriosOficialesIds" los IDs exactos del catálogo LOMLOE anterior que correspondan (puede ser uno, varios o lista vacía si ninguno encaja).
-3. Define exactamente 4 niveles de desempeño graduados de 0 a 3 puntos (0 = Insuficiente, 1 = Suficiente, 2 = Notable, 3 = Excelente) con descriptores observables y concretos en "desc".
+3. Define exactamente 4 niveles de desempeño con estas puntuaciones exactas, que equivalen a la nota sobre 10: 0 = Insuficiente, 5 = Suficiente, 7.5 = Notable, 10 = Excelente. Incluye descriptores observables y concretos en "desc".
 
 Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
 {
@@ -7602,10 +7602,10 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
       "nombre": "Nombre del aspecto a evaluar",
       "criteriosOficialesIds": ["crit-101"],
       "niveles": [
-        { "puntos": 0, "desc": "Descriptor nivel 0" },
-        { "puntos": 1, "desc": "Descriptor nivel 1" },
-        { "puntos": 2, "desc": "Descriptor nivel 2" },
-        { "puntos": 3, "desc": "Descriptor nivel 3" }
+        { "puntos": 0, "desc": "Descriptor nivel Insuficiente" },
+        { "puntos": 5, "desc": "Descriptor nivel Suficiente" },
+        { "puntos": 7.5, "desc": "Descriptor nivel Notable" },
+        { "puntos": 10, "desc": "Descriptor nivel Excelente" }
       ]
     }
   ]
@@ -7690,9 +7690,9 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     ? it.niveles.map(n => ({ puntos: parseFloat(n.puntos) || 0, desc: n.desc || '' }))
                     : [
                         { puntos: 0, desc: 'Insuficiente' },
-                        { puntos: 1, desc: 'Suficiente' },
-                        { puntos: 2, desc: 'Notable' },
-                        { puntos: 3, desc: 'Excelente' }
+                        { puntos: 5, desc: 'Suficiente' },
+                        { puntos: 7.5, desc: 'Notable' },
+                        { puntos: 10, desc: 'Excelente' }
                     ]
             }));
         }
@@ -7881,6 +7881,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                         <div class="space-y-2 pt-1">
                             <div class="flex justify-between items-center">
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Niveles de Desempeño:</span>
+                                <span class="text-[11px] text-slate-500 flex-1 px-2">El nivel más bajo equivale a 0 y el más alto a 10.</span>
                                 <button data-onclick="addNivelCriterioRubrica(${idx})" class="text-xs text-brand-600 hover:text-brand-800 font-semibold flex items-center">
                                     <i class="fa-solid fa-plus mr-1"></i> Añadir Nivel
                                 </button>
@@ -7888,7 +7889,13 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
                 `;
 
+                // La nota de cada ítem se reescala de 0 a 10 entre su nivel más bajo y el más alto: se muestra la equivalencia de cada nivel.
+                const puntosNiveles = (item.niveles || []).map(n => parseFloat(n.puntos) || 0);
+                const minNivel = puntosNiveles.length ? Math.min(...puntosNiveles) : 0, maxNivel = puntosNiveles.length ? Math.max(...puntosNiveles) : 0;
                 (item.niveles || []).forEach((nivel, nIdx) => {
+                    const equivalencia = maxNivel > minNivel ? (((parseFloat(nivel.puntos) || 0) - minNivel) / (maxNivel - minNivel)) * 10 : null;
+                    const textoEquivalencia = equivalencia === null ? 'Equivale a — (todos los niveles valen lo mismo)' : `Equivale a ${equivalencia.toFixed(2).replace('.', ',')} / 10`;
+                    const claseEquivalencia = equivalencia === null ? 'text-slate-400' : (equivalencia >= 5 ? 'text-emerald-700' : 'text-rose-700');
                     html += `
                         <div class="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1 text-xs">
                             <div class="flex justify-between items-center">
@@ -7900,6 +7907,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                                     <i class="fa-solid fa-xmark"></i>
                                 </button>
                             </div>
+                            <div class="text-[11px] font-semibold ${claseEquivalencia}">${textoEquivalencia}</div>
                             <textarea rows="2" data-onchange="updateTempRubricaNivelDesc(${idx}, ${nIdx}, this.value)" placeholder="Descripción del nivel..." class="w-full border rounded p-1 text-[11px] text-slate-600">${escaparHtmlSeguro(nivel.desc || '')}</textarea>
                         </div>
                     `;
@@ -7949,9 +7957,9 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 nombre: 'Nuevo Aspecto Evaluativo',
                 niveles: [
                     { puntos: 0, desc: 'Insuficiente' },
-                    { puntos: 1, desc: 'Suficiente' },
-                    { puntos: 2, desc: 'Notable' },
-                    { puntos: 3, desc: 'Excelente' }
+                    { puntos: 5, desc: 'Suficiente' },
+                    { puntos: 7.5, desc: 'Notable' },
+                    { puntos: 10, desc: 'Excelente' }
                 ]
             });
             const actId = document.getElementById('rubrica-actividad-id').value;
@@ -8000,7 +8008,12 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             renderRubricaEditorList(act ? act.materiaId : null);
         }
 
-        function updateTempRubricaNivelPuntos(cIdx, nIdx, val) { tempRubricaEditorState[cIdx].niveles[nIdx].puntos = parseFloat(val) || 0; }
+        function updateTempRubricaNivelPuntos(cIdx, nIdx, val) {
+            tempRubricaEditorState[cIdx].niveles[nIdx].puntos = parseFloat(val) || 0;
+            const actId = document.getElementById('rubrica-actividad-id').value;
+            const act = appState.actividades.find(a => String(a.id) === String(actId));
+            renderRubricaEditorList(act ? act.materiaId : null);
+        }
         function updateTempRubricaNivelDesc(cIdx, nIdx, val) { tempRubricaEditorState[cIdx].niveles[nIdx].desc = val; }
 
         // MOTOR DE CÁLCULO DE NOTAS LOMLOE
@@ -10306,7 +10319,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.24', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.25', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
