@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-ltXG6sy2Qorc88oGq6MWJwcv0C1V8ruOs33k2JUXzwo='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-NSKxT8zkuPjXVaWB4XtT7dpb+VFydosqrUPUIM4pOUc='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -8277,7 +8277,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 const pts = item.niveles.map(n => n.puntos);
                 if (cr.niveles.length < 2) errores.push(`${o}: necesita al menos 2 niveles.`);
                 else if (pts.every(p => p === pts[0])) errores.push(`${o}: todos los niveles valen ${fmtNumImport(pts[0])}; el ítem no puede puntuar.`);
-                else if (new Set(pts).size < pts.length) avisos.push(`${o}: hay niveles con los mismos puntos.`);
+                else if (cr.niveles.every(nv => Number.isFinite(numeroImportadoRubrica(nv.puntos))) && new Set(pts).size < pts.length) avisos.push(`${o}: hay niveles con los mismos puntos.`);
                 // Criterios y reparto
                 const vistos = new Set();
                 cr.criterios.forEach(c => {
