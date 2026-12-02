@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-SalHvyR1IhmFzqDJCw3a+Fu/zGYjB5/vPGIbn8Kjbuw='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-lo+qwDvaH4tTuiGZikts6YZpvqNUuhRHgyblWITPzbg='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -152,13 +152,6 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         @media (max-width:640px){.ex-modos{grid-template-columns:1fr}.ex-ej-fila{grid-template-columns:1fr 6rem 2rem}}
     </style>
     <style id="acerca-estilos">
-        .ac-prueba{width:100%;display:flex;align-items:center;gap:.6rem;text-align:left;padding:.55rem .7rem;border-radius:.75rem;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.55);color:#fde68a;cursor:pointer;transition:background .15s}
-        .ac-prueba:hover{background:rgba(245,158,11,.24)}
-        .ac-prueba:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
-        .ac-prueba-ico{width:1.9rem;height:1.9rem;flex-shrink:0;border-radius:.55rem;background:#f59e0b;color:#1c1917;display:flex;align-items:center;justify-content:center;font-size:.9rem}
-        .ac-prueba-txt{display:flex;flex-direction:column;line-height:1.2}
-        .ac-prueba-txt strong{font-size:.72rem;letter-spacing:.06em;color:#fbbf24}
-        .ac-prueba-txt small{font-size:.65rem;color:#fcd34d;opacity:.85;margin-top:.1rem}
         .ac-logo{width:2.6rem;height:2.6rem;border-radius:.8rem;background:#0369a1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
         .ac-bloque h4{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#475569;margin:0 0 .35rem}
         .ac-creditos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
@@ -328,17 +321,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                 </div>
             </nav>
 
-            <!-- AVISO VERSIÓN DE PRUEBAS -->
-            <div class="px-3 pb-3 no-print">
-                <button type="button" data-onclick="abrirAcercaDe()" class="ac-prueba" title="Más información sobre esta versión de pruebas">
-                    <span class="ac-prueba-ico"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
-                    <span class="ac-prueba-txt"><strong>VERSIÓN DE PRUEBAS</strong><small>Haz copias de seguridad con frecuencia</small></span>
-                </button>
-            </div>
-
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.28 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.29 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1912,14 +1897,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.28 LOMLOE · Versión de pruebas</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.29 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
                 <section class="ac-bloque">
                     <h4>Autoría</h4>
                     <p><strong>Ricardo Almendros</strong></p>
-                    <p class="text-xs text-slate-500">© 2026 · Versión de pruebas, todos los derechos reservados.</p>
+                    <p class="text-xs text-slate-500">© 2026 · Todos los derechos reservados.</p>
                     <p class="text-xs text-slate-600 mt-1">Si tienes sugerencias o encuentras un error, comunícaselo a Ricardo Almendros. Por favor, <strong>no incluyas nombres ni datos del alumnado</strong> en capturas o mensajes.</p>
                 </section>
                 <section class="ac-bloque">
@@ -5816,7 +5801,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.28', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.29', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -11111,7 +11096,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.28', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.29', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
