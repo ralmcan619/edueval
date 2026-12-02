@@ -147,14 +147,16 @@ extensión vuelve a leer la lista y anota los identificadores creados.
 | … | 6 | 6 | Nada |
 | … | 6 | 7 | **Sobrescribir** (desmarcado por defecto) |
 | … | 5 | (sin nota / no entregada) | **No tocar** y avisar |
+| … | (vacío) | 0 o menor que 1 | **No se puede enviar** (Séneca exige mínimo 1); avisar |
 
 5. El docente confirma. La extensión rellena con coma decimal y resalta las casillas; el docente pulsa
    **Grabar** en Séneca.
 6. La extensión vuelve a leer, compara y da un **informe** (escritas, iguales, omitidas, discrepancias).
    No reintenta nada sin preguntar.
 
-Reglas: nunca borra notas ni actividades; «no entregada» o vacío nunca se convierte en 0 sin decisión
-expresa; las notas siempre de 0 a 10.
+Reglas: nunca borra notas ni actividades; «no entregada» o vacío nunca se convierte en una nota sin
+decisión expresa; solo se envían notas de **1 a 10** (Séneca rechaza las menores que 1, ver §9 bis), y
+una nota menor que 1 nunca se redondea a 1 por su cuenta.
 
 ## 6. Una clase cada vez
 
@@ -334,9 +336,27 @@ Consecuencias para la extensión:
 - Al leer notas existentes de la tabla, interpretar el punto como separador decimal.
 - Verificar al final leyendo las etiquetas de la tabla, porque grabar no da mensaje.
 
+### Nota mínima (probado en formación, sin grabar)
+
+| Valor escrito | Resultado |
+|---|---|
+| `0` | Rechazado: «Datos erróneos: El campo 'nota' es inferior al valor mínimo» |
+| `0,5` | Rechazado con el mismo aviso |
+| `1` | Aceptado; marca el nivel 1–2,9 |
+
+**Séneca no admite notas por debajo de 1 en el sistema «Numérico abierto (Evaluación Criterial)»**,
+aunque su descripción diga «entre 0 y 10». Coincide con la rúbrica, cuyo nivel más bajo es 1–2,9.
+
+Consecuencia para la extensión (§5.4): una nota de EduEval menor que 1 (incluido el 0) **no se envía**.
+La vista previa la muestra como «No se puede enviar: Séneca exige un mínimo de 1» y el informe final la
+lista, para que el docente decida qué grabar a mano. La extensión **nunca la convierte en 1 por su
+cuenta**, porque eso cambiaría la nota.
+
+Otro dato: una dirección `…/nav/<código>` de una pantalla anterior siguió funcionando en una pestaña
+nueva mientras duraba la sesión. Aun así, la extensión no debe depender de ellas.
+
 ### Pendiente de ver
 
-- Si se admite el 0 (la casilla declara mínimo 1).
 - Cómo se borra o corrige una nota (hay un botón «Eliminar Nota» junto a la casilla).
 - «Calificar actividad criterial» y «Generación de actividades».
 - Pestaña «Modelo de calificación» y si hace falta configurarla para la nota propuesta.
