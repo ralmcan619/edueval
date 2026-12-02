@@ -252,6 +252,127 @@ async function comprobacionesNavegador() {
     ok(j.idaVuelta, 'Exportar en formato de importación y volver a importar da la misma rúbrica');
     ok(/^﻿?Ítem/.test(j.formula) && /'=HYPERLINK/.test(j.formula) && /;'\+1;/.test(j.formula), 'Exportar: los textos que empiezan por = o + no se convierten en fórmulas en Excel', j.formula.slice(0, 200));
     ok(j.conservados === 1 && JSON.stringify(j.ids) === '["viejo-1","nuevo"]', 'Reemplazar: conserva el id de los ítems que se llaman igual', JSON.stringify(j));
+
+    // ===== Importar alumnado de Séneca (v2.31). Nombres e identificadores inventados. =====
+    const senFilas = [
+      { alumnoId: '1000001', matricula: '2000001', apellidos: 'PEREZ GOMEZ', nombre: 'ana', unidad: '4º ESO A' },          // exacto (tildes y mayúsculas)
+      { alumnoId: '1000002', matricula: '2000002', apellidos: 'Ruiz Soto', nombre: 'José', unidad: '4º ESO A' },           // probable: nombre compuesto incompleto
+      { alumnoId: '1000003', matricula: '2000003', apellidos: 'López Díaz', nombre: 'Luis', unidad: '4º ESO A' },          // ambiguo: dos homónimos en EduEval
+      { alumnoId: '1000005', matricula: '2000005', apellidos: 'Martín-Gil', nombre: 'Eva María', unidad: '4º ESO B' },     // ya vinculado; el nombre difiere
+      { alumnoId: '1000008', matricula: '2000008', apellidos: 'Vega Ríos', nombre: 'Carmen', unidad: '4º ESO A' },         // homónima de alguien vinculado a otro id: nueva
+      { alumnoId: '1000009', matricula: '2000009', apellidos: 'Gil Gil', nombre: 'Noa <img src=x onerror="window.__xss=2">', unidad: '4º ESO A' } // nueva; HTML como texto
+    ];
+    const senEdu = mat => {
+      const al = (id, apellidos, nombre, seneca) => ({ id, pseudonimo: 'ALU-90' + id.slice(1), apellidos, nombre, materiaId: mat, grupo: '4º ESO A', email: '', portfolioUrl: '', ...(seneca ? { seneca } : {}) });
+      return [al('a1', 'Pérez Gómez', 'Ana'), al('a2', 'Ruiz Soto', 'José María'), al('a3', 'López Díaz', 'Luis'), al('a4', 'López Díaz', 'Luis'),
+        al('a5', 'Martín Gil', 'Eva', { alumnoId: '1000005', matricula: '1999995', grupoId: '', unidad: '4º ESO A', curso: '2025-2026', entorno: 'formacion', vinculado: '2026-01-10' }),
+        al('a6', 'Sanz Mora', 'Pablo'), al('a7', 'Vega Ríos', 'Carmen', { alumnoId: '9999999', entorno: 'formacion' })];
+    };
+    const s1 = await pagina.evaluate(({ senFilas, edu }) => {
+      const o = {};
+      const r = emparejarAlumnadoSeneca(senFilas, edu, 'formacion').filas;
+      o.tipos = r.map(f => f.tipo + ':' + (f.destino || '-'));
+      o.avisoNombre = r[3].aviso;
+      o.ambiguoCand = r[2].candidatos;
+      o.orden = nombresParecidosSeneca({ apellidos: 'Gómez Pérez', nombre: 'Ana' }, { apellidos: 'Pérez Gómez', nombre: 'Ana' });
+      o.letra = nombresParecidosSeneca({ apellidos: 'Fernandez Ortega', nombre: 'Lucia' }, { apellidos: 'Fernández Ortego', nombre: 'Lucía' });
+      o.apellido = nombresParecidosSeneca({ apellidos: 'Ortega Ruiz', nombre: 'Lucía' }, { apellidos: 'Ortega', nombre: 'Lucía' });
+      o.distintos = nombresParecidosSeneca({ apellidos: 'Ruiz', nombre: 'Ana' }, { apellidos: 'Ruiz', nombre: 'Eva' });
+      // Dos personas en Séneca con el mismo nombre y una sola en EduEval: nadie se empareja solo
+      const dos = emparejarAlumnadoSeneca([{ alumnoId: '1', apellidos: 'Sanz Mora', nombre: 'Pablo' }, { alumnoId: '2', apellidos: 'Sanz Mora', nombre: 'Pablo' }], edu, 'formacion').filas;
+      o.homonimosSeneca = dos.map(f => f.tipo + ':' + (f.destino || '-'));
+      // Archivo del Séneca real: los vínculos de pruebas no cuentan y la persona vuelve a proponerse por nombre
+      o.real = emparejarAlumnadoSeneca([senFilas[4]], edu, 'produccion').filas.map(f => f.tipo + ':' + f.destino);
+      // Validación del archivo
+      o.otroFormato = validarArchivoSeneca({ formato: 'otro', version: 1, alumnado: [] }).errores;
+      o.repetido = validarArchivoSeneca({ formato: 'edueval-seneca-alumnado', version: 1, alumnado: [senFilas[0], senFilas[0]] }).errores;
+      o.sinId = validarArchivoSeneca({ formato: 'edueval-seneca-alumnado', version: 1, alumnado: [{ alumnoId: 'abc', nombre: 'X' }] }).errores;
+      o.entornoRaro = validarArchivoSeneca({ formato: 'edueval-seneca-alumnado', version: 1, entorno: 'loquesea', alumnado: [senFilas[0]] }).datos.entorno;
+      o.entornoReal = validarArchivoSeneca({ formato: 'edueval-seneca-alumnado', version: 1, entorno: 'produccion', alumnado: [senFilas[0]] }).datos.entorno;
+      // Salvaguardas al guardar
+      const f = (alumnoId, destino) => ({ s: { alumnoId, apellidos: 'X', nombre: 'Y' }, tipo: 'exacto', destino, ok: true });
+      o.dosFilas = comprobarFilasSeneca([f('1000001', 'a6'), f('1000002', 'a6')], edu, 'formacion');
+      o.yaVinculado = comprobarFilasSeneca([f('1000001', 'a7')], edu, 'formacion');
+      o.idDeOtro = comprobarFilasSeneca([f('1000005', 'a6')], edu, 'formacion');
+      o.correcto = comprobarFilasSeneca([f('1000001', 'a1'), f('1000009', '__nuevo')], edu, 'formacion');
+      return o;
+    }, { senFilas, edu: senEdu('M1') });
+    ok(JSON.stringify(s1.tipos) === JSON.stringify(['exacto:a1', 'probable:a2', 'ambiguo:-', 'vinculado:a5', 'nuevo:__nuevo', 'nuevo:__nuevo']),
+      'Séneca: exacto, probable, ambiguo, ya vinculado y nuevos (el vinculado a otro id no se ofrece)', JSON.stringify(s1.tipos));
+    ok(/Martín Gil, Eva/.test(s1.avisoNombre) && JSON.stringify(s1.ambiguoCand) === '["a3","a4"]', 'Séneca: avisa si el nombre cambió y ofrece los dos homónimos', JSON.stringify(s1));
+    ok(!!s1.orden && !!s1.letra && !!s1.apellido && s1.distintos === '', 'Séneca: parecidos por orden, una letra y apellido que falta; nombres distintos no', JSON.stringify([s1.orden, s1.letra, s1.apellido, s1.distintos]));
+    ok(JSON.stringify(s1.homonimosSeneca) === '["ambiguo:-","ambiguo:-"]', 'Séneca: dos homónimos en Séneca y uno en EduEval se eligen a mano', JSON.stringify(s1.homonimosSeneca));
+    ok(JSON.stringify(s1.real) === '["exacto:a7"]', 'Séneca: un archivo del Séneca real sustituye los vínculos de pruebas', JSON.stringify(s1.real));
+    ok(s1.otroFormato.length === 1 && /repetido/.test(s1.repetido.join()) && /identificador/.test(s1.sinId.join()) && s1.entornoRaro === 'formacion' && s1.entornoReal === 'produccion',
+      'Séneca: valida el formato, los identificadores repetidos o no numéricos y el entorno', JSON.stringify(s1));
+    ok(/dos filas/.test(s1.dosFilas) && /otra persona de Séneca/.test(s1.yaVinculado) && /ya pertenece/.test(s1.idDeOtro) && s1.correcto === '',
+      'Séneca: bloquea una persona en dos filas, un vínculo ya ocupado y un identificador ajeno', JSON.stringify([s1.dosFilas, s1.yaVinculado, s1.idDeOtro, s1.correcto]));
+
+    // Asistente completo: archivo de pruebas, confirmar, guardar, conservar al editar y quitar vínculo
+    await pagina.evaluate(({ edu }) => { const m = appState.materias[0].id; appState.alumnos = edu.map(a => ({ ...a, materiaId: m })); appState.evaluaciones = []; window.__xss = 0; openModalImportarSeneca(); }, { edu: senEdu('M1') });
+    const archivoSeneca = { formato: 'edueval-seneca-alumnado', version: 1, entorno: 'formacion', cursoAcademico: '2026-2027', grupo: { id: '30000001', texto: '4º de E.S.O. / DIG' }, alumnado: senFilas };
+    await pagina.setInputFiles('#file-importar-seneca', { name: 'alumnado.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(archivoSeneca), 'utf8') });
+    await pagina.waitForSelector('#seneca-tabla table', { timeout: 5000 });
+    const ui = await pagina.evaluate(() => ({ filas: document.querySelectorAll('#seneca-tabla tbody tr').length, aviso: document.getElementById('seneca-resumen').textContent,
+      imgs: document.querySelectorAll('#seneca-tabla img').length, xss: window.__xss, guardarBloqueado: document.getElementById('btn-guardar-seneca').disabled,
+      ausentes: document.getElementById('seneca-ausentes').textContent }));
+    ok(ui.filas === 6 && /entorno de pruebas/.test(ui.aviso) && ui.imgs === 0 && ui.xss === 0, 'Séneca: el asistente muestra 6 filas, avisa del entorno de pruebas y no ejecuta HTML', JSON.stringify(ui));
+    ok(/Sanz Mora, Pablo/.test(ui.ausentes) && /López Díaz, Luis/.test(ui.ausentes), 'Séneca: lista quién de EduEval no está en el archivo (sin borrarlo)', ui.ausentes);
+    await pagina.evaluate(() => confirmarFilasSeneca('exacto'));
+    await pagina.selectOption('#seneca-tabla select[data-fila="2"]', 'a3');
+    await pagina.evaluate(() => confirmarFilasSeneca('nuevo'));
+    const contador = await pagina.textContent('#seneca-contador');
+    ok(/Se vincularán: 2/.test(contador) && /Se crearán: 2/.test(contador) && /Sin confirmar \(no se guardan\): 1/.test(contador), 'Séneca: el contador refleja lo confirmado', contador);
+    await pagina.evaluate(() => { window.__guardado = guardarImportacionSeneca(); });
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    await pagina.click('#btn-confirm-app-aceptar');
+    const g1 = await pagina.evaluate(async () => {
+      await window.__guardado;
+      const por = id => appState.alumnos.find(a => a.id === id) || {};
+      const nuevos = appState.alumnos.filter(a => a.seneca && ['1000008', '1000009'].includes(a.seneca.alumnoId));
+      return { a1: por('a1').seneca, a2: por('a2').seneca, a3: por('a3').seneca, a4: por('a4').seneca, a5: por('a5'), total: appState.alumnos.length,
+        nuevos: nuevos.map(a => [a.apellidos, a.grupo, a.materiaId === appState.materias[0].id, !!a.pseudonimo]),
+        insignias: document.querySelectorAll('#tabla-alumnos-body .fa-link').length, cerrado: document.getElementById('modal-importar-seneca').classList.contains('hidden'),
+        punto: obtenerPuntosRestauracion()[0]?.motivo };
+    });
+    ok(g1.a1?.alumnoId === '1000001' && g1.a1?.matricula === '2000001' && g1.a1?.grupoId === '30000001' && g1.a1?.curso === '2026-2027' && g1.a1?.entorno === 'formacion' && /^\d{4}-\d{2}-\d{2}$/.test(g1.a1?.vinculado || ''),
+      'Séneca: el exacto confirmado guarda identificador, matrícula, grupo, curso, entorno y fecha', JSON.stringify(g1.a1));
+    ok(!g1.a2 && g1.a3?.alumnoId === '1000003' && !g1.a4, 'Séneca: el probable sin confirmar no se guarda; el ambiguo elegido sí', JSON.stringify([g1.a2, g1.a3, g1.a4]));
+    ok(g1.a5.apellidos === 'Martín Gil' && g1.a5.nombre === 'Eva' && g1.a5.seneca.matricula === '2000005' && g1.a5.seneca.unidad === '4º ESO B' && g1.a5.seneca.vinculado === '2026-01-10',
+      'Séneca: el ya vinculado actualiza matrícula y unidad, conserva su nombre y la fecha del vínculo', JSON.stringify(g1.a5));
+    ok(g1.total === 9 && JSON.stringify(g1.nuevos.map(n => n[1])) === '["4º ESO A","4º ESO A"]' && g1.nuevos.every(n => n[2] && n[3]), 'Séneca: crea los nuevos con su unidad como grupo, en la materia y con pseudónimo', JSON.stringify(g1));
+    ok(g1.cerrado && g1.insignias >= 5 && g1.punto === 'Antes de importar alumnado de Séneca', 'Séneca: cierra el asistente, marca a los vinculados y deja un punto de restauración', JSON.stringify(g1));
+
+    const g2 = await pagina.evaluate(async () => {
+      const o = {};
+      editarAlumno('a1');
+      o.ficha = document.getElementById('alum-seneca-texto').textContent;
+      o.fichaVisible = !document.getElementById('alum-seneca-info').classList.contains('hidden');
+      document.getElementById('alum-grupo').value = '4º ESO C';
+      await guardarAlumno();
+      o.trasEditar = appState.alumnos.find(a => a.id === 'a1').seneca?.alumnoId;
+      openModalAlumno();
+      o.fichaNueva = document.getElementById('alum-seneca-info').classList.contains('hidden');
+      // Copias de seguridad: el campo nuevo se valida, se conserva y las copias antiguas siguen valiendo
+      const copia = JSON.parse(JSON.stringify({ materias: appState.materias, criterios: [], alumnos: appState.alumnos, actividades: [], evaluaciones: [] }));
+      o.copiaValida = validarDatosBackup(copia).valido;
+      o.copiaConserva = normalizarEstado(copia).alumnos.find(a => a.id === 'a1').seneca?.alumnoId;
+      o.antiguaValida = validarDatosBackup({ materias: appState.materias, alumnos: [{ id: 'v1', nombre: 'A', apellidos: 'B', materiaId: appState.materias[0].id }] }).valido;
+      return o;
+    });
+    ok(/Vinculado con Séneca \(entorno de pruebas\)/.test(g2.ficha) && g2.fichaVisible && g2.fichaNueva, 'Séneca: la ficha muestra el vínculo (y no aparece al añadir un alumno)', JSON.stringify(g2));
+    ok(g2.trasEditar === '1000001', 'Séneca: editar al alumno conserva su vínculo', String(g2.trasEditar));
+    ok(g2.copiaValida && g2.copiaConserva === '1000001' && g2.antiguaValida, 'Séneca: las copias con el campo nuevo y las antiguas sin él son válidas', JSON.stringify(g2));
+
+    // Segunda importación del mismo archivo: lo vinculado se reconoce por el identificador
+    const segunda = await pagina.evaluate(edu => emparejarAlumnadoSeneca(edu, appState.alumnos.filter(a => a.materiaId === appState.materias[0].id), 'formacion').filas.map(f => f.tipo), senFilas);
+    ok(JSON.stringify(segunda) === JSON.stringify(['vinculado', 'probable', 'vinculado', 'vinculado', 'vinculado', 'vinculado']), 'Séneca: una segunda importación reconoce a todos los ya vinculados', JSON.stringify(segunda));
+
+    await pagina.evaluate(() => { closeModals(); editarAlumno('a3'); window.__quitar = quitarVinculoSenecaAlumno(); });
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    await pagina.click('#btn-confirm-app-aceptar');
+    const quitado = await pagina.evaluate(async () => { await window.__quitar; const a = appState.alumnos.find(x => x.id === 'a3'); return { seneca: a.seneca, nombre: a.nombre, oculto: document.getElementById('alum-seneca-info').classList.contains('hidden') }; });
+    ok(quitado.seneca === undefined && quitado.nombre === 'Luis' && quitado.oculto, 'Séneca: «Quitar vínculo» borra solo el vínculo', JSON.stringify(quitado));
   } finally { await navegador.close(); servidor.close(); }
 }
 
