@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-TJmhxsiup73G2KM1bmM+ABxs+144kUxnlzloGfnXzBY='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-rUxra97YxPAPE6wnERiBe0i/7zCZJROsWu3shd8DVeY='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -323,7 +323,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.29 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.30 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1323,7 +1323,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li>Pulsa <strong>Nuevo Examen</strong> y rellena título, asignatura, grupo, evaluación y fecha.</li>
 <li>Elige cómo lo vas a calificar:
 <ul><li><strong>Por ejercicios:</strong> cada ejercicio tiene sus puntos y sus criterios. Puedes crearlos <strong>por número</strong> («5 ejercicios iguales»), <strong>troceando el enunciado</strong> pegado (detecta «1.», «Ejercicio 2»… y puntos como «(2 puntos)») o <strong>uno a uno</strong>. Gemini es opcional.</li>
-<li><strong>Nota global:</strong> una sola nota por alumno. Marcas los criterios que evalúa el examen (a mano o con «Proponer criterios con Gemini») y la nota se aplica por igual a todos ellos.</li></ul></li>
+<li><strong>Nota global:</strong> una sola nota por alumno. Marcas los criterios que evalúa el examen (a mano o con «Proponer criterios con Gemini») y la nota se aplica a todos ellos, repartiendo el peso del examen a partes iguales entre esos criterios.</li></ul></li>
 <li>Marca los criterios de cada ejercicio con las casillas. Con <strong>Aplicar estos criterios a todos los ejercicios</strong> te ahorras repetirlo.</li>
 <li>Elige si al corregir escribirás <strong>puntos</strong> de cada ejercicio (por ejemplo 1,5 de 2) o <strong>nota sobre 10</strong>.</li>
 <li>Pulsa <strong>Guardar Examen</strong>.</li>
@@ -1354,7 +1354,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li><strong>↑ ↓:</strong> cambian el ítem activo.</li>
 <li><strong>Enter:</strong> guarda y pasa al siguiente alumno pendiente.</li>
 </ul></div></details>
-                        <details class="ay-item" id="ay-q-5-2" data-kw="examen examenes corregir nota global puntos ejercicio calificacion calificaciones criterio criterios evaluacion nota notas puntuacion rubrica"><summary>¿Cómo corrijo un examen?</summary><div class="ay-resp"><p>Selecciona el examen en el corrector. Si es <strong>por ejercicios</strong>, escribe en cada uno los puntos obtenidos (o la nota sobre 10, según lo que hayas elegido; puedes cambiarlo arriba con «Escribir en»). La nota final se calcula sobre 10 y cada ejercicio cuenta como evidencia de sus criterios. Si es de <strong>nota global</strong>, escribe una sola nota (0–10), que se aplica a todos los criterios del examen.</p></div></details>
+                        <details class="ay-item" id="ay-q-5-2" data-kw="examen examenes corregir nota global puntos ejercicio calificacion calificaciones criterio criterios evaluacion nota notas puntuacion rubrica"><summary>¿Cómo corrijo un examen?</summary><div class="ay-resp"><p>Selecciona el examen en el corrector. Si es <strong>por ejercicios</strong>, escribe en cada uno los puntos obtenidos (o la nota sobre 10, según lo que hayas elegido; puedes cambiarlo arriba con «Escribir en»). La nota final se calcula sobre 10 y cada ejercicio cuenta como evidencia de sus criterios según sus puntos: un ejercicio de 3 puntos en un examen de 10 pesa un 30 %, repartido a partes iguales entre sus criterios. Si es de <strong>nota global</strong>, escribe una sola nota (0–10), que se aplica a todos los criterios del examen con el peso repartido a partes iguales.</p></div></details>
                         <details class="ay-item" id="ay-q-5-2b" data-kw="examen examenes hoja notas tabla toda la clase excel importar csv rapido alumnos columna nota dos columnas calificacion calificaciones puntuacion"><summary>¿Cómo meto rápido las notas de todo un examen?</summary><div class="ay-resp"><ul>
 <li><strong>Hoja de notas:</strong> en el corrector, con un examen seleccionado, pulsa <strong>Hoja de notas (todo el alumnado)</strong>. Verás una tabla con un alumno por fila: escribe las notas seguidas, usa <strong>Tab</strong> para pasar a la siguiente celda y <strong>Enter</strong> o la flecha ↓ para bajar al siguiente alumno. Al terminar pulsa <strong>Guardar notas</strong> (se crea antes un punto de restauración).</li>
 <li><strong>Desde Excel o CSV:</strong> pulsa <strong>Importar notas desde Excel/CSV</strong>. En un examen de <strong>nota global</strong> basta un archivo con dos columnas: alumno (nombre o email) y nota. En uno por ejercicios, asigna cada columna a su ejercicio e indica si las notas están en puntos o sobre 10. Los nombres pueden ir como «Nombre Apellidos», «Apellidos Nombre» o «Apellidos, Nombre».</li>
@@ -1409,7 +1409,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 </ul></div></details>
                         <details class="ay-item" id="ay-q-7-1" data-kw="boletin calculo calificacion calificaciones criterio criterios csv evaluacion excel ficha hoja informe nota notas plantilla puntuacion reporte rubrica xlsx"><summary>¿Cómo se calcula la nota LOMLOE?</summary><div class="ay-resp"><ol>
 <li>Cada ítem de rúbrica o ejercicio de examen vinculado a un criterio cuenta como una <strong>evidencia</strong> de ese criterio.</li>
-<li>Se promedian las evidencias de cada criterio. Si hay una recuperación mejor que la media, la sustituye.</li>
+<li>Se promedian las evidencias de cada criterio, ponderadas por lo que vale cada una: el peso del ítem de rúbrica o los puntos del ejercicio, repartidos entre sus criterios. Si hay una recuperación mejor que la media, la sustituye.</li>
 <li>Dentro de cada competencia se usan los criterios con peso positivo si los hay; si ninguno tiene peso, se promedian por igual.</li>
 <li>Al final se promedian por igual las competencias evaluadas. El resultado es la <strong>media LOMLOE</strong> (0–10).</li>
 </ol>
@@ -1856,7 +1856,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
             <fieldset class="ex-modos">
                 <legend class="text-xs font-bold text-slate-700 mb-1">¿Cómo vas a calificar este examen?</legend>
                 <label class="ex-modo"><input type="radio" name="examen-modo" id="examen-modo-ejercicios" value="ejercicios" checked data-onchange="cambiarModoExamen()"><span><strong>Por ejercicios</strong><small>Una nota (o puntos) por cada ejercicio, con su peso y sus criterios.</small></span></label>
-                <label class="ex-modo"><input type="radio" name="examen-modo" id="examen-modo-global" value="global" data-onchange="cambiarModoExamen()"><span><strong>Nota global</strong><small>Una sola nota por alumno. Se reparte por igual entre los criterios que marques.</small></span></label>
+                <label class="ex-modo"><input type="radio" name="examen-modo" id="examen-modo-global" value="global" data-onchange="cambiarModoExamen()"><span><strong>Nota global</strong><small>Una sola nota por alumno. Se aplica a los criterios que marques, con el peso repartido a partes iguales.</small></span></label>
             </fieldset>
 
             <div><label for="examen-enunciado" class="block text-xs font-semibold text-slate-600 mb-1">Enunciado del examen <span class="font-normal text-slate-400">(opcional: solo hace falta para trocearlo o analizarlo con Gemini)</span></label><textarea id="examen-enunciado" rows="5" class="w-full border border-slate-300 rounded-lg p-2 text-sm" placeholder="Pega aquí el enunciado. Si cada ejercicio indica su puntuación entre paréntesis, por ejemplo (2 puntos), se detectará."></textarea></div>
@@ -1874,7 +1874,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <div id="examen-panel-global" class="space-y-3 hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <p class="text-xs text-slate-600 max-w-md">Marca los criterios que evalúa el examen. Cada alumno tendrá <strong>una sola nota</strong>, que se aplicará por igual a todos ellos.</p>
+                    <p class="text-xs text-slate-600 max-w-md">Marca los criterios que evalúa el examen. Cada alumno tendrá <strong>una sola nota</strong>, que se aplicará a todos ellos con el peso del examen repartido a partes iguales.</p>
                     <div class="flex flex-wrap gap-2"><button type="button" class="ex-btn" data-onclick="marcarTodosCriteriosExamen('g', true)">Marcar todos</button><button type="button" class="ex-btn" data-onclick="marcarTodosCriteriosExamen('g', false)">Quitar todos</button><button type="button" id="btn-criterios-global-ia" data-onclick="proponerCriteriosGlobalesConIA()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-3 py-2 rounded-lg text-xs"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Proponer criterios con Gemini</button></div>
                 </div>
                 <p id="examen-estado-global" class="text-xs text-indigo-700"></p>
@@ -1897,7 +1897,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.29 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.30 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -3589,10 +3589,10 @@ SOFTWARE.</pre></details>
             return { nota10: redondear4(v) };
         }
         function textoInstruccionesExamen(act) {
-            if (esExamenGlobal(act)) return 'Escribe la <strong>nota global del examen</strong> (de 0 a 10). Esa nota se reparte por igual entre todos los criterios que evalúa el examen.';
+            if (esExamenGlobal(act)) return 'Escribe la <strong>nota global del examen</strong> (de 0 a 10). Esa nota se aplica a todos los criterios que evalúa el examen, con el peso repartido a partes iguales.';
             return modoEntradaExamen(act) === 'puntos'
-                ? 'Escribe los <strong>puntos obtenidos</strong> en cada ejercicio (sobre el máximo de cada uno). La nota final se calcula sobre 10 y cada ejercicio cuenta como evidencia de sus criterios.'
-                : 'Califica cada ejercicio de 0 a 10. La nota final ponderará cada calificación según el peso del ejercicio; cada ejercicio cuenta como una evidencia de sus criterios, igual que un ítem de rúbrica.';
+                ? 'Escribe los <strong>puntos obtenidos</strong> en cada ejercicio (sobre el máximo de cada uno). La nota final se calcula sobre 10 y cada ejercicio cuenta en sus criterios según sus puntos.'
+                : 'Califica cada ejercicio de 0 a 10. La nota final ponderará cada calificación según el peso del ejercicio; cada ejercicio cuenta en sus criterios según ese peso, igual que un ítem de rúbrica.';
         }
         function textoRangoExamen(act, totalPeso) {
             return esExamenGlobal(act) ? 'Examen · nota global 0–10' : `Examen · ${Number(totalPeso).toFixed(2)} puntos de peso → 0–10`;
@@ -3778,15 +3778,22 @@ SOFTWARE.</pre></details>
             const sumaPesos = evaluados.reduce((s,ej)=>s+(Number(ej.maxPuntos)||0),0);
             const sumaObtenida = evaluados.reduce((s,ej)=>s+((Number(puntuaciones[ej.id])||0)/10)*(Number(ej.maxPuntos)||0),0);
             const notaFinal = sumaPesos > 0 ? Math.max(0,Math.min(10,redondear2(sumaObtenida/sumaPesos*10))) : null;
+            // Nota por criterio (v2.30), con la misma regla que los pesos de rúbrica: cada ejercicio pesa sus puntos sobre el total
+            // del examen (en %), ese peso se reparte a partes iguales entre sus criterios y la nota del criterio es la media
+            // ponderada por esa parte. dato.peso es lo que vale el criterio en el examen (sobre 100) para combinarlo con otras actividades.
+            const totalPuntosExamen = (ejercicios || []).reduce((s,ej)=>s+Math.max(0,Number(ej.maxPuntos)||0),0);
             const porCriterio = new Map();
             evaluados.forEach(ej => {
                 const max = Number(ej.maxPuntos)||0;
-                if (max <= 0) return;
+                if (max <= 0 || totalPuntosExamen <= 0) return;
                 const nota = Math.max(0,Math.min(10,Number(puntuaciones[ej.id])));
-                [...new Set((ej.criteriosIds || []).map(String))].forEach(cid => {
+                const ids = [...new Set((ej.criteriosIds || []).map(String).filter(Boolean))];
+                if (!ids.length) return;
+                const parte = max / totalPuntosExamen * 100 / ids.length;
+                ids.forEach(cid => {
                     if (!porCriterio.has(cid)) porCriterio.set(cid,{sumaPonderada:0,peso:0,ejercicios:[]});
                     const dato=porCriterio.get(cid);
-                    dato.sumaPonderada += nota*max; dato.peso += max; dato.ejercicios.push({ejercicio:ej,nota,obtenido:Number(puntuaciones[ej.id]),max});
+                    dato.sumaPonderada += nota*parte; dato.peso += parte; dato.ejercicios.push({ejercicio:ej,nota,obtenido:Number(puntuaciones[ej.id]),max,peso:parte});
                 });
             });
             const notasCriterio = Object.fromEntries([...porCriterio.entries()].map(([cid,d])=>[cid,redondear2((d.sumaPonderada/d.peso))]));
@@ -3811,8 +3818,8 @@ SOFTWARE.</pre></details>
             const global=esExamenGlobal(examen), modo=modoEntradaExamen(examen);
             const codigos=ej=>((ej.criteriosIds||[]).map(id=>(appState.criterios||[]).find(c=>String(c.id)===String(id))?.codigo).filter(Boolean)).map(escaparHtmlSeguro).join(', ')||'Sin criterio asignado';
             const banner=global
-                ? `<div class="rounded-xl bg-violet-50 border border-violet-200 p-3 text-xs text-violet-900"><strong>Examen con nota global:</strong> escribe la nota del examen. Se reparte por igual entre sus ${(ejercicios[0]?.criteriosIds||[]).length} criterios.</div>`
-                : `<div class="rounded-xl bg-violet-50 border border-violet-200 p-3 text-xs text-violet-900 flex flex-wrap items-center justify-between gap-2"><span><strong>Examen:</strong> ${modo==='puntos'?'escribe los puntos obtenidos en cada ejercicio (sobre su máximo)':'escribe la nota 0–10 de cada ejercicio'}. Se normaliza a 10 y se traslada a los criterios.</span><label class="font-semibold">Escribir en: <select data-onchange="cambiarModoEntradaExamen(this.value)" class="ml-1 border border-violet-300 rounded-lg px-2 py-1 bg-white text-xs"><option value="puntos" ${modo==='puntos'?'selected':''}>Puntos del ejercicio</option><option value="sobre10" ${modo==='sobre10'?'selected':''}>Nota sobre 10</option></select></label></div>`;
+                ? `<div class="rounded-xl bg-violet-50 border border-violet-200 p-3 text-xs text-violet-900"><strong>Examen con nota global:</strong> escribe la nota del examen. Se aplica a sus ${(ejercicios[0]?.criteriosIds||[]).length} criterios, con el peso repartido a partes iguales.</div>`
+                : `<div class="rounded-xl bg-violet-50 border border-violet-200 p-3 text-xs text-violet-900 flex flex-wrap items-center justify-between gap-2"><span><strong>Examen:</strong> ${modo==='puntos'?'escribe los puntos obtenidos en cada ejercicio (sobre su máximo)':'escribe la nota 0–10 de cada ejercicio'}. Se normaliza a 10 y se traslada a los criterios según los puntos de cada ejercicio.</span><label class="font-semibold">Escribir en: <select data-onchange="cambiarModoEntradaExamen(this.value)" class="ml-1 border border-violet-300 rounded-lg px-2 py-1 bg-white text-xs"><option value="puntos" ${modo==='puntos'?'selected':''}>Puntos del ejercicio</option><option value="sobre10" ${modo==='sobre10'?'selected':''}>Nota sobre 10</option></select></label></div>`;
             container.innerHTML=banner+ejercicios.map((ej,idx)=>{
                 const valor=valorEntradaExamen(ej,currentPuntuacionesCorrector[ej.id],modo);
                 const etiqueta=global?'Nota del examen':'Nota';
@@ -5816,7 +5823,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.29', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.30', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -8913,18 +8920,14 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     const resultadoExamen = calcularResultadoExamen(ejerciciosExamen, puntuacionesExamen);
                     resultadoExamen.detalleCriterios.forEach((detalle, cid) => {
                         if (!destino[cid]) destino[cid] = [];
-                        // Evaluación ordinaria: cada ejercicio evaluado cuenta como una evidencia del criterio, igual que cada ítem de una rúbrica.
-                        // Recuperación: se mantiene la nota del examen en ese criterio (el cálculo de la «mejor recuperación» no cambia).
-                        // Con los pesos por actividad (v2.26), el examen aporta una nota por criterio con un peso igual al porcentaje de
-                        // ejercicios evaluados que lo trabajan; dentro del examen se mantiene el cálculo anterior (media de sus ejercicios).
-                        if (contexto.esRecuperacion) destino[cid].push({ nota: resultadoExamen.notasCriterio[cid], peso: 100 });
-                        else {
-                            const notasEj = detalle.ejercicios.map(({ nota }) => nota);
-                            const pesoExamen = resultadoExamen.evaluados.length ? notasEj.length / resultadoExamen.evaluados.length * 100 : 0;
-                            if (notasEj.length) destino[cid].push({ nota: notasEj.reduce((a, b) => a + b, 0) / notasEj.length, peso: pesoExamen });
-                        }
+                        // Igual que una rúbrica con pesos (v2.30): el examen aporta la nota del criterio ponderada por los puntos de cada
+                        // ejercicio (repartidos entre sus criterios), con un peso igual a lo que vale el criterio en el examen.
+                        // Recuperación: se compara esa misma nota (el cálculo de la «mejor recuperación» no cambia).
+                        if (detalle.peso <= 0) return;
+                        const notaCriterioExamen = detalle.sumaPonderada / detalle.peso;
+                        destino[cid].push({ nota: notaCriterioExamen, peso: contexto.esRecuperacion ? 100 : detalle.peso });
                         if (!detalleEvidencias[cid]) detalleEvidencias[cid] = [];
-                        detalle.ejercicios.forEach(({ejercicio,nota,obtenido,max}) => detalleEvidencias[cid].push({actividad:contexto.tituloActividad||act?.titulo||'Examen',item:String(ejercicio.enunciado||'Ejercicio').slice(0,100),puntuacion:obtenido,maximo:max,nota,recuperacion:contexto.esRecuperacion,grupo:contexto.grupo,trimestre:contexto.trimestre,materiaId:contexto.materiaId}));
+                        detalle.ejercicios.forEach(({ejercicio,nota,obtenido,max,peso}) => detalleEvidencias[cid].push({actividad:contexto.tituloActividad||act?.titulo||'Examen',item:String(ejercicio.enunciado||'Ejercicio').slice(0,100),puntuacion:obtenido,maximo:max,nota,peso,recuperacion:contexto.esRecuperacion,grupo:contexto.grupo,trimestre:contexto.trimestre,materiaId:contexto.materiaId}));
                     });
                     return;
                 }
@@ -11111,7 +11114,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.29', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.30', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });

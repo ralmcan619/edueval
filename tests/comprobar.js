@@ -135,6 +135,51 @@ async function comprobacionesNavegador() {
     ok(casi(w.notaTrasPesos, 5) && w.puntoRestauracion, 'Pesos: al guardar 50/50 se recalcula la nota guardada (7,5 -> 5) con punto de restauración', `${w.notaTrasPesos} ${w.puntoRestauracion}`);
     ok(JSON.stringify(w.pesosGuardados) === '[50,50]', 'Pesos: se guardan en la rúbrica', JSON.stringify(w.pesosGuardados));
 
+    // ===== Exámenes: nota por criterio ponderada por los puntos de cada ejercicio (v2.30) =====
+    const x = await pagina.evaluate(() => {
+      const o = {};
+      const mat = appState.materias[0].id;
+      const nv = [{ puntos: 0 }, { puntos: 10 }];
+      const examen = (id, ejercicios, extra = {}) => ({ id, materiaId: mat, titulo: id, tipo: 'examen', trimestre: '1', ejercicios, ...extra });
+      const evEx = (id, act, notas, extra = {}) => ({ id, actividadId: act.id, alumnoId: 'S', examenSnapshot: JSON.parse(JSON.stringify(act.ejercicios)), puntuacionesEjercicios: notas, escalaPuntuacionEjercicios: 10, ...extra });
+      const tarea = (id, cid) => ({ id, materiaId: mat, titulo: id, tipo: 'actividad', trimestre: '1', rubrica: [{ id: 'u', peso: 100, criteriosOficialesIds: [cid], niveles: nv }] });
+      const evT = (id, actId, p) => ({ id, actividadId: actId, alumnoId: 'S', puntuaciones: { u: p }, notaFinal: p });
+      const prep = (acts, evs) => { appState.actividades = acts; appState.evaluaciones = evs; return calcularNotasCriteriosAlumno('S', mat, ''); };
+      // Caso del fallo: 1 punto con 10 y 9 puntos con 0 -> examen 1,00 y criterio 1,00 (antes 5,00)
+      const E1 = examen('E1', [{ id: 'j1', maxPuntos: 1, criteriosIds: ['A'] }, { id: 'j2', maxPuntos: 9, criteriosIds: ['A'] }]);
+      o.notaE1 = calcularResultadoExamen(E1.ejercicios, { j1: 10, j2: 0 }).notaFinal;
+      o.A1 = prep([E1], [evEx('x1', E1, { j1: 10, j2: 0 })]).A?.media;
+      // Ejercicio con dos criterios: 4 puntos (A y B) con 10 y 6 puntos (B) con 5 -> A 10 (peso 20), B 6,25 (peso 80)
+      const E2 = examen('E2', [{ id: 'k1', maxPuntos: 4, criteriosIds: ['A', 'B'] }, { id: 'k2', maxPuntos: 6, criteriosIds: ['B'] }]);
+      let n = prep([E2], [evEx('x2', E2, { k1: 10, k2: 5 })]);
+      o.A2 = n.A?.media; o.B2 = n.B?.media;
+      o.pesoEvidenciaA = n.A?.detalleEvidencias?.[0]?.peso;
+      // Combinado con una tarea donde A vale 100 % y saca 0: (10·20 + 0·100) / 120 = 1,67
+      o.A2tarea = prep([E2, tarea('T1', 'A')], [evEx('x2', E2, { k1: 10, k2: 5 }), evT('t1', 'T1', 0)]).A?.media;
+      // Corrección parcial: el peso se calcula sobre los puntos de todo el examen (B solo vale 20 con k1 corregido)
+      const parcial = calcularResultadoExamen(E2.ejercicios, { k1: 10, k2: null });
+      o.pesoParcialB = parcial.detalleCriterios.get('B')?.peso;
+      // Nota global con 4 criterios: 25 % a cada uno. Con una tarea de A (100 %) con 4: (7·25 + 4·100) / 125 = 4,6
+      const G = examen('G', [{ id: 'g', enunciado: 'Nota global del examen', maxPuntos: 10, criteriosIds: ['A', 'B', 'C', 'D'] }], { modoCalificacion: 'global' });
+      n = prep([G, tarea('T1', 'A')], [evEx('xg', G, { g: 7 }), evT('t1', 'T1', 4)]);
+      o.Aglobal = n.A?.media; o.Bglobal = n.B?.media;
+      // Recuperación: compara la nota ponderada del examen (1,00), no la media simple (5,00)
+      const R = examen('R', E1.ejercicios, { esRecuperacion: true });
+      n = prep([R, tarea('T1', 'A')], [evEx('xr', R, { j1: 10, j2: 0 }), evT('t1', 'T1', 0)]);
+      o.recMejor = n.A?.mejorRecuperacion; o.recA = n.A?.media;
+      // Nota final importada sin detalle (Classroom): todos los ejercicios con esa nota -> criterio 6
+      o.soloFinal = prep([E2], [evEx('xs', E2, {}, { notaSoloFinal: true, notaFinal: 6 })]).A?.media;
+      return o;
+    });
+    ok(casi(x.notaE1, 1) && casi(x.A1, 1), 'Examen: ejercicio de 1 punto con 10 y de 9 con 0 -> examen 1,00 y criterio 1,00', `${x.notaE1} ${x.A1}`);
+    ok(casi(x.A2, 10) && casi(x.B2, 6.25), 'Examen: ejercicio con dos criterios reparte sus puntos -> A 10 y B 6,25', `${x.A2} ${x.B2}`);
+    ok(casi(x.pesoEvidenciaA, 20), 'Examen: el detalle de evidencias muestra el peso del ejercicio en el criterio (20)', String(x.pesoEvidenciaA));
+    ok(casi(x.A2tarea, 1.67), 'Examen: entre actividades pesa lo que vale el criterio en el examen (1,67)', String(x.A2tarea));
+    ok(casi(x.pesoParcialB, 20), 'Examen: corrección parcial, el peso se cuenta sobre los puntos de todo el examen', String(x.pesoParcialB));
+    ok(casi(x.Aglobal, 4.6) && casi(x.Bglobal, 7), 'Examen de nota global: 25 % a cada uno de sus 4 criterios (A 4,60)', `${x.Aglobal} ${x.Bglobal}`);
+    ok(casi(x.recMejor, 1) && casi(x.recA, 1), 'Examen de recuperación: usa la nota ponderada por puntos (1,00)', `${x.recMejor} ${x.recA}`);
+    ok(casi(x.soloFinal, 6), 'Examen con nota final importada sin detalle: el criterio toma esa nota', String(x.soloFinal));
+
     // ===== Importar rúbrica desde CSV o JSON (v2.27) =====
     await pagina.evaluate(() => {
       const mat = appState.materias[0].id;
