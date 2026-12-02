@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-Q/6WTxjw66zizXbVJxPDfo0+7JoFvNI2pSU8zv7nk7s='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-P9U+AsUVAZZohVd0Qp2MTxOgerF/heRKtkyWF7OyRuo='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -5636,8 +5636,23 @@ SOFTWARE.</pre></details>
                 return o;
             });
         }
+        // SheetJS lee un CSV sin BOM como Windows-1252. Si el texto es UTF-8 válido con caracteres no ASCII
+        // (CSV de Google Sheets, LibreOffice o el Bloc de notas), se le añade el BOM para que se lea como UTF-8.
+        // No toca Excel (.xlsx/.xls/.ods), los CSV que ya traen BOM ni los que vienen en Windows-1252 (no son UTF-8 válido).
+        function marcarCsvUtf8SinBom(datos) {
+            if (typeof datos !== 'string' || datos.length < 2) return datos;
+            const c0 = datos.charCodeAt(0), c1 = datos.charCodeAt(1);
+            if ((c0 === 0x50 && c1 === 0x4B) || (c0 === 0xD0 && c1 === 0xCF)) return datos;   // ZIP (xlsx, ods) u OLE (xls)
+            if ((c0 === 0xEF && c1 === 0xBB) || (c0 === 0xFF && c1 === 0xFE) || (c0 === 0xFE && c1 === 0xFF)) return datos; // ya tiene BOM
+            if (!/[\x80-\xFF]/.test(datos)) return datos;   // solo ASCII: no hay nada que decodificar
+            const bytes = new Uint8Array(datos.length);
+            for (let i = 0; i < datos.length; i++) { const c = datos.charCodeAt(i); if (c > 0xFF) return datos; bytes[i] = c; }
+            try { new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch (_) { return datos; }
+            return '\xEF\xBB\xBF' + datos;
+        }
         function leerFilasExcelSeguro(datos, opcionesFilas) {
             return new Promise((resolve, reject) => {
+                datos = marcarCsvUtf8SinBom(datos);
                 if ((datos?.length || datos?.byteLength || 0) > 20000000) return reject(new Error('El archivo es demasiado grande (máximo 20 MB).'));
                 const enHiloPrincipal = () => {
                     try {

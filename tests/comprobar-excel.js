@@ -74,6 +74,21 @@ async function comprobacionesNavegador() {
     ok(JSON.stringify(r.xlsx) === JSON.stringify([['Nombre', 'Grupo', 'Nota'], ['Ana Núñez', '4ºA', 7.5], ['Íñigo Peña', '4ºB', '=1+1']]), 'Lee .xlsx (acentos, números y texto que parece fórmula)', JSON.stringify(r.xlsx));
     ok(r.objetos?.[0]?.Nombre === 'Ana Núñez' && r.objetos?.[1]?.Grupo === '4ºB', 'Lee .xlsx como filas con cabecera', JSON.stringify(r.objetos));
     ok(r.csv?.[1]?.[0] === 'José Gómez', 'Lee CSV en UTF-8 con BOM (el «CSV UTF-8» de Excel)', JSON.stringify(r.csv));
+    // CSV: UTF-8 sin BOM (Google Sheets, LibreOffice, Bloc de notas), UTF-8 con BOM (Excel «CSV UTF-8») y Windows-1252 (Excel «CSV» en español)
+    const c = await pagina.evaluate(async () => {
+      const utf8 = t => unescape(encodeURIComponent(t));
+      const cp1252 = t => [...t].map(ch => ({ 'é': '\xE9', 'ó': '\xF3', 'º': '\xBA', 'ñ': '\xF1', 'Ñ': '\xD1', 'í': '\xED' })[ch] || ch).join('');
+      const txt = 'Nombre;Población\r\nJosé Gómez;Peñíscola 1ºC\r\n';
+      const leer = async d => (await leerFilasExcelSeguro(d, { header: 1, defval: '' }))[1];
+      return { sinBom: await leer(utf8(txt)), conBom: await leer(utf8('\uFEFF' + txt)), ansi: await leer(cp1252(txt)), soloAscii: await leer('a;b\r\nc;d\r\n'),
+        objetos: (await leerFilasExcelSeguro(utf8(txt), { defval: '' }))[0] };
+    });
+    const esperado = '["José Gómez","Peñíscola 1ºC"]';
+    ok(JSON.stringify(c.sinBom) === esperado, 'Lee CSV en UTF-8 sin BOM', JSON.stringify(c.sinBom));
+    ok(JSON.stringify(c.conBom) === esperado, 'Lee CSV en UTF-8 con BOM', JSON.stringify(c.conBom));
+    ok(JSON.stringify(c.ansi) === esperado, 'Lee CSV en Windows-1252 (Excel en español)', JSON.stringify(c.ansi));
+    ok(JSON.stringify(c.soloAscii) === '["c","d"]', 'Lee CSV solo ASCII', JSON.stringify(c.soloAscii));
+    ok(c.objetos?.['Población'] === 'Peñíscola 1ºC', 'Cabeceras con acentos en CSV UTF-8 sin BOM', JSON.stringify(c.objetos));
     ok(JSON.stringify(r.formula) === '[["A"],[1],[2]]', 'Con fórmulas, lee el valor guardado', JSON.stringify(r.formula));
     ok(r.basuraError !== undefined || Array.isArray(r.basura), 'Un archivo dañado da error controlado', JSON.stringify(r.basura || r.basuraError));
     ok(r.workers >= 5, 'La lectura se hace en el worker aislado', String(r.workers));
