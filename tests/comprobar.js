@@ -146,6 +146,7 @@ async function comprobacionesNavegador() {
       abrirEditorRubrica('IMP'); abrirPanelImportarRubrica();
     });
     const subir = async (name, buffer) => {
+      await pagina.evaluate(() => { document.getElementById('preview-importar-rubrica').innerHTML = ''; });
       await pagina.setInputFiles('#file-importar-rubrica', { name, mimeType: 'application/octet-stream', buffer });
       await pagina.waitForFunction(() => document.getElementById('preview-importar-rubrica').textContent.trim() !== '');
       return pagina.evaluate(() => ({ texto: document.getElementById('preview-importar-rubrica').textContent.replace(/\s+/g, ' '), bloqueado: document.getElementById('btn-cargar-importar-rubrica').disabled }));
@@ -184,10 +185,40 @@ async function comprobacionesNavegador() {
     p = await subir('malo.csv', Buffer.from(csvMalo, 'utf8'));
     ok(p.bloqueado && /Faltan pesos en: fila 3/.test(p.texto) && /«cinco» no es un número/.test(p.texto) && /el reparto suma 55 y el ítem pesa 60/.test(p.texto)
       && /todos los niveles valen 3/.test(p.texto) && /reparto de todos los criterios o de ninguno/.test(p.texto), 'Importar: errores por fila bloquean la carga', p.texto.slice(0, 600));
-    p = await subir('rubrica.xlsx', Buffer.from('PK\x03\x04xxxx', 'latin1'));
-    ok(p.bloqueado && /Excel aún no está disponible/.test(p.texto), 'Importar: un .xlsx no se lee con la librería antigua y explica cómo guardarlo como CSV', p.texto);
+    p = await subir('roto.xlsx', Buffer.from('PK\x03\x04xxxx', 'latin1'));
+    ok(p.bloqueado && /No se pudo leer el archivo de Excel/.test(p.texto), 'Importar: un .xlsx dañado da un error claro', p.texto);
+    // Excel real: pesos con formato de porcentaje (30 % se guarda como 0,3), números y textos
+    const xlsx = await pagina.evaluate(() => {
+      const ws = XLSX.utils.aoa_to_sheet([['Ítem', 'Peso (%)', 'Criterios', 'Nivel 1 · puntos', 'Nivel 1 · descriptor', 'Nivel 2 · puntos', 'Nivel 2 · descriptor'],
+        ['Uno', 0.3, 'DIG.4.1.1 (20), DIG.4.2.1 (10)', 0, '=SUMA(1)', 7.5, 'Bien'], ['Dos', 0.7, 'DIG.4.2.1', 0, 'Mal', 7.5, 'Bien']]);
+      ws.B2.z = '0%'; ws.B3.z = '0%';
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Rúbrica');
+      return XLSX.write(wb, { type: 'base64', bookType: 'xlsx' });
+    });
+    p = await subir('rubrica.xlsx', Buffer.from(xlsx, 'base64'));
+    const xr = await pagina.evaluate(() => estadoImportRubrica.analisis.items.map(i => ({ n: i.nombre, w: i.peso, c: i.criterios.map(c => c.criterioId + ':' + c.reparto), d: i.niveles.map(n => n.puntos + '|' + n.desc) })));
+    ok(!p.bloqueado && JSON.stringify(xr) === JSON.stringify([{ n: 'Uno', w: 30, c: ['cA:20', 'cB:10'], d: ['0|=SUMA(1)', '7.5|Bien'] }, { n: 'Dos', w: 70, c: ['cB:null'], d: ['0|Mal', '7.5|Bien'] }]),
+      'Importar Excel (.xlsx): pesos en %, reparto, decimales y textos que parecen fórmulas', p.texto.slice(0, 200) + ' ' + JSON.stringify(xr));
+    // Plantilla y exportación en Excel: se descargan y se pueden volver a importar
+    const bajar = async (accion) => {
+      const [d] = await Promise.all([pagina.waitForEvent('download', { timeout: 10000 }), pagina.evaluate(accion)]);
+      return { nombre: d.suggestedFilename(), buffer: fs.readFileSync(await d.path()) };
+    };
+    const pl = await bajar(() => descargarPlantillaRubrica('xlsx'));
+    const hojas = await pagina.evaluate(b => XLSX.read(b, { type: 'base64' }).SheetNames, pl.buffer.toString('base64'));
+    p = await subir(pl.nombre, pl.buffer);
+    ok(/\.xlsx$/.test(pl.nombre) && JSON.stringify(hojas) === '["Rúbrica","Instrucciones","Criterios"]' && !p.bloqueado, 'Plantilla Excel: hojas Rúbrica, Instrucciones y Criterios, y se importa sin errores', JSON.stringify(hojas) + ' ' + p.texto.slice(0, 200));
+    await pagina.evaluate(() => cargarImportacionRubricaEnEditor());
+    const antes = await pagina.evaluate(() => JSON.stringify(tempRubricaEditorState.map(({ id, ...x }) => x)));
+    const ex = await bajar(() => exportarRubricaFormatoImportacion('xlsx'));
+    await pagina.evaluate(() => abrirPanelImportarRubrica());
+    p = await subir(ex.nombre, ex.buffer);
+    await pagina.evaluate(() => cargarImportacionRubricaEnEditor());
+    const despues = await pagina.evaluate(() => JSON.stringify(tempRubricaEditorState.map(({ id, ...x }) => x)));
+    ok(!p.bloqueado && antes === despues, 'Exportar en Excel y volver a importar da la misma rúbrica', antes + ' / ' + despues);
+    await pagina.evaluate(() => abrirPanelImportarRubrica());
     p = await subir('cambiado.csv', Buffer.from('PK\x03\x04xxxx', 'latin1'));
-    ok(p.bloqueado && /Excel con extensión cambiada/.test(p.texto), 'Importar: detecta un Excel renombrado a .csv', p.texto);
+    ok(p.bloqueado && /Excel con la extensión cambiada/.test(p.texto), 'Importar: detecta un Excel renombrado a .csv', p.texto);
     p = await subir('hostil.json', Buffer.from('{"items":[{"nombre":"x","__proto__":{"admin":true},"niveles":[{"puntos":0},{"puntos":1}]}]}', 'utf8'));
     ok(p.bloqueado && /claves no permitidas/.test(p.texto), 'Importar JSON: rechaza __proto__', p.texto);
 

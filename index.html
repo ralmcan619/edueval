@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-NSKxT8zkuPjXVaWB4XtT7dpb+VFydosqrUPUIM4pOUc='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-SalHvyR1IhmFzqDJCw3a+Fu/zGYjB5/vPGIbn8Kjbuw='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -338,7 +338,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.27 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.28 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1912,7 +1912,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.27 LOMLOE · Versión de pruebas</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.28 LOMLOE · Versión de pruebas</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -2368,7 +2368,7 @@ SOFTWARE.</pre></details>
                                 <option value="">Copiar rúbrica desde...</option>
                             </select>
                         </div>
-                        <button type="button" id="btn-importar-rubrica" data-onclick="abrirPanelImportarRubrica()" title="Importa ítems, pesos, criterios y niveles desde un archivo CSV o JSON" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
+                        <button type="button" id="btn-importar-rubrica" data-onclick="abrirPanelImportarRubrica()" title="Importa ítems, pesos, criterios y niveles desde un archivo Excel, CSV o JSON" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
                             <i class="fa-solid fa-file-import mr-1.5"></i> Importar rúbrica
                         </button>
                         <button type="button" id="btn-exportar-rubrica-classroom" data-onclick="exportarRubricaClassroom()" title="Descarga la rúbrica en el formato de hoja de cálculo que Google Classroom permite importar" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
@@ -2387,16 +2387,18 @@ SOFTWARE.</pre></details>
                     <div class="flex flex-wrap justify-between items-start gap-2">
                         <div>
                             <p class="text-sm font-bold text-slate-800"><i class="fa-solid fa-file-import text-sky-600 mr-1.5"></i>Importar rúbrica desde archivo</p>
-                            <p class="text-[11px] text-slate-600">CSV (se edita en Excel) o JSON. Incluye ítems, pesos, criterios con su reparto y niveles. Nada se guarda hasta que pulses «Guardar Rúbrica».</p>
+                            <p class="text-[11px] text-slate-600">Excel (.xlsx), CSV o JSON. Incluye ítems, pesos, criterios con su reparto y niveles. Nada se guarda hasta que pulses «Guardar Rúbrica».</p>
                         </div>
                         <div class="flex flex-wrap gap-1.5 text-[11px]">
+                            <button type="button" data-onclick="descargarPlantillaRubrica('xlsx')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-download mr-1"></i>Plantilla Excel</button>
                             <button type="button" data-onclick="descargarPlantillaRubrica('csv')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-download mr-1"></i>Plantilla CSV</button>
                             <button type="button" data-onclick="descargarPlantillaRubrica('json')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-download mr-1"></i>Plantilla JSON</button>
+                            <button type="button" data-onclick="exportarRubricaFormatoImportacion('xlsx')" title="Descarga esta rúbrica en el formato de la plantilla para editarla fuera y volver a importarla" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-file-export mr-1"></i>Esta rúbrica (Excel)</button>
                             <button type="button" data-onclick="exportarRubricaFormatoImportacion('csv')" title="Descarga esta rúbrica en el formato de la plantilla para editarla fuera y volver a importarla" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-file-export mr-1"></i>Esta rúbrica (CSV)</button>
                             <button type="button" data-onclick="exportarRubricaFormatoImportacion('json')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-file-export mr-1"></i>Esta rúbrica (JSON)</button>
                         </div>
                     </div>
-                    <input type="file" id="file-importar-rubrica" accept=".csv,.json,.txt,.tsv,.xlsx,.xls" aria-label="Archivo de rúbrica" class="w-full border border-slate-300 bg-white rounded-lg p-2 text-xs" data-onchange="procesarArchivoImportarRubrica(event)">
+                    <input type="file" id="file-importar-rubrica" accept=".xlsx,.xls,.ods,.csv,.json,.txt,.tsv" aria-label="Archivo de rúbrica" class="w-full border border-slate-300 bg-white rounded-lg p-2 text-xs" data-onchange="procesarArchivoImportarRubrica(event)">
                     <div class="flex flex-wrap gap-4 text-xs text-slate-700">
                         <label class="flex items-center gap-1.5"><input type="radio" name="imp-rubrica-modo" id="imp-rubrica-modo-reemplazar" checked> Reemplazar la rúbrica actual</label>
                         <label class="flex items-center gap-1.5"><input type="radio" name="imp-rubrica-modo" id="imp-rubrica-modo-anadir"> Añadir al final</label>
@@ -5814,7 +5816,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.27', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.28', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -8109,7 +8111,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const act = (appState.actividades || []).find(a => String(a.id) === String(actId));
             renderRubricaEditorList(act ? act.materiaId : null);
         }
-        // ===== IMPORTAR / EXPORTAR RÚBRICA (CSV y JSON) =====
+        // ===== IMPORTAR / EXPORTAR RÚBRICA (Excel, CSV y JSON) =====
         // Los datos del archivo nunca se insertan como HTML sin escapar ni se copian con spread/Object.assign:
         // los ítems se construyen campo a campo y los ids se generan siempre en la app.
         const IMP_RUB = { maxBytes: 1024 * 1024, maxItems: 50, maxNiveles: 10, maxNombre: 200, maxDesc: 2000, maxCodigo: 60 };
@@ -8398,12 +8400,22 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             let crudos = [];
             const ext = (String(file.name).match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase() || '';
             if (file.size > IMP_RUB.maxBytes) errores.push(`El archivo pesa ${fmtNumImport(file.size / 1048576)} MB. El máximo es 1 MB.`);
-            else if (['xlsx', 'xls', 'xlsm', 'ods'].includes(ext)) errores.push('La importación directa desde Excel aún no está disponible. En Excel usa Archivo → Guardar como → «CSV UTF-8 (delimitado por comas)» y sube ese archivo.');
-            else if (!['csv', 'txt', 'json', 'tsv'].includes(ext)) errores.push('Formato no admitido. Sube un archivo .csv o .json (descarga la plantilla).');
+            else if (['xlsx', 'xls', 'xlsm', 'ods'].includes(ext)) {
+                // Excel: se lee la primera hoja en el worker aislado (sin fórmulas ni HTML) y se trata igual que un CSV.
+                // Texto con formato (raw: false) para que «30 %» llegue como 30 y no como 0,3.
+                try {
+                    const bytes = new Uint8Array(await file.arrayBuffer());
+                    let bin = '';
+                    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+                    const matriz = await leerFilasExcelSeguro(bin, { header: 1, defval: '', blankrows: true, raw: false });
+                    crudos = itemsCrudosDesdeCsvRubrica(matriz.map((fila, i) => ({ linea: i + 1, celdas: (Array.isArray(fila) ? fila : []).map(v => v === null || v === undefined ? '' : String(v)) })), errores);
+                } catch (e) { errores.push(`No se pudo leer el archivo de Excel: ${e?.message || e}`); }
+            }
+            else if (!['csv', 'txt', 'json', 'tsv'].includes(ext)) errores.push('Formato no admitido. Sube un archivo .xlsx, .csv o .json (descarga la plantilla).');
             else {
                 const buffer = await file.arrayBuffer();
                 const cab = new Uint8Array(buffer.slice(0, 4));
-                if (cab[0] === 0x50 && cab[1] === 0x4B) errores.push('Este archivo es un Excel con extensión cambiada, no un CSV. En Excel usa Archivo → Guardar como → «CSV UTF-8 (delimitado por comas)».');
+                if (cab[0] === 0x50 && cab[1] === 0x4B) errores.push('Este archivo es un Excel con la extensión cambiada. Cámbiale la extensión a .xlsx o guárdalo desde Excel como «CSV UTF-8».');
                 else {
                     const texto = decodificarTextoImportado(buffer);
                     const esJson = ext === 'json' || /^\s*[\[{]/.test(texto);
@@ -8552,8 +8564,50 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             ];
             return { items, activos };
         }
+        // Libro de Excel con la hoja «Rúbrica» (la que se importa: siempre la primera) y, opcionalmente, instrucciones y criterios.
+        function descargarLibroRubricaXlsx(items, nombreArchivo, activos, conInstrucciones) {
+            if (typeof XLSX === 'undefined') return showToast('No se pudo generar el archivo: falta la librería de Excel.', 'error');
+            const maxNiveles = Math.max(4, ...items.map(it => it.niveles.length));
+            const cab = ['Ítem', 'Peso (%)', 'Criterios'];
+            for (let n = 1; n <= maxNiveles; n++) cab.push(`Nivel ${n} · puntos`, `Nivel ${n} · descriptor`);
+            const filas = [cab, ...items.map(it => {
+                const f = [it.nombre, it.peso, it.criterios.map(c => c.reparto !== null ? `${c.codigo} (${fmtNumImport(c.reparto)})` : c.codigo).join(', ')];
+                for (let n = 0; n < maxNiveles; n++) { const nv = it.niveles[n]; f.push(nv ? nv.puntos : '', nv ? nv.descriptor : ''); }
+                return f;
+            })];
+            const ws = XLSX.utils.aoa_to_sheet(filas); // los textos se guardan como texto: nunca se convierten en fórmulas
+            ws['!cols'] = [{ wch: 28 }, { wch: 9 }, { wch: 30 }, ...Array.from({ length: maxNiveles }, () => [{ wch: 8 }, { wch: 40 }]).flat()];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Rúbrica');
+            if (conInstrucciones) {
+                const ayuda = XLSX.utils.aoa_to_sheet([
+                    ['Cómo rellenar la hoja «Rúbrica» (es la única que se importa y debe ser la primera)'], [''],
+                    ['Ítem', 'Nombre del aspecto que se evalúa. Una fila por ítem.'],
+                    ['Peso (%)', 'Lo que vale el ítem en la nota de la actividad. Los ítems suman 100. Si dejas todos vacíos, se reparte por igual.'],
+                    ['Criterios', 'Códigos de la hoja «Criterios», separados por comas. Entre paréntesis, el reparto del peso del ítem entre sus criterios: DIG.4.1.1 (20), DIG.4.2.1 (10). Debe sumar el peso del ítem. Sin paréntesis, a partes iguales.'],
+                    ['Niveles', 'De 2 a 10 por ítem. Puedes añadir columnas «Nivel 5 · puntos» y «Nivel 5 · descriptor». El nivel más bajo equivale a 0 y el más alto a 10.'],
+                    ['Criterios inexistentes', 'Si un código no existe en la materia, al importar podrás emparejarlo con uno existente o dejarlo sin vincular.']
+                ]);
+                ayuda['!cols'] = [{ wch: 22 }, { wch: 110 }];
+                XLSX.utils.book_append_sheet(wb, ayuda, 'Instrucciones');
+            }
+            if (activos) {
+                const crit = XLSX.utils.aoa_to_sheet([['Código', 'Competencia', 'Enunciado'], ...activos.map(c => [String(c.codigo || ''), String(c.competencia || ''), String(c.enunciado || '')])]);
+                crit['!cols'] = [{ wch: 14 }, { wch: 30 }, { wch: 90 }];
+                XLSX.utils.book_append_sheet(wb, crit, 'Criterios');
+            }
+            XLSX.writeFile(wb, nombreArchivo);
+        }
+        function criteriosActivosEditorRubrica() {
+            const act = materiaEditorRubricaActual();
+            return (appState.criterios || []).filter(c => act && String(c.materiaId) === String(act.materiaId) && c.estado !== 'inactivo');
+        }
         function descargarPlantillaRubrica(formato) {
             const { items, activos } = ejemploPlantillaRubrica();
+            if (formato === 'xlsx') {
+                descargarLibroRubricaXlsx(items, 'plantilla_rubrica_edueval.xlsx', activos, true);
+                return showToast('Plantilla de Excel descargada. Rellena la hoja «Rúbrica» y súbela tal cual (.xlsx).', 'success', 6000);
+            }
             if (formato === 'json') {
                 descargarTextoRubrica(jsonDesdeFormatoIntercambio(items, {
                     ayuda: 'peso: % del ítem en la nota de la actividad (los ítems suman 100). criterios: código y, opcionalmente, reparto en puntos del total (suma el peso del ítem; sin reparto se divide a partes iguales). niveles: de 2 a 10, con puntos y descriptor.',
@@ -8574,7 +8628,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const items = (tempRubricaEditorState || []).filter(it => Array.isArray(it.niveles) && it.niveles.length);
             if (!items.length) return showToast('La rúbrica no tiene ítems que exportar.', 'error');
             const datos = rubricaEnFormatoIntercambio(items);
-            if (formato === 'json') descargarTextoRubrica(jsonDesdeFormatoIntercambio(datos), nombreArchivoRubrica('rubrica', 'json'), 'application/json;charset=utf-8');
+            if (formato === 'xlsx') descargarLibroRubricaXlsx(datos, nombreArchivoRubrica('rubrica', 'xlsx'), criteriosActivosEditorRubrica(), false);
+            else if (formato === 'json') descargarTextoRubrica(jsonDesdeFormatoIntercambio(datos), nombreArchivoRubrica('rubrica', 'json'), 'application/json;charset=utf-8');
             else descargarTextoRubrica(csvDesdeFormatoIntercambio(datos), nombreArchivoRubrica('rubrica', 'csv'), 'text/csv;charset=utf-8');
             showToast('Rúbrica exportada en formato de importación.', 'success');
         }
@@ -11056,7 +11111,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.27', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.28', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
