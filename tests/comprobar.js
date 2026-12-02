@@ -132,6 +132,93 @@ async function comprobacionesNavegador() {
     ok(/Pesos de los ítems: 100 % de 100 %/.test(w.textoEditor), 'Pesos: el editor muestra el total', w.textoEditor.slice(0, 200));
     ok(casi(w.notaTrasPesos, 5) && w.puntoRestauracion, 'Pesos: al guardar 50/50 se recalcula la nota guardada (7,5 -> 5) con punto de restauración', `${w.notaTrasPesos} ${w.puntoRestauracion}`);
     ok(JSON.stringify(w.pesosGuardados) === '[50,50]', 'Pesos: se guardan en la rúbrica', JSON.stringify(w.pesosGuardados));
+
+    // ===== Importar rúbrica desde CSV o JSON (v2.27) =====
+    await pagina.evaluate(() => {
+      const mat = appState.materias[0].id;
+      appState.criterios = [
+        { id: 'cA', codigo: 'DIG.4.1.1', materiaId: mat, enunciado: 'Criterio A' },
+        { id: 'cB', codigo: 'DIG.4.2.1', materiaId: mat, enunciado: 'Criterio B' },
+        { id: 'cI', codigo: 'OLD.1', materiaId: mat, enunciado: 'Inactivo', estado: 'inactivo' }];
+      appState.actividades = [{ id: 'IMP', materiaId: mat, titulo: 'Importada', tipo: 'actividad', trimestre: '1', rubrica: [] }];
+      appState.evaluaciones = [];
+      window.__xss = 0;
+      abrirEditorRubrica('IMP'); abrirPanelImportarRubrica();
+    });
+    const subir = async (name, buffer) => {
+      await pagina.setInputFiles('#file-importar-rubrica', { name, mimeType: 'application/octet-stream', buffer });
+      await pagina.waitForFunction(() => document.getElementById('preview-importar-rubrica').textContent.trim() !== '');
+      return pagina.evaluate(() => ({ texto: document.getElementById('preview-importar-rubrica').textContent.replace(/\s+/g, ' '), bloqueado: document.getElementById('btn-cargar-importar-rubrica').disabled }));
+    };
+    const csvValido = '﻿# comentario; se ignora\r\nÍtem;Peso (%);Criterios;Nivel 1 · puntos;Nivel 1 · descriptor;Nivel 2 · puntos;Nivel 2 · descriptor;Nivel 3 · puntos;Nivel 3 · descriptor\r\n' +
+      'Análisis;30;DIG.4.1.1 (20), XYZ.9 (10);0;"Mal;\r\nmuy mal";5;Bien;10;"<img src=x onerror=""window.__xss=1"">"\r\n' +
+      'Desarrollo;50,5;dig.4.2.1;0;Mal;5;Bien;10;Muy bien\r\n' +
+      'Presentación;19.5;;0;Mal;5;Bien;10;Muy bien\r\n';
+    let p = await subir('rubrica.csv', Buffer.from(csvValido, 'utf8'));
+    ok(!p.bloqueado && /XYZ\.9 no existe en esta materia/.test(p.texto), 'Importar CSV: válido, avisa del criterio que no existe', p.texto.slice(0, 300));
+    const imp = await pagina.evaluate(async () => {
+      await cargarImportacionRubricaEnEditor();
+      return { rub: JSON.parse(JSON.stringify(tempRubricaEditorState)), imgs: document.querySelectorAll('#lista-criterios-rubrica-editor img').length, xss: window.__xss,
+        panelOculto: document.getElementById('panel-importar-rubrica').classList.contains('hidden') };
+    });
+    const r0 = imp.rub[0] || {};
+    ok(imp.rub.length === 3 && JSON.stringify(imp.rub.map(i => i.peso)) === '[30,50.5,19.5]', 'Importar CSV: 3 ítems con sus pesos (decimales con coma y punto)', JSON.stringify(imp.rub.map(i => i.peso)));
+    ok(JSON.stringify(r0.criteriosOficialesIds) === '["cA"]' && r0.pesosCriterios?.cA === 30, 'Importar CSV: criterio sin vincular y reparto reescalado (20 -> 30)', JSON.stringify(r0));
+    ok(JSON.stringify(imp.rub[1].criteriosOficialesIds) === '["cB"]' && !imp.rub[1].pesosCriterios, 'Importar CSV: código sin distinguir mayúsculas y sin reparto = a partes iguales');
+    ok(r0.niveles?.[0]?.desc === 'Mal;\nmuy mal' && r0.niveles?.[2]?.desc === '<img src=x onerror="window.__xss=1">', 'Importar CSV: comillas, ; y saltos de línea dentro de una celda', JSON.stringify(r0.niveles));
+    ok(imp.imgs === 0 && imp.xss === 0, 'Importar: el HTML de un descriptor se muestra como texto, no se ejecuta');
+    ok(imp.panelOculto, 'Importar: el panel se cierra tras cargar');
+    const guardada = await pagina.evaluate(async () => { await guardarRubricaActividad(); return appState.actividades[0].rubrica.map(i => i.peso); });
+    ok(JSON.stringify(guardada) === '[30,50.5,19.5]', 'Importar: la rúbrica importada se guarda con las validaciones de pesos', JSON.stringify(guardada));
+
+    // CSV guardado por Excel en español: separador «;» o «,» y codificación ANSI (Windows-1252)
+    await pagina.evaluate(() => { abrirEditorRubrica('IMP'); abrirPanelImportarRubrica(); });
+    const ansi = Buffer.from('Ítem,Peso,Criterios,Nivel 1 · puntos,Nivel 1 · descriptor,Nivel 2 · puntos,Nivel 2 · descriptor\r\nComprensión,,OLD.1,0,No,1,Sí\r\n', 'latin1');
+    p = await subir('excel.csv', ansi);
+    const ansiRes = await pagina.evaluate(() => estadoImportRubrica.analisis.items[0]);
+    ok(!p.bloqueado && ansiRes?.nombre === 'Comprensión' && /OLD\.1 está inactivo/.test(p.texto) && /Sin pesos/.test(p.texto), 'Importar CSV ANSI con comas: acentos bien, criterio inactivo avisado, sin pesos = a partes iguales', p.texto.slice(0, 300));
+
+    // Errores que bloquean
+    const csvMalo = 'Ítem;Peso;Criterios;Nivel 1 · puntos;Nivel 1 · descriptor;Nivel 2 · puntos;Nivel 2 · descriptor\n' +
+      'A;60;DIG.4.1.1 (50), DIG.4.2.1 (5);0;x;cinco;y\nB;;DIG.4.1.1;3;x;3;y\nC;40;DIG.4.1.1 (40), DIG.4.2.1;0;x;1;y\n';
+    p = await subir('malo.csv', Buffer.from(csvMalo, 'utf8'));
+    ok(p.bloqueado && /Faltan pesos en: fila 3/.test(p.texto) && /«cinco» no es un número/.test(p.texto) && /el reparto suma 55 y el ítem pesa 60/.test(p.texto)
+      && /todos los niveles valen 3/.test(p.texto) && /reparto de todos los criterios o de ninguno/.test(p.texto), 'Importar: errores por fila bloquean la carga', p.texto.slice(0, 600));
+    p = await subir('rubrica.xlsx', Buffer.from('PK\x03\x04xxxx', 'latin1'));
+    ok(p.bloqueado && /Excel aún no está disponible/.test(p.texto), 'Importar: un .xlsx no se lee con la librería antigua y explica cómo guardarlo como CSV', p.texto);
+    p = await subir('cambiado.csv', Buffer.from('PK\x03\x04xxxx', 'latin1'));
+    ok(p.bloqueado && /Excel con extensión cambiada/.test(p.texto), 'Importar: detecta un Excel renombrado a .csv', p.texto);
+    p = await subir('hostil.json', Buffer.from('{"items":[{"nombre":"x","__proto__":{"admin":true},"niveles":[{"puntos":0},{"puntos":1}]}]}', 'utf8'));
+    ok(p.bloqueado && /claves no permitidas/.test(p.texto), 'Importar JSON: rechaza __proto__', p.texto);
+
+    // JSON válido, exportación de ida y vuelta, y conservación de ids al reemplazar
+    const j = await pagina.evaluate(() => {
+      const o = {};
+      const crit = appState.criterios;
+      const json = JSON.stringify({ formato: 'edueval-rubrica', version: 1, items: [
+        { nombre: 'Uno', peso: 70, criterios: [{ codigo: 'DIG.4.1.1', reparto: 40 }, { codigo: 'cB', reparto: 30 }], niveles: [{ puntos: 0, descriptor: 'a' }, { puntos: 2, descriptor: 'b' }] },
+        { nombre: 'Dos', peso: 30, criterios: ['DIG.4.2.1'], niveles: [{ puntos: 0, descriptor: 'a' }, { puntos: 1, descriptor: 'b' }] }] });
+      const errs = [];
+      const an = analizarRubricaImportada(itemsCrudosDesdeJsonRubrica(json, errs), crit);
+      o.jsonErrores = errs.concat(an.errores);
+      const rub = construirRubricaImportada(an, {});
+      o.jsonReparto = rub[0].pesosCriterios;
+      const csv = csvDesdeFormatoIntercambio(rubricaEnFormatoIntercambio(rub));
+      const errs2 = [];
+      const an2 = analizarRubricaImportada(itemsCrudosDesdeCsvRubrica(parsearCsvRubrica(decodificarTextoImportado(new TextEncoder().encode(csv).buffer)), errs2), crit);
+      const rub2 = construirRubricaImportada(an2, {});
+      const limpio = r => r.map(({ id, ...x }) => x);
+      o.idaVuelta = errs2.length === 0 && an2.errores.length === 0 && JSON.stringify(limpio(rub2)) === JSON.stringify(limpio(rub));
+      o.formula = csvDesdeFormatoIntercambio([{ nombre: '=HYPERLINK("x")', peso: 100, criterios: [], niveles: [{ puntos: 0, descriptor: '+1' }, { puntos: 1, descriptor: 'ok' }] }]);
+      const actuales = [{ id: 'viejo-1', nombre: 'Uno ' }, { id: 'viejo-2', nombre: 'Otro' }];
+      o.conservados = conservarIdsPorNombreRubrica(rub2, actuales);
+      o.ids = rub2.map(i => i.id.startsWith('viejo') ? i.id : 'nuevo');
+      return o;
+    });
+    ok(j.jsonErrores.length === 0 && j.jsonReparto?.cA === 40 && j.jsonReparto?.cB === 30, 'Importar JSON: pesos y reparto (por código o id interno)', JSON.stringify(j));
+    ok(j.idaVuelta, 'Exportar en formato de importación y volver a importar da la misma rúbrica');
+    ok(/^﻿?Ítem/.test(j.formula) && /'=HYPERLINK/.test(j.formula) && /;'\+1;/.test(j.formula), 'Exportar: los textos que empiezan por = o + no se convierten en fórmulas en Excel', j.formula.slice(0, 200));
+    ok(j.conservados === 1 && JSON.stringify(j.ids) === '["viejo-1","nuevo"]', 'Reemplazar: conserva el id de los ítems que se llaman igual', JSON.stringify(j));
   } finally { await navegador.close(); servidor.close(); }
 }
 
