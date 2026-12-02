@@ -40,6 +40,8 @@ async function comprobacionesNavegador() {
     await pagina.waitForSelector('#modal-cifrado-local.hidden', { state: 'attached', timeout: 20000 });
     ok(errores.filter(e => /Content Security Policy|Refused/i.test(e)).length === 0, 'La página carga sin bloqueos de la CSP', errores.join(' | '));
     ok(errores.length === 0, 'La página carga sin errores en consola', errores.join(' | '));
+    const textos = await pagina.evaluate(() => ({ menu: document.querySelector('aside')?.innerText || '', acerca: document.getElementById('modal-acerca')?.textContent || '' }));
+    ok(!/prueba/i.test(textos.menu) && !/versi[oó]n de prueba/i.test(textos.acerca), 'Ni el menú lateral ni «Acerca de» hablan de versión de pruebas', (textos.menu.match(/.{0,40}prueba.{0,40}/i) || textos.acerca.match(/.{0,40}de prueba.{0,40}/i) || [''])[0]);
 
     const r = await pagina.evaluate(() => {
       const out = {};
