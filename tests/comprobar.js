@@ -373,6 +373,36 @@ async function comprobacionesNavegador() {
     await pagina.click('#btn-confirm-app-aceptar');
     const quitado = await pagina.evaluate(async () => { await window.__quitar; const a = appState.alumnos.find(x => x.id === 'a3'); return { seneca: a.seneca, nombre: a.nombre, oculto: document.getElementById('alum-seneca-info').classList.contains('hidden') }; });
     ok(quitado.seneca === undefined && quitado.nombre === 'Luis' && quitado.oculto, 'Séneca: «Quitar vínculo» borra solo el vínculo', JSON.stringify(quitado));
+
+    // ===== Envío directo desde la extensión (v2.32): mensaje en la ventana, sin archivo =====
+    const enviar = (mensaje) => pagina.evaluate(m => new Promise(res => {
+      const t = setTimeout(() => { window.removeEventListener('message', f); res(null); }, 1500);
+      function f(ev) { if (ev.data && ev.data.tipo === 'edueval-seneca/recibido' && ev.data.id === m.id) { clearTimeout(t); window.removeEventListener('message', f); res(ev.data); } }
+      window.addEventListener('message', f);
+      window.postMessage(m, '*');
+    }), mensaje);
+    await pagina.evaluate(() => closeModals());
+    let acuse = await enviar({ tipo: 'edueval-seneca/alumnado', id: 'envio-1', datos: archivoSeneca });
+    let vista = await pagina.evaluate(() => ({ abierto: !document.getElementById('modal-importar-seneca').classList.contains('hidden'), resumen: document.getElementById('seneca-resumen').textContent,
+      filas: document.querySelectorAll('#seneca-tabla tbody tr').length, seccion: !document.getElementById('sec-alumnado').classList.contains('hidden') }));
+    ok(acuse?.ok === true && vista.abierto && vista.seccion && /Recibido de la extensión/.test(vista.resumen) && vista.filas === 6, 'Envío directo: acusa recibo y abre el asistente con el alumnado', JSON.stringify([acuse, vista]));
+    await pagina.evaluate(() => closeModals());
+    acuse = await enviar({ tipo: 'edueval-seneca/alumnado', id: 'envio-1', datos: archivoSeneca });
+    vista = await pagina.evaluate(() => !document.getElementById('modal-importar-seneca').classList.contains('hidden'));
+    ok(acuse?.ok === true && vista === false, 'Envío directo: un reintento del mismo envío no vuelve a abrir el asistente', JSON.stringify([acuse, vista]));
+    acuse = await enviar({ tipo: 'edueval-seneca/alumnado', id: 'envio-2', datos: { formato: 'otro' } });
+    ok(acuse?.ok === false && /no es un listado/.test(acuse.error), 'Envío directo: un contenido no válido se rechaza y se explica', JSON.stringify(acuse));
+    acuse = await enviar({ tipo: 'otra-cosa', id: 'envio-3', datos: archivoSeneca });
+    ok(acuse === null, 'Envío directo: los mensajes ajenos se ignoran');
+    // Con EduEval bloqueada, espera al desbloqueo
+    await pagina.evaluate(() => { closeModals(); bloquearPantalla(); });
+    acuse = await enviar({ tipo: 'edueval-seneca/alumnado', id: 'envio-4', datos: archivoSeneca });
+    const bloqueada = await pagina.evaluate(() => !document.getElementById('modal-importar-seneca').classList.contains('hidden'));
+    await pagina.fill('#bloqueo-clave-input', 'prueba-123456');
+    await pagina.evaluate(() => desbloquearPantalla());
+    await pagina.waitForSelector('#modal-importar-seneca:not(.hidden)', { timeout: 10000 }).catch(() => {});
+    const trasDesbloquear = await pagina.evaluate(() => !document.getElementById('modal-importar-seneca').classList.contains('hidden'));
+    ok(acuse?.ok === true && !bloqueada && trasDesbloquear, 'Envío directo: con EduEval bloqueada espera y se abre al desbloquear', JSON.stringify([acuse, bloqueada, trasDesbloquear]));
   } finally { await navegador.close(); servidor.close(); }
 }
 
