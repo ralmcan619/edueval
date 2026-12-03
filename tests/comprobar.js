@@ -660,6 +660,66 @@ async function comprobacionesNavegador() {
       'Notas Séneca: recuerda la actividad ya creada y no deja enviar dos con el mismo nombre', JSON.stringify(repetida));
     await pagina.evaluate(() => { appState.actividades.find(a => a.id === 'ns-e1').titulo = 'Examen tema 1'; closeModals(); });
 
+    // ===== Empezar un curso nuevo (v2.39): usa los datos inventados de las pruebas anteriores y los restaura al final =====
+    const cnInicial = await pagina.evaluate(() => {
+      window.__cnGuardado = JSON.parse(JSON.stringify(appState));
+      const r = recuentoCursoNuevo();
+      openModalCursoNuevo();
+      const visible = id => { const el = document.getElementById(id); return !!el && el.offsetParent !== null; };
+      return { r, abierto: !document.getElementById('modal-curso-nuevo').classList.contains('hidden'), tarjeta: !!document.getElementById('btn-abrir-curso-nuevo'),
+        bloqueado: document.getElementById('btn-cn-empezar').disabled, resumen: document.getElementById('cn-resumen').textContent,
+        casillasSeneca: visible('cn-quitar-seneca-actividades') && visible('cn-conservar-seneca-criterios'), borrarAct: document.getElementById('cn-borrar-actividades').checked };
+    });
+    ok(cnInicial.tarjeta && cnInicial.abierto && cnInicial.bloqueado && cnInicial.r.alumnos > 0 && cnInicial.r.calificaciones > 0 && cnInicial.r.actividadesSeneca > 0 && cnInicial.r.criteriosSeneca > 0
+      && cnInicial.resumen.includes(cnInicial.r.alumnos + ' alumnos') && cnInicial.resumen.includes(cnInicial.r.calificaciones + ' calificaciones') && cnInicial.casillasSeneca && !cnInicial.borrarAct,
+      'Curso nuevo: el asistente muestra lo que se borra, las opciones de Séneca y no deja borrar sin copia', JSON.stringify(cnInicial));
+    const cnSinCopia = await pagina.evaluate(async () => { await empezarCursoNuevo(); return { alumnos: appState.alumnos.length, confirmacion: !document.getElementById('modal-confirmacion-app').classList.contains('hidden') }; });
+    ok(cnSinCopia.alumnos === cnInicial.r.alumnos && !cnSinCopia.confirmacion, 'Curso nuevo: sin descargar la copia no se borra nada', JSON.stringify(cnSinCopia));
+    const [cnDescarga] = await Promise.all([pagina.waitForEvent('download', { timeout: 10000 }), pagina.click('#btn-cn-copia')]);
+    const cnArchivo = JSON.parse(fs.readFileSync(await cnDescarga.path(), 'utf8'));
+    await pagina.waitForFunction(() => !document.getElementById('btn-cn-empezar').disabled, null, { timeout: 5000 });
+    ok(/^EduEval_curso_terminado_\d{4}-\d{2}-\d{2}\.json$/.test(cnDescarga.suggestedFilename()) && !!cnArchivo._encrypted,
+      'Curso nuevo: descarga la copia cifrada del curso que termina y entonces deja continuar', cnDescarga.suggestedFilename());
+    await pagina.click('#btn-cn-empezar');
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    const cnMensaje = await pagina.textContent('#confirm-app-mensaje');
+    await pagina.evaluate(() => cerrarConfirmacionApp(false));
+    await pagina.waitForTimeout(100);
+    const cnCancelado = await pagina.evaluate(() => appState.alumnos.length);
+    ok(cnMensaje.includes(cnInicial.r.alumnos + ' alumnos') && cnMensaje.includes(cnInicial.r.calificaciones + ' calificaciones') && /vínculo con Séneca de \d+ actividades/.test(cnMensaje) && cnCancelado === cnInicial.r.alumnos,
+      'Curso nuevo: la confirmación da los recuentos y cancelar no borra nada', cnMensaje);
+    await pagina.click('#btn-cn-empezar');
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    await pagina.click('#btn-confirm-app-aceptar');
+    await pagina.waitForFunction(() => appState.alumnos.length === 0, null, { timeout: 5000 });
+    const cnHecho = await pagina.evaluate(async () => {
+      await saveState(true);
+      const punto = obtenerPuntosRestauracion()[0];
+      const persistido = JSON.parse(JSON.stringify(ultimoEstadoPersistido || {}));
+      return { r: recuentoCursoNuevo(), punto: punto?.motivo, puntoAlumnos: punto?.data?.alumnos?.length, cerrado: document.getElementById('modal-curso-nuevo').classList.contains('hidden'),
+        persistidoAlumnos: (persistido.alumnos || []).length, filas: document.querySelectorAll('#tabla-alumnos-body [data-action="borrar-alumno"]').length };
+    });
+    ok(cnHecho.r.alumnos === 0 && cnHecho.r.calificaciones === 0 && cnHecho.r.materias === cnInicial.r.materias && cnHecho.r.criterios === cnInicial.r.criterios
+      && cnHecho.r.actividades === cnInicial.r.actividades && cnHecho.cerrado && cnHecho.persistidoAlumnos === 0 && cnHecho.filas === 0,
+      'Curso nuevo: borra alumnado y calificaciones, conserva materias, criterios y actividades y lo guarda', JSON.stringify(cnHecho));
+    ok(cnHecho.r.actividadesSeneca === 0 && cnHecho.r.criteriosSeneca === cnInicial.r.criteriosSeneca && cnHecho.punto === 'Antes de empezar un curso nuevo' && cnHecho.puntoAlumnos === cnInicial.r.alumnos,
+      'Curso nuevo: quita el vínculo Séneca de las actividades, conserva el de los criterios y deja un punto de restauración con el curso anterior', JSON.stringify(cnHecho));
+    // Opciones contrarias: borrar también las actividades y quitar el vínculo de los criterios
+    await pagina.evaluate(async () => { appState = normalizarEstado(window.__cnGuardado); await saveState(true); updateAllViews(); openModalCursoNuevo(); });
+    await Promise.all([pagina.waitForEvent('download', { timeout: 10000 }), pagina.click('#btn-cn-copia')]);
+    await pagina.waitForFunction(() => !document.getElementById('btn-cn-empezar').disabled, null, { timeout: 5000 });
+    await pagina.check('#cn-borrar-actividades');
+    await pagina.uncheck('#cn-conservar-seneca-criterios');
+    const cnResumen2 = await pagina.textContent('#cn-resumen');
+    await pagina.click('#btn-cn-empezar');
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    await pagina.click('#btn-confirm-app-aceptar');
+    await pagina.waitForFunction(() => appState.alumnos.length === 0, null, { timeout: 5000 });
+    const cnOpciones = await pagina.evaluate(() => recuentoCursoNuevo());
+    ok(cnOpciones.actividades === 0 && cnOpciones.criteriosSeneca === 0 && cnOpciones.criterios === cnInicial.r.criterios && cnOpciones.materias === cnInicial.r.materias
+      && /Se borra.*actividades con sus rúbricas.*Se conserva/.test(cnResumen2),
+      'Curso nuevo: con las otras opciones borra también las actividades y quita el vínculo de los criterios', JSON.stringify(cnOpciones) + ' ' + cnResumen2);
+    await pagina.evaluate(async () => { appState = normalizarEstado(window.__cnGuardado); delete window.__cnGuardado; await saveState(true); updateAllViews(); closeModals(); });
     // ===== Borrar varios alumnos a la vez (v2.40). Nombres inventados; se restaura el estado al final =====
     const bvInicio = await pagina.evaluate(() => {
       window.__bvGuardado = JSON.parse(JSON.stringify(appState));

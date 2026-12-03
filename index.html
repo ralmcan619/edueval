@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-1WWtIbbG9w1wdDN1twE9vXc5JYVF16sC1+fkQn4q6mc='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-37l3Wj2uMbemO96A1A47lBhn8CF52y5dDZlX3POezY4='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.40 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.41 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -908,6 +908,20 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                             <i class="fa-solid fa-file-arrow-up mr-2"></i> Cargar Archivo de Copia
                         </button>
                     </div>
+                </div>
+
+                <!-- EMPEZAR UN CURSO NUEVO (v2.39) -->
+                <div id="curso-nuevo-card" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 shrink-0 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-xl"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="min-w-0">
+                            <h3 class="font-bold text-slate-800 text-lg">Empezar un curso nuevo</h3>
+                            <p class="text-sm text-slate-500">Al acabar el curso: guarda una copia del curso que termina y borra de una vez todo el alumnado y sus calificaciones. Se conservan tus materias, criterios y actividades con sus rúbricas para reutilizarlos con el alumnado nuevo.</p>
+                        </div>
+                    </div>
+                    <button id="btn-abrir-curso-nuevo" data-onclick="openModalCursoNuevo()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-medium py-2.5 rounded-lg text-sm transition flex items-center justify-center shadow">
+                        <i class="fa-solid fa-calendar-plus mr-2"></i> Empezar un curso nuevo…
+                    </button>
                 </div>
 
                 <!-- COPIA AUTOMÁTICA EN CARPETA -->
@@ -1547,6 +1561,13 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                         <details class="ay-item" id="ay-q-9-4" data-kw="backup copia respaldo seguridad"><summary>¿Cómo compruebo que mis copias sirven?</summary><div class="ay-resp"><p>En <strong>Comprobar una copia (sin restaurar)</strong> pulsa <strong>Comprobar un archivo…</strong> o <strong>Comprobar la última de la carpeta</strong>. EduEval la abre, verifica que se puede leer y descifrar y la compara con tus datos actuales, sin modificar nada. Hazlo de vez en cuando.</p></div></details>
                         <details class="ay-item" id="ay-q-9-5" data-kw="backup copia respaldo seguridad"><summary>¿Qué son los puntos de restauración («Historial Auto»)?</summary><div class="ay-resp"><p>EduEval guarda hasta 10 instantáneas locales al trabajar o importar datos. Desde <strong>Historial Auto</strong> (barra superior) o desde Copias de Seguridad puedes recuperar un estado anterior; antes de restaurar se guarda el estado actual. También puedes crear una con <strong>Guardar instantánea ahora</strong>. No sustituyen a las copias JSON: están en este navegador y desaparecen si se borran los datos del sitio.</p></div></details>
                         <details class="ay-item" id="ay-q-9-6" data-kw="actividad alumna alumnado alumno backup calificacion calificaciones copia discente estudiante estudiantes nota notas puntuacion respaldo seguridad tarea trabajo"><summary>¿Qué hacen «Cargar Datos de Demostración» y «Reiniciar Base de Datos Local»?</summary><div class="ay-resp"><p><strong>Cargar Datos de Demostración</strong> sustituye tus datos por datos de ejemplo, útil para practicar (guarda antes una instantánea). <strong>Reiniciar Base de Datos Local</strong> borra todo el alumnado, actividades y calificaciones de este navegador. Ambas piden confirmación; no las uses con datos reales sin una copia previa.</p></div></details>
+                        <details class="ay-item" id="ay-q-9-7" data-kw="alumna alumnado alumno backup borrar calificacion calificaciones copia curso nuevo empezar final fin junio septiembre vaciar nota notas actividad actividades rubrica seneca"><summary>¿Cómo empiezo un curso nuevo?</summary><div class="ay-resp"><p>En <strong>Copias de Seguridad → Empezar un curso nuevo</strong> pulsa <strong>Empezar un curso nuevo…</strong> y sigue los tres pasos:</p>
+<ol>
+<li><strong>Descarga la copia del curso que termina</strong> (<code>EduEval_curso_terminado_FECHA.json</code>). Es obligatoria: guárdala en un sitio seguro por si necesitas consultar ese curso más adelante.</li>
+<li><strong>Revisa qué se borra y qué se conserva.</strong> Se borran todo el alumnado y todas sus calificaciones. Se conservan las materias, los criterios y las actividades con sus rúbricas. Puedes marcar que se borren también las actividades. Si usas Séneca, por defecto se quita a las actividades el vínculo con Séneca (son de un curso concreto) y se conserva el de los criterios.</li>
+<li><strong>Confirma.</strong> Antes de borrar se guarda un punto de restauración.</li>
+</ol>
+<p>Después, carga el alumnado nuevo como siempre (a mano, con la plantilla o desde Séneca). A diferencia de «Reiniciar Base de Datos Local», este asistente no borra tus actividades.</p></div></details>
                     </div>
                     <a class="ay-volver" href="#sec-manual-inicio">↑ Volver al inicio del manual</a>
                 </div>
@@ -1959,7 +1980,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.40 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.41 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -2596,6 +2617,42 @@ SOFTWARE.</pre></details>
                     <button type="button" data-onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
                     <button type="button" id="btn-guardar-critsen" disabled data-onclick="guardarCriteriosSeneca()" class="px-4 py-2 text-xs font-semibold bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white rounded-lg">Guardar</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EMPEZAR UN CURSO NUEVO (v2.39) -->
+    <div id="modal-curso-nuevo" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-2xl p-6 space-y-4 max-h-[92vh] flex flex-col">
+            <div class="flex justify-between items-start border-b pb-3">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Empezar un curso nuevo</h3>
+                    <p class="text-xs text-slate-500">Borra el alumnado y las calificaciones del curso que termina y conserva lo que vas a reutilizar.</p>
+                </div>
+                <button type="button" data-onclick="closeModals()" aria-label="Cerrar" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="overflow-y-auto space-y-4 text-sm">
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-3">
+                    <p class="font-semibold text-slate-800">1. Guarda una copia del curso que termina</p>
+                    <p class="text-xs text-slate-600">Es obligatoria: es la única forma de recuperar este curso más adelante (por ejemplo, para una reclamación). Guarda el archivo en un sitio seguro; se cifra con tu contraseña maestra.</p>
+                    <button type="button" id="btn-cn-copia" data-onclick="descargarCopiaCursoNuevo()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-medium py-2.5 rounded-lg text-sm transition flex items-center justify-center shadow"><i class="fa-solid fa-file-arrow-down mr-2"></i> Descargar la copia del curso que termina</button>
+                    <div id="cn-copia-estado" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg p-2 text-xs" role="status"></div>
+                </div>
+                <div class="rounded-lg border border-slate-200 p-4 space-y-3">
+                    <p class="font-semibold text-slate-800">2. Revisa qué se borra y qué se conserva</p>
+                    <div id="cn-resumen" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+                    <label for="cn-quitar-seneca-actividades" class="solo-seneca flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="cn-quitar-seneca-actividades" checked class="mt-0.5 rounded border-slate-300 text-sky-600 focus:ring-sky-500"><span><strong>Quitar a las actividades el vínculo con Séneca.</strong> Las actividades de Séneca son de un curso concreto: así, cuando envíes notas el curso que viene, se crearán de nuevo en Séneca.</span></label>
+                    <label for="cn-conservar-seneca-criterios" class="solo-seneca flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="cn-conservar-seneca-criterios" checked class="mt-0.5 rounded border-slate-300 text-sky-600 focus:ring-sky-500"><span><strong>Conservar el vínculo de los criterios con Séneca.</strong> Desmárcalo si en Séneca cambian los criterios; podrás vincularlos de nuevo con la extensión.</span></label>
+                    <label for="cn-borrar-actividades" class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="cn-borrar-actividades" data-onchange="renderResumenCursoNuevo()" class="mt-0.5 rounded border-slate-300 text-sky-600 focus:ring-sky-500"><span><strong>Borrar también las actividades y sus rúbricas.</strong> Márcalo solo si quieres empezar el curso sin ninguna actividad.</span></label>
+                </div>
+                <div class="rounded-lg border border-rose-200 bg-rose-50 p-4 space-y-2">
+                    <p class="font-semibold text-rose-900">3. Confirma el borrado</p>
+                    <p class="text-xs text-rose-700">Antes de borrar se guarda también un punto de restauración en este navegador. Los puntos de restauración y las copias automáticas en carpeta conservan el curso anterior solo durante un tiempo: la copia que acabas de descargar es la que debes guardar.</p>
+                </div>
+            </div>
+            <div class="flex justify-between items-center gap-2 pt-3 border-t">
+                <button type="button" data-onclick="closeModals()" class="px-4 py-2 text-sm text-slate-600 hover:text-slate-800">Cancelar</button>
+                <button type="button" id="btn-cn-empezar" disabled data-onclick="empezarCursoNuevo()" class="px-4 py-2 text-sm font-semibold bg-rose-600 hover:bg-rose-700 disabled:bg-slate-300 text-white rounded-lg shadow-sm"><i class="fa-solid fa-broom mr-2"></i>Borrar y empezar el curso nuevo</button>
             </div>
         </div>
     </div>
@@ -5999,7 +6056,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.40', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.41', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -12417,20 +12474,21 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             return { valido: true, advertencias };
         }
 
-        async function exportarBackup() {
+        // Devuelve true si la copia se ha preparado y se ha lanzado la descarga.
+        async function exportarBackup(prefijoArchivo = 'EduEval_Backup_') {
             try {
                 const estadoExportado = JSON.parse(JSON.stringify(appState));
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.40', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.41', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = 'EduEval_Backup_' + new Date().toISOString().split('T')[0] + '.json';
+                a.download = prefijoArchivo + new Date().toISOString().split('T')[0] + '.json';
                 a.click();
                 setTimeout(() => URL.revokeObjectURL(url), 1000);
                 try {
@@ -12438,10 +12496,101 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     actualizarIndicadorBackupUI();
                 } catch (e) { console.warn('No se pudo actualizar la fecha local de copia', e); }
                 showToast('Copia de seguridad preparada; las credenciales externas se han omitido', 'success');
+                return true;
             } catch (e) {
                 console.error('Error al preparar la copia de seguridad', e);
                 showToast('No se pudo preparar la copia de seguridad', 'error');
+                return false;
             }
+        }
+
+        // ===== EduEval 2.39: empezar un curso nuevo =====
+        // Borra todo el alumnado y sus calificaciones y conserva materias, criterios y actividades (con sus rúbricas).
+        // Exige descargar antes una copia del curso que termina y guarda un punto de restauración antes de borrar.
+        let _cursoNuevoCopiaHecha = false;
+        function recuentoCursoNuevo() {
+            const acts = appState.actividades || [], crits = appState.criterios || [];
+            return {
+                alumnos: (appState.alumnos || []).length,
+                calificaciones: (appState.evaluaciones || []).length,
+                materias: (appState.materias || []).length,
+                criterios: crits.length,
+                actividades: acts.length,
+                actividadesSeneca: acts.filter(a => a && a.seneca).length,
+                criteriosSeneca: crits.filter(c => c && c.seneca).length
+            };
+        }
+        function opcionesCursoNuevo() {
+            const marcado = id => !!document.getElementById(id)?.checked;
+            const seneca = senecaActivo();
+            return {
+                borrarActividades: marcado('cn-borrar-actividades'),
+                // Con «Usar Séneca» desactivado las casillas no se ven: se aplican sus valores por defecto.
+                quitarSenecaActividades: seneca ? marcado('cn-quitar-seneca-actividades') : true,
+                conservarSenecaCriterios: seneca ? marcado('cn-conservar-seneca-criterios') : true
+            };
+        }
+        function renderResumenCursoNuevo() {
+            const cont = document.getElementById('cn-resumen');
+            if (!cont) return;
+            const r = recuentoCursoNuevo(), op = opcionesCursoNuevo();
+            const item = (n, uno, varios) => '<li><strong>' + n + '</strong> ' + (n === 1 ? uno : varios) + '</li>';
+            const borra = [item(r.alumnos, 'alumno o alumna', 'alumnos y alumnas'), item(r.calificaciones, 'calificación', 'calificaciones')];
+            const conserva = [item(r.materias, 'materia', 'materias'), item(r.criterios, 'criterio', 'criterios')];
+            (op.borrarActividades ? borra : conserva).push(item(r.actividades, 'actividad con su rúbrica', 'actividades con sus rúbricas'));
+            conserva.push('<li>Configuración, contraseña y puntos de restauración</li>');
+            cont.innerHTML =
+                '<div class="rounded-lg border border-rose-200 bg-rose-50 p-3"><p class="font-semibold text-rose-900 mb-1"><i class="fa-solid fa-trash-can mr-1"></i>Se borra</p><ul class="space-y-1 text-rose-900">' + borra.join('') + '</ul></div>' +
+                '<div class="rounded-lg border border-emerald-200 bg-emerald-50 p-3"><p class="font-semibold text-emerald-800 mb-1"><i class="fa-solid fa-check mr-1"></i>Se conserva</p><ul class="space-y-1 text-emerald-800">' + conserva.join('') + '</ul></div>';
+        }
+        function openModalCursoNuevo() {
+            if (correctorTieneCambiosSinGuardar) return showToast('Guarda o descarta antes los cambios pendientes del corrector.', 'error');
+            _cursoNuevoCopiaHecha = false;
+            ['cn-quitar-seneca-actividades', 'cn-conservar-seneca-criterios'].forEach(id => { const el = document.getElementById(id); if (el) el.checked = true; });
+            const borrarAct = document.getElementById('cn-borrar-actividades'); if (borrarAct) borrarAct.checked = false;
+            const estado = document.getElementById('cn-copia-estado'); if (estado) { estado.classList.add('hidden'); estado.textContent = ''; }
+            const btn = document.getElementById('btn-cn-empezar'); if (btn) btn.disabled = true;
+            renderResumenCursoNuevo();
+            closeModals();
+            document.getElementById('modal-curso-nuevo').classList.remove('hidden');
+        }
+        async function descargarCopiaCursoNuevo() {
+            const ok = await exportarBackup('EduEval_curso_terminado_');
+            if (!ok) return;
+            _cursoNuevoCopiaHecha = true;
+            const estado = document.getElementById('cn-copia-estado');
+            if (estado) {
+                estado.textContent = 'Copia descargada (EduEval_curso_terminado_' + new Date().toISOString().split('T')[0] + '.json). Comprueba que está en tu carpeta de descargas y guárdala en un sitio seguro.';
+                estado.classList.remove('hidden');
+            }
+            const btn = document.getElementById('btn-cn-empezar'); if (btn) btn.disabled = false;
+        }
+        async function empezarCursoNuevo() {
+            if (!_cursoNuevoCopiaHecha) return showToast('Descarga primero la copia del curso que termina.', 'error');
+            if (correctorTieneCambiosSinGuardar) return showToast('Guarda o descarta antes los cambios pendientes del corrector.', 'error');
+            const r = recuentoCursoNuevo(), op = opcionesCursoNuevo();
+            const lineas = ['Se borrarán ' + r.alumnos + ' alumnos y alumnas y ' + r.calificaciones + ' calificaciones' + (op.borrarActividades ? ', y también ' + r.actividades + ' actividades con sus rúbricas.' : '.')];
+            lineas.push('Se conservan ' + r.materias + ' materias y ' + r.criterios + ' criterios' + (op.borrarActividades ? '.' : ' y ' + r.actividades + ' actividades.'));
+            if (!op.borrarActividades && op.quitarSenecaActividades && r.actividadesSeneca) lineas.push('Se quitará el vínculo con Séneca de ' + r.actividadesSeneca + ' actividades.');
+            if (!op.conservarSenecaCriterios && r.criteriosSeneca) lineas.push('Se quitará el vínculo con Séneca de ' + r.criteriosSeneca + ' criterios.');
+            lineas.push('Antes se guardará un punto de restauración en este navegador. ¿Deseas continuar?');
+            const confirmada = await pedirConfirmacionApp('Empezar un curso nuevo', lineas.join('\n\n'), 'Borrar y empezar', 'rose');
+            if (!confirmada) return;
+            if (correctorTieneCambiosSinGuardar) return showToast('Guarda o descarta antes los cambios pendientes del corrector.', 'error');
+            if (!await registrarPuntoRestauracion('Antes de empezar un curso nuevo', true)) {
+                return showToast('No se pudo guardar el punto de restauración. No se ha borrado nada.', 'error');
+            }
+            appState.alumnos = [];
+            appState.evaluaciones = [];
+            if (op.borrarActividades) appState.actividades = [];
+            else if (op.quitarSenecaActividades) appState.actividades.forEach(a => { if (a && a.seneca) delete a.seneca; });
+            if (!op.conservarSenecaCriterios) appState.criterios.forEach(c => { if (c && c.seneca) delete c.seneca; });
+            _senecaPendiente = null; _paqueteNotasSeneca = null; estadoNotasSeneca = null;
+            if (!await saveState(true)) return;
+            _cursoNuevoCopiaHecha = false;
+            closeModals();
+            updateAllViews();
+            showToast('Curso nuevo preparado: ya puedes cargar el alumnado nuevo.', 'success', 6000);
         }
 
         function importarBackup(event) {
