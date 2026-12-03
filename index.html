@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-NAR7wQajh+ri1QdRDUeUogaLOXQaaOxaXZJ9eZCph2M='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-jKbeG/gvzxneFyMGzybXyivONxA/5Qh2kgAcl26yXYg='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.37 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.38 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1013,6 +1013,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                         <span>Usar Séneca (con la extensión EduEval-Séneca)</span>
                     </label>
                     <p class="text-xs text-slate-500">Muestra «Importar de Séneca», «Criterios de Séneca» y «Enviar a Séneca», y permite que la extensión entregue datos a EduEval. Desactivado, nada de eso aparece y la extensión no puede entregar nada. Los vínculos que ya tengas se conservan. El ajuste se guarda en este navegador.</p>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <a id="cfg-descargar-extension" href="https://github.com/ralmcan619/edueval/releases/tag/extension_chrome" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-2 rounded-lg text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700"><i class="fa-solid fa-download mr-1.5"></i>Descargar la extensión EduEval-Séneca</a>
+                        <span class="text-[11px] text-slate-500">Para Chrome y Edge en el ordenador. En la página, descarga el archivo <strong>EduEval-Seneca-….zip</strong> (no los «Source code») y sigue el leeme.txt que lleva dentro.</span>
+                    </div>
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4 max-w-2xl">
                     <div>
@@ -1309,7 +1313,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li>Elige la <strong>materia</strong> a la que se asigna y pulsa <strong>Completar Importación</strong>.</li>
 </ol>
 <p>Si un alumno ya existe en esa materia (mismo email, o mismo nombre y apellidos), sus datos se actualizan en lugar de duplicarse. Si das clase de varias materias al mismo grupo, repite la importación eligiendo cada materia.</p></div></details>
-                        <details class="ay-item" id="ay-q-3-8" data-kw="seneca activar desactivar ajuste configuracion extension ocultar andalucia"><summary>¿Cómo activo o desactivo Séneca?</summary><div class="ay-resp"><p>En <strong>Configuración → Séneca</strong> marca o desmarca <strong>Usar Séneca</strong>. Activado, aparecen <strong>Importar de Séneca</strong> (Gestión Alumnado), <strong>Criterios de Séneca</strong> (Materias y Criterios) y <strong>Enviar a Séneca</strong> (Actividades), y la extensión EduEval-Séneca puede entregar datos. Desactivado, nada de eso aparece y la extensión recibe un aviso.</p><p>Al desactivarlo no se borra nada: los vínculos con Séneca se conservan. El ajuste se guarda en este navegador; en otro equipo hay que marcarlo una vez. Si ya tenías alumnado, criterios o actividades vinculados, empieza activado.</p></div></details>
+                        <details class="ay-item" id="ay-q-3-8" data-kw="seneca activar desactivar ajuste configuracion extension ocultar andalucia"><summary>¿Cómo activo o desactivo Séneca?</summary><div class="ay-resp"><p>En <strong>Configuración → Séneca</strong> marca o desmarca <strong>Usar Séneca</strong>. Activado, aparecen <strong>Importar de Séneca</strong> (Gestión Alumnado), <strong>Criterios de Séneca</strong> (Materias y Criterios) y <strong>Enviar a Séneca</strong> (Actividades), y la extensión EduEval-Séneca puede entregar datos. Desactivado, nada de eso aparece y la extensión recibe un aviso.</p><p>Al desactivarlo no se borra nada: los vínculos con Séneca se conservan. El ajuste se guarda en este navegador; en otro equipo hay que marcarlo una vez. Si ya tenías alumnado, criterios o actividades vinculados, empieza activado.</p><p>La extensión se descarga desde <strong>Configuración → Séneca → Descargar la extensión EduEval-Séneca</strong> o desde <a href="https://github.com/ralmcan619/edueval/releases/tag/extension_chrome" target="_blank" rel="noopener noreferrer">su página de descarga</a>. Descarga el archivo <strong>EduEval-Seneca-….zip</strong> (no los «Source code», que son el código de EduEval). Es para Chrome y Edge en el ordenador; el leeme.txt que lleva dentro explica cómo instalarla.</p></div></details>
                         <details class="ay-item solo-seneca" id="ay-q-3-5" data-kw="seneca vincular vinculo identificador emparejar extension cuaderno alumna alumnado alumno importar"><summary>¿Cómo vinculo mi alumnado con Séneca?</summary><div class="ay-resp"><ol>
 <li>Abre el Cuaderno de Séneca con el grupo elegido. En el panel de la extensión EduEval-Séneca pulsa <strong>Leer de Séneca</strong> y después <strong>Enviar a EduEval</strong>.</li>
 <li>EduEval se abre (o pasa al frente) con <strong>Importar de Séneca</strong> ya cargado. Si estaba bloqueada, aparece al desbloquearla. Elige la materia de EduEval.</li>
@@ -1945,7 +1949,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.37 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.38 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -5985,7 +5989,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.37', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.38', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -12360,7 +12364,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.37', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.38', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
