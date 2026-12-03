@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-MqHiwbfCfbYvjAItZlCkC8JsfbqrO5/oB6lG80HynKQ='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-qrbqBmFgRY6NLq1+7hclbalOF484jJ6xstN8Scz+FJM='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -10065,13 +10065,26 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         let _senecaPendiente = null, _appListaParaSeneca = false;
         const _senecaMensajesVistos = new Set();
         function _origenDestinoMensajes() { return location.origin && location.origin !== 'null' ? location.origin : '*'; }
+        // Ventanas modales abiertas (las capas «fixed» con id modal-…; no los títulos que también empiezan por modal-)
         function hayModalAbiertoParaSeneca() {
-            return [...document.querySelectorAll('[id^="modal-"]')].some(m => !m.classList.contains('hidden') && m.id !== 'modal-importar-seneca');
+            return [...document.querySelectorAll('[id^="modal-"].fixed')].some(m => !m.classList.contains('hidden') && m.id !== 'modal-importar-seneca');
         }
+        let _esperaSenecaTimer = null;
         function entregarSenecaPendiente() {
             if (!_senecaPendiente || !_appListaParaSeneca || _bloqueado || !cryptoSesionLocal) return;
-            if (hayModalAbiertoParaSeneca() || correctorTieneCambiosSinGuardar) {
-                showToast('Ha llegado el alumnado de Séneca. Cuando termines, pulsa «Importar de Séneca» en Gestión Alumnado.', 'info', 10000);
+            if (correctorTieneCambiosSinGuardar) {
+                showToast('Ha llegado el alumnado de Séneca. Guarda la corrección y pulsa «Importar de Séneca» en Gestión Alumnado.', 'info', 10000);
+                return;
+            }
+            if (hayModalAbiertoParaSeneca()) {
+                // Hay otra ventana abierta (p. ej. el aviso de copias al iniciar): se espera a que se cierre.
+                if (!_esperaSenecaTimer) {
+                    showToast('Ha llegado el alumnado de Séneca: se abrirá al cerrar esta ventana.', 'info', 8000);
+                    _esperaSenecaTimer = setInterval(() => {
+                        if (!_senecaPendiente) { clearInterval(_esperaSenecaTimer); _esperaSenecaTimer = null; return; }
+                        if (!hayModalAbiertoParaSeneca() && !_bloqueado) { clearInterval(_esperaSenecaTimer); _esperaSenecaTimer = null; entregarSenecaPendiente(); }
+                    }, 700);
+                }
                 return;
             }
             switchTab('alumnado');
