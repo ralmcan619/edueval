@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-QIGq1HuCrzWpsN2+LhKtYOtVVvtM0jkzgQFQvuBRX/8='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-X+dCeQQ22itqY3oIfNcECx7sxN5B4h3CKDJ6iAoY/48='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -19,6 +19,7 @@
     <style id="pwa-estilos">
         #pwa-aviso { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 70; max-width: 26rem; margin-left: auto; background: #0f172a; color: #f1f5f9; border: 1px solid #38bdf8; border-radius: 0.75rem; padding: 0.875rem 1rem; box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 0.875rem; }
         #pwa-aviso.hidden { display: none; }
+        body.sin-seneca .solo-seneca { display: none !important; }
         #pwa-aviso .pwa-fila { display: flex; gap: 0.5rem; margin-top: 0.625rem; justify-content: flex-end; }
         #pwa-aviso button { border-radius: 0.5rem; padding: 0.375rem 0.75rem; font-weight: 600; font-size: 0.8125rem; cursor: pointer; border: 1px solid #475569; background: transparent; color: #e2e8f0; }
         #pwa-aviso button.pwa-principal { background: #0284c7; border-color: #0284c7; color: #fff; }
@@ -323,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.35 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.36 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -434,7 +435,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                         <button type="button" data-onclick="openModalImportarCriterios()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow-sm">
                             <i class="fa-solid fa-file-import mr-1.5"></i> Importar Criterios
                         </button>
-                        <button type="button" data-onclick="openModalCriteriosSeneca()" title="Vincula los criterios con los de Séneca: los envía la extensión EduEval-Séneca (o su archivo)" class="bg-sky-600 hover:bg-sky-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow-sm">
+                        <button type="button" data-onclick="openModalCriteriosSeneca()" title="Vincula los criterios con los de Séneca: los envía la extensión EduEval-Séneca (o su archivo)" class="solo-seneca bg-sky-600 hover:bg-sky-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow-sm">
                             <i class="fa-solid fa-link mr-1.5"></i> Criterios de Séneca
                         </button>
                     </div>
@@ -518,7 +519,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                         <button data-onclick="openModalImportarAlumnos()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow">
                             <i class="fa-solid fa-file-excel mr-1.5"></i> Importar Excel / CSV
                         </button>
-                        <button data-onclick="openModalImportarSeneca()" title="Vincula tu alumnado con Séneca: lo envía la extensión EduEval-Séneca (o su archivo)" class="bg-sky-600 hover:bg-sky-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow">
+                        <button data-onclick="openModalImportarSeneca()" title="Vincula tu alumnado con Séneca: lo envía la extensión EduEval-Séneca (o su archivo)" class="solo-seneca bg-sky-600 hover:bg-sky-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow">
                             <i class="fa-solid fa-link mr-1.5"></i> Importar de Séneca
                         </button>
                     </div>
@@ -586,7 +587,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                         <button type="button" data-onclick="openModalExamen()" class="bg-violet-700 hover:bg-violet-800 text-white font-medium px-4 py-2 rounded-lg text-sm transition flex items-center shadow">
                             <i class="fa-solid fa-file-lines mr-2"></i> Nuevo Examen
                         </button>
-                        <button type="button" data-onclick="openModalNotasSeneca()" title="Prepara las notas por criterio de una evaluación para que la extensión EduEval-Séneca las grabe en Séneca" class="bg-sky-600 hover:bg-sky-700 text-white font-medium px-4 py-2 rounded-lg text-sm transition flex items-center shadow">
+                        <button type="button" data-onclick="openModalNotasSeneca()" title="Prepara las notas por criterio de una evaluación para que la extensión EduEval-Séneca las grabe en Séneca" class="solo-seneca bg-sky-600 hover:bg-sky-700 text-white font-medium px-4 py-2 rounded-lg text-sm transition flex items-center shadow">
                             <i class="fa-solid fa-paper-plane mr-2"></i> Enviar a Séneca
                         </button>
                     </div>
@@ -1005,6 +1006,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                     <div><h2 class="text-base font-bold text-slate-900"><i class="fa-solid fa-lock text-emerald-700 mr-2"></i>Contraseña maestra</h2><p class="text-xs text-slate-500 mt-1">Actualiza la contraseña que cifra la base local y las instantáneas.</p></div>
                     <button type="button" data-onclick="abrirCambioClaveMaestra()" class="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800">Cambiar contraseña</button>
                 </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-sky-200 max-w-2xl space-y-2">
+                    <h2 class="text-base font-bold text-slate-900"><i class="fa-solid fa-link text-sky-700 mr-2"></i>Séneca</h2>
+                    <label for="cfg-usar-seneca" class="flex items-start gap-2 text-sm text-slate-700 cursor-pointer">
+                        <input type="checkbox" id="cfg-usar-seneca" data-onchange="cambiarUsarSeneca()" class="mt-0.5 rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+                        <span>Usar Séneca (con la extensión EduEval-Séneca)</span>
+                    </label>
+                    <p class="text-xs text-slate-500">Muestra «Importar de Séneca», «Criterios de Séneca» y «Enviar a Séneca», y permite que la extensión entregue datos a EduEval. Desactivado, nada de eso aparece y la extensión no puede entregar nada. Los vínculos que ya tengas se conservan. El ajuste se guarda en este navegador.</p>
+                </div>
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4 max-w-2xl">
                     <div>
                         <h2 class="text-2xl font-bold text-slate-900">Configuración de Inteligencia Artificial</h2>
@@ -1300,7 +1309,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li>Elige la <strong>materia</strong> a la que se asigna y pulsa <strong>Completar Importación</strong>.</li>
 </ol>
 <p>Si un alumno ya existe en esa materia (mismo email, o mismo nombre y apellidos), sus datos se actualizan en lugar de duplicarse. Si das clase de varias materias al mismo grupo, repite la importación eligiendo cada materia.</p></div></details>
-                        <details class="ay-item" id="ay-q-3-5" data-kw="seneca vincular vinculo identificador emparejar extension cuaderno alumna alumnado alumno importar"><summary>¿Cómo vinculo mi alumnado con Séneca?</summary><div class="ay-resp"><ol>
+                        <details class="ay-item" id="ay-q-3-8" data-kw="seneca activar desactivar ajuste configuracion extension ocultar andalucia"><summary>¿Cómo activo o desactivo Séneca?</summary><div class="ay-resp"><p>En <strong>Configuración → Séneca</strong> marca o desmarca <strong>Usar Séneca</strong>. Activado, aparecen <strong>Importar de Séneca</strong> (Gestión Alumnado), <strong>Criterios de Séneca</strong> (Materias y Criterios) y <strong>Enviar a Séneca</strong> (Actividades), y la extensión EduEval-Séneca puede entregar datos. Desactivado, nada de eso aparece y la extensión recibe un aviso.</p><p>Al desactivarlo no se borra nada: los vínculos con Séneca se conservan. El ajuste se guarda en este navegador; en otro equipo hay que marcarlo una vez. Si ya tenías alumnado, criterios o actividades vinculados, empieza activado.</p></div></details>
+                        <details class="ay-item solo-seneca" id="ay-q-3-5" data-kw="seneca vincular vinculo identificador emparejar extension cuaderno alumna alumnado alumno importar"><summary>¿Cómo vinculo mi alumnado con Séneca?</summary><div class="ay-resp"><ol>
 <li>Abre el Cuaderno de Séneca con el grupo elegido. En el panel de la extensión EduEval-Séneca pulsa <strong>Leer de Séneca</strong> y después <strong>Enviar a EduEval</strong>.</li>
 <li>EduEval se abre (o pasa al frente) con <strong>Importar de Séneca</strong> ya cargado. Si estaba bloqueada, aparece al desbloquearla. Elige la materia de EduEval.</li>
 <li>Revisa la tabla: <em>Exacto</em> (mismo nombre), <em>Probable</em> (nombre parecido: compruébalo), <em>Ambiguo</em> (elige tú a quién corresponde) y <em>Nuevo</em> (no está en EduEval: puedes crearlo). Marca <strong>Confirmar</strong> en las filas que quieras guardar; las que dejes sin marcar no se guardan.</li>
@@ -1309,7 +1319,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <p>No se borra ni se renombra a nadie. Si alguien de EduEval no aparece en el archivo, solo se avisa. En la ficha de cada alumno puedes <strong>Quitar vínculo</strong>.</p>
 <p>Si la extensión no puede enviarlo (por ejemplo, con la versión de archivo único de EduEval), usa <strong>Descargar archivo</strong> en la extensión y elige ese archivo en el asistente. Ese archivo contiene nombres de tu alumnado: bórralo después de importarlo y no lo subas a la nube.</p>
 <p class="ay-aviso">Si los datos vienen del entorno de pruebas de Séneca, EduEval lo avisa: esos identificadores no sirven para el Séneca real.</p></div></details>
-                        <details class="ay-item" id="ay-q-3-6" data-kw="seneca vincular vinculo identificador emparejar extension criterio criterios competencia codigo materia"><summary>¿Cómo vinculo mis criterios con Séneca?</summary><div class="ay-resp"><ol>
+                        <details class="ay-item solo-seneca" id="ay-q-3-6" data-kw="seneca vincular vinculo identificador emparejar extension criterio criterios competencia codigo materia"><summary>¿Cómo vinculo mis criterios con Séneca?</summary><div class="ay-resp"><ol>
 <li>En Séneca abre <strong>Cuaderno de clase → Actividades → Nueva</strong> y elige grupo, evaluación, categoría y el sistema <strong>«Numérico abierto (Evaluación Criterial)»</strong>. No hace falta grabar la actividad.</li>
 <li>En el panel de la extensión pulsa <strong>Leer de Séneca</strong> (pasa las competencias a la derecha si hace falta para ver sus criterios) y después <strong>Enviar a EduEval</strong>. En Séneca sal con <strong>Volver</strong>, sin pulsar ✓.</li>
 <li>EduEval abre <strong>Criterios de Séneca</strong> (en Materias y Criterios) y elige la materia que más códigos comparte. Revisa la tabla: <em>Mismo código</em> ya viene confirmado; <em>Ambiguo</em> te pide elegir; <em>No está en EduEval</em> se puede crear con el texto de Séneca o dejar sin usar.</li>
@@ -1317,7 +1327,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 </ol>
 <p>No se borra ni se cambia el texto de ningún criterio. Los criterios activos que queden sin pareja se listan aparte: sus notas no se podrán enviar a Séneca hasta emparejarlos.</p>
 <p class="ay-aviso">El vínculo es lo que permite enviar notas por criterio a Séneca. Los criterios del entorno de pruebas tienen otros identificadores: vuelve a vincular con el Séneca real.</p></div></details>
-                        <details class="ay-item" id="ay-q-3-7" data-kw="seneca enviar exportar notas calificaciones calificar actividades criterio criterios extension grabar cuaderno"><summary>¿Cómo envío mis notas a Séneca?</summary><div class="ay-resp"><ol>
+                        <details class="ay-item solo-seneca" id="ay-q-3-7" data-kw="seneca enviar exportar notas calificaciones calificar actividades criterio criterios extension grabar cuaderno"><summary>¿Cómo envío mis notas a Séneca?</summary><div class="ay-resp"><ol>
 <li>Antes, una vez: vincula el alumnado (<strong>Importar de Séneca</strong>) y los criterios (<strong>Criterios de Séneca</strong>).</li>
 <li>En <strong>Actividades</strong> pulsa <strong>Enviar a Séneca</strong>, elige materia, evaluación y grupo, marca las actividades y pulsa <strong>Preparar para la extensión</strong>.</li>
 <li>En Séneca abre <strong>Cuaderno de clase → Actividades</strong>, elige el grupo y la evaluación y pulsa Refrescar. En el panel de la extensión pulsa <strong>Traer notas de EduEval</strong>, revisa y confirma.</li>
@@ -1799,7 +1809,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                     <label for="alum-portfolio" class="block text-xs font-semibold text-slate-600 mb-1">URL Portfolio (Google Sites) <span class="text-slate-400 font-normal">(opcional)</span></label>
                     <input type="url" id="alum-portfolio" placeholder="https://sites.google.com/view/..." class="w-full border border-slate-300 rounded-lg p-2 text-sm">
                 </div>
-                <div id="alum-seneca-info" class="hidden bg-sky-50 border border-sky-200 rounded-lg p-2 text-xs text-sky-900 flex justify-between items-center gap-2">
+                <div id="alum-seneca-info" class="solo-seneca hidden bg-sky-50 border border-sky-200 rounded-lg p-2 text-xs text-sky-900 flex justify-between items-center gap-2">
                     <span id="alum-seneca-texto"></span>
                     <button type="button" data-onclick="quitarVinculoSenecaAlumno()" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap">Quitar vínculo</button>
                 </div>
@@ -1935,7 +1945,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.35 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.36 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -3023,6 +3033,7 @@ SOFTWARE.</pre></details>
                 mejorarAccesibilidad();
                 iniciarCopiasAuto();
                 renderPWAUI();
+                iniciarAjusteSeneca();
                 _appListaParaSeneca = true;
                 entregarSenecaPendiente();
             } catch (e) {
@@ -3332,6 +3343,7 @@ SOFTWARE.</pre></details>
                 const modelo = document.getElementById('api-model');
                 if (modelo) modelo.value = appState.apiConfig.model || '';
             }
+            if (typeof aplicarAjusteSeneca === 'function') aplicarAjusteSeneca();
         }
 
         async function guardarConfiguracionAPI() {
@@ -5972,7 +5984,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.35', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.36', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -10184,6 +10196,38 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         const _senecaMensajesVistos = new Set(), _resultadosNotasSeneca = new Map();
         function _origenDestinoMensajes() { return location.origin && location.origin !== 'null' ? location.origin : '*'; }
         // Ventanas modales abiertas (las capas «fixed» con id modal-…; no los títulos que también empiezan por modal-)
+        // v2.36: ajuste «Usar Séneca», guardado en este navegador (no en los datos cifrados ni en las copias).
+        // '1' = activado, '0' = desactivado; sin valor se decide al desbloquear: activado solo si ya hay datos vinculados.
+        // Desactivado, se ocultan los elementos .solo-seneca y se rechazan los mensajes de la extensión. Los vínculos se conservan.
+        const CLAVE_USAR_SENECA = 'edueval_usar_seneca';
+        const MENSAJE_SENECA_DESACTIVADO = 'Séneca está desactivado en EduEval. Actívalo en Configuración → Séneca.';
+        function usarSenecaGuardado() {
+            try { const v = localStorage.getItem(CLAVE_USAR_SENECA); return v === '1' ? true : v === '0' ? false : null; } catch (_) { return null; }
+        }
+        function senecaActivo() { return usarSenecaGuardado() === true; }
+        function hayDatosVinculadosSeneca() {
+            return ['alumnos', 'criterios', 'actividades'].some(k => (Array.isArray(appState[k]) ? appState[k] : []).some(x => x && x.seneca && typeof x.seneca === 'object'));
+        }
+        function aplicarAjusteSeneca() {
+            const activo = senecaActivo();
+            document.body.classList.toggle('sin-seneca', !activo);
+            const casilla = document.getElementById('cfg-usar-seneca');
+            if (casilla) casilla.checked = activo;
+        }
+        function iniciarAjusteSeneca() {
+            if (usarSenecaGuardado() === null) { try { localStorage.setItem(CLAVE_USAR_SENECA, hayDatosVinculadosSeneca() ? '1' : '0'); } catch (_) {} }
+            aplicarAjusteSeneca();
+        }
+        function cambiarUsarSeneca(valor) {
+            const casilla = document.getElementById('cfg-usar-seneca');
+            const activo = typeof valor === 'boolean' ? valor : !!(casilla && casilla.checked);
+            try { localStorage.setItem(CLAVE_USAR_SENECA, activo ? '1' : '0'); } catch (_) {}
+            if (!activo) { _senecaPendiente = null; _paqueteNotasSeneca = null; }
+            aplicarAjusteSeneca();
+            if (senecaActivo() !== activo) { showToast('No se ha podido guardar el ajuste de Séneca en este navegador.', 'error'); return; }
+            showToast(activo ? 'Séneca activado: ya ves «Importar de Séneca», «Criterios de Séneca» y «Enviar a Séneca».'
+                : 'Séneca desactivado. Tus vínculos con Séneca se conservan por si vuelves a activarlo.', 'info');
+        }
         function hayModalAbiertoParaSeneca() {
             return [...document.querySelectorAll('[id^="modal-"].fixed')].some(m => !m.classList.contains('hidden') && m.id !== 'modal-importar-seneca' && m.id !== 'modal-criterios-seneca');
         }
@@ -10191,6 +10235,11 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         function entregarSenecaPendiente() {
             if (!_senecaPendiente || !_appListaParaSeneca || _bloqueado || !cryptoSesionLocal) return;
             const esCrit = _senecaPendiente.tipo === 'criterios';
+            if (!senecaActivo()) {   // llegó con EduEval bloqueada y, al desbloquear, Séneca está desactivado
+                _senecaPendiente = null;
+                showToast(`${esCrit ? 'Los criterios' : 'El alumnado'} de la extensión no se han usado: ${MENSAJE_SENECA_DESACTIVADO}`, 'info', 10000);
+                return;
+            }
             if (correctorTieneCambiosSinGuardar) {
                 showToast(esCrit ? 'Han llegado los criterios de Séneca. Guarda la corrección y pulsa «Criterios de Séneca» en Materias y Criterios.'
                     : 'Ha llegado el alumnado de Séneca. Guarda la corrección y pulsa «Importar de Séneca» en Gestión Alumnado.', 'info', 10000);
@@ -10213,6 +10262,13 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         window.addEventListener('message', ev => {
             if (ev.source !== window) return;   // solo esta ventana (la extensión escribe en ella), nunca marcos ni otras pestañas
             const m = ev.data;
+            // v2.36: con Séneca desactivado se rechaza todo lo que pide o entrega la extensión (sin valor aún, se decide al desbloquear).
+            const PETICIONES_EXTENSION = ['edueval-seneca/alumnado', 'edueval-seneca/criterios', 'edueval-seneca/pedir-notas', 'edueval-seneca/resultado-notas'];
+            if (m && typeof m === 'object' && PETICIONES_EXTENSION.includes(m.tipo) && typeof m.id === 'string' && m.id.length <= 100 && usarSenecaGuardado() === false) {
+                if (m.tipo === 'edueval-seneca/pedir-notas') window.postMessage({ tipo: 'edueval-seneca/notas', id: m.id, ok: false, datos: null, error: MENSAJE_SENECA_DESACTIVADO }, _origenDestinoMensajes());
+                else window.postMessage({ tipo: 'edueval-seneca/recibido', id: m.id, ok: false, error: MENSAJE_SENECA_DESACTIVADO }, _origenDestinoMensajes());
+                return;
+            }
             // v2.35: la extensión pide las notas preparadas o devuelve el informe del envío a Séneca.
             if (m && typeof m === 'object' && typeof m.id === 'string' && m.id.length <= 100 && (m.tipo === 'edueval-seneca/pedir-notas' || m.tipo === 'edueval-seneca/resultado-notas')) {
                 if (m.tipo === 'edueval-seneca/pedir-notas') {
@@ -12297,7 +12353,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.35', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.36', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });

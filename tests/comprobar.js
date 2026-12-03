@@ -253,6 +253,57 @@ async function comprobacionesNavegador() {
     ok(/^﻿?Ítem/.test(j.formula) && /'=HYPERLINK/.test(j.formula) && /;'\+1;/.test(j.formula), 'Exportar: los textos que empiezan por = o + no se convierten en fórmulas en Excel', j.formula.slice(0, 200));
     ok(j.conservados === 1 && JSON.stringify(j.ids) === '["viejo-1","nuevo"]', 'Reemplazar: conserva el id de los ítems que se llaman igual', JSON.stringify(j));
 
+    // ===== Ajuste «Usar Séneca» (v2.36): sin datos vinculados empieza desactivado. Nombres e identificadores inventados. =====
+    const ajS = await pagina.evaluate(async () => {
+      const o = {};
+      const oculto = sel => { const e = document.querySelector(sel); return !!e && getComputedStyle(e).display === 'none'; };
+      const elementos = ['[data-onclick="openModalImportarSeneca()"]', '[data-onclick="openModalCriteriosSeneca()"]', '[data-onclick="openModalNotasSeneca()"]', '#alum-seneca-info', '#ay-q-3-5', '#ay-q-3-6', '#ay-q-3-7'];
+      const respuestas = [];
+      const oir = ev => { if (ev.data && /^edueval-seneca\/(recibido|notas)$/.test(ev.data.tipo)) respuestas.push(ev.data); };
+      window.addEventListener('message', oir);
+      const pedir = async (tipo, id) => { window.postMessage({ tipo, id, datos: {} }, location.origin); await new Promise(r => setTimeout(r, 300)); return respuestas.find(x => x.id === id) || null; };
+      o.inicial = localStorage.getItem('edueval_usar_seneca');
+      o.claseBody = document.body.classList.contains('sin-seneca');
+      o.ocultos = elementos.map(oculto);
+      o.ayudaAjusteVisible = !oculto('#ay-q-3-8');
+      o.casilla = document.getElementById('cfg-usar-seneca').checked;
+      o.rechazoAlumnado = await pedir('edueval-seneca/alumnado', 'aj-1');
+      o.rechazoNotas = await pedir('edueval-seneca/pedir-notas', 'aj-2');
+      o.pendiente = _senecaPendiente;
+      // Valor inicial: activado solo si ya hay datos vinculados con Séneca
+      localStorage.removeItem('edueval_usar_seneca');
+      appState.criterios.push({ id: 'aj-crit', codigo: 'AJ.1', materiaId: 'aj-m', enunciado: 'Inventado', estado: 'activo', seneca: { criterioId: '1', codigo: 'AJ.1', entorno: 'formacion' } });
+      iniciarAjusteSeneca();
+      o.conDatos = localStorage.getItem('edueval_usar_seneca');
+      appState.criterios = appState.criterios.filter(c => c.id !== 'aj-crit');
+      localStorage.removeItem('edueval_usar_seneca');
+      iniciarAjusteSeneca();
+      o.sinDatos = localStorage.getItem('edueval_usar_seneca');
+      // Activar desde Configuración: todo vuelve a verse
+      const casilla = document.getElementById('cfg-usar-seneca');
+      casilla.checked = true;
+      cambiarUsarSeneca();
+      o.activado = { guardado: localStorage.getItem('edueval_usar_seneca'), clase: document.body.classList.contains('sin-seneca'), ocultos: elementos.filter(s => s !== '#alum-seneca-info').map(oculto) };
+      // Desactivar no borra vínculos
+      const al = { id: 'aj-al', pseudonimo: 'ALU-9901', apellidos: 'Inventado', nombre: 'Uno', materiaId: 'aj-m', grupo: 'X', seneca: { alumnoId: '1000077', entorno: 'formacion' } };
+      appState.alumnos.push(al);
+      cambiarUsarSeneca(false);
+      o.desactivado = { guardado: localStorage.getItem('edueval_usar_seneca'), casilla: casilla.checked, vinculo: (appState.alumnos.find(a => a.id === 'aj-al') || {}).seneca };
+      appState.alumnos = appState.alumnos.filter(a => a.id !== 'aj-al');
+      cambiarUsarSeneca(true);   // las comprobaciones de Séneca que siguen lo necesitan activado
+      o.final = localStorage.getItem('edueval_usar_seneca');
+      window.removeEventListener('message', oir);
+      return o;
+    });
+    ok(ajS.inicial === '0' && ajS.claseBody && ajS.ocultos.every(Boolean) && ajS.ayudaAjusteVisible && !ajS.casilla,
+      'Ajuste Séneca: sin datos vinculados empieza desactivado y oculta botones, ficha y ayuda de Séneca', JSON.stringify(ajS));
+    ok(ajS.rechazoAlumnado && ajS.rechazoAlumnado.ok === false && /desactivado/.test(ajS.rechazoAlumnado.error) && ajS.rechazoNotas && ajS.rechazoNotas.tipo === 'edueval-seneca/notas' && ajS.rechazoNotas.ok === false && ajS.pendiente === null,
+      'Ajuste Séneca: desactivado, rechaza lo que envía o pide la extensión y no guarda nada', JSON.stringify([ajS.rechazoAlumnado, ajS.rechazoNotas, ajS.pendiente]));
+    ok(ajS.conDatos === '1' && ajS.sinDatos === '0', 'Ajuste Séneca: empieza activado solo si ya hay datos vinculados', JSON.stringify([ajS.conDatos, ajS.sinDatos]));
+    ok(ajS.activado.guardado === '1' && !ajS.activado.clase && ajS.activado.ocultos.every(x => !x), 'Ajuste Séneca: al activarlo en Configuración vuelve a verse todo', JSON.stringify(ajS.activado));
+    ok(ajS.desactivado.guardado === '0' && !ajS.desactivado.casilla && ajS.desactivado.vinculo && ajS.desactivado.vinculo.alumnoId === '1000077' && ajS.final === '1',
+      'Ajuste Séneca: desactivarlo no borra los vínculos', JSON.stringify(ajS.desactivado));
+
     // ===== Importar alumnado de Séneca (v2.31). Nombres e identificadores inventados. =====
     const senFilas = [
       { alumnoId: '1000001', matricula: '2000001', apellidos: 'PEREZ GOMEZ', nombre: 'ana', unidad: '4º ESO A' },          // exacto (tildes y mayúsculas)
