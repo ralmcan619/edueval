@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-rN8u06eEfOLB5WI8sgQkUc/XjHerkuan4zxOYj8x+9s='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-Dq/O51E+G/6/G7IYK9crWeogOcEksZGqngSORaj/NKc='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -323,7 +323,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.33 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.34 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1671,7 +1671,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <!-- MODAL MATERIA (CREAR / EDITAR) -->
     <div id="modal-materia" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6 space-y-4">
-            <h3 id="modal-materia-titulo" class="text-lg font-bold text-slate-900">Añadir Nueva Materia</h3>
+            <h3 id="titulo-modal-materia" class="text-lg font-bold text-slate-900">Añadir Nueva Materia</h3>
             <input type="hidden" id="mat-id-edit">
             <div class="space-y-3">
                 <div>
@@ -1712,7 +1712,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <!-- MODAL CRITERIO -->
     <div id="modal-criterio" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-lg p-6 space-y-4">
-            <h3 id="modal-criterio-titulo" class="text-lg font-bold text-slate-900">Nuevo Criterio Curricular</h3>
+            <h3 id="titulo-modal-criterio" class="text-lg font-bold text-slate-900">Nuevo Criterio Curricular</h3>
             <input type="hidden" id="crit-id-edit">
             <div class="space-y-3">
                 <div class="grid grid-cols-2 gap-3">
@@ -1757,7 +1757,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <!-- MODAL ALUMNO (CREAR / EDITAR) -->
     <div id="modal-alumno" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6 space-y-4">
-            <h3 id="modal-alumno-titulo" class="text-lg font-bold text-slate-900">Añadir Alumno</h3>
+            <h3 id="titulo-modal-alumno" class="text-lg font-bold text-slate-900">Añadir Alumno</h3>
             <input type="hidden" id="alum-id-edit">
             <div class="space-y-3">
                 <div class="grid grid-cols-2 gap-3">
@@ -1803,7 +1803,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <!-- MODAL ACTIVIDAD (CREAR / EDITAR CON OPCIÓN MANUAL O IA) -->
     <div id="modal-actividad" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-lg p-6 space-y-4 max-h-[90vh] overflow-y-auto">
-            <h3 id="modal-actividad-titulo" class="text-lg font-bold text-slate-900">Crear Nueva Actividad</h3>
+            <h3 id="titulo-modal-actividad" class="text-lg font-bold text-slate-900">Crear Nueva Actividad</h3>
             <input type="hidden" id="act-id-edit">
             <div class="space-y-3">
                 <div>
@@ -1870,7 +1870,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
     <div id="modal-examen" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl p-6 space-y-4 max-h-[92vh] overflow-y-auto">
-            <div><h3 id="modal-examen-titulo" class="text-lg font-bold text-slate-900">Crear Examen</h3><p class="text-xs text-slate-500 mt-1">Elige cómo vas a calificarlo y define el examen como te resulte más cómodo. Gemini es opcional. No se envían datos del alumnado.</p></div>
+            <div><h3 id="titulo-modal-examen" class="text-lg font-bold text-slate-900">Crear Examen</h3><p class="text-xs text-slate-500 mt-1">Elige cómo vas a calificarlo y define el examen como te resulte más cómodo. Gemini es opcional. No se envían datos del alumnado.</p></div>
             <input type="hidden" id="examen-id-edit">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div><label for="examen-titulo" class="block text-xs font-semibold text-slate-600 mb-1">Título del examen *</label><input id="examen-titulo" class="w-full border border-slate-300 rounded-lg p-2 text-sm" placeholder="Ej.: Examen de energía"></div>
@@ -1924,7 +1924,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.33 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.34 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -5919,7 +5919,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.33', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.34', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -7214,7 +7214,7 @@ SOFTWARE.</pre></details>
         function openModalExamen(materiaId = '') {
             closeModals();
             populateSelectOptions();
-            document.getElementById('modal-examen-titulo').innerText = 'Crear Examen';
+            document.getElementById('titulo-modal-examen').innerText = 'Crear Examen';
             document.getElementById('examen-id-edit').value = '';
             document.getElementById('examen-titulo').value = '';
             document.getElementById('examen-grupo').value = '';
@@ -7242,7 +7242,7 @@ SOFTWARE.</pre></details>
             if (!examen) return;
             openModalExamen(examen.materiaId);
             const modo = modoCalificacionExamen(examen);
-            document.getElementById('modal-examen-titulo').innerText = 'Editar Examen';
+            document.getElementById('titulo-modal-examen').innerText = 'Editar Examen';
             document.getElementById('examen-id-edit').value = examen.id;
             document.getElementById('examen-titulo').value = examen.titulo || '';
             document.getElementById('examen-grupo').value = examen.grupo || '';
@@ -7378,7 +7378,7 @@ SOFTWARE.</pre></details>
         function openModalActividad() {
             closeModals();
             populateSelectOptions();
-            document.getElementById('modal-actividad-titulo').innerText = "Crear Nueva Actividad";
+            document.getElementById('titulo-modal-actividad').innerText = "Crear Nueva Actividad";
             document.getElementById('act-id-edit').value = '';
             document.getElementById('act-titulo').value = '';
             document.getElementById('act-grupo').value = '';
@@ -7402,7 +7402,7 @@ SOFTWARE.</pre></details>
             if (!actividad) return;
 
             openModalActividad();
-            document.getElementById('modal-actividad-titulo').innerText = "Editar Actividad";
+            document.getElementById('titulo-modal-actividad').innerText = "Editar Actividad";
             document.getElementById('act-id-edit').value = actividad.id;
             document.getElementById('act-titulo').value = actividad.titulo || '';
             document.getElementById('act-materia').value = actividad.materiaId || appState.materias[0]?.id;
@@ -9535,7 +9535,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         // CRUD MATERIAS Y CRITERIOS
         function openModalMateria() {
             closeModals();
-            document.getElementById('modal-materia-titulo').innerText = "Añadir Nueva Materia";
+            document.getElementById('titulo-modal-materia').innerText = "Añadir Nueva Materia";
             document.getElementById('mat-id-edit').value = '';
             document.getElementById('mat-nombre').value = '';
             document.getElementById('mat-curso').value = '';
@@ -9549,7 +9549,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             if (!mat) return;
 
             openModalMateria();
-            document.getElementById('modal-materia-titulo').innerText = "Editar Materia";
+            document.getElementById('titulo-modal-materia').innerText = "Editar Materia";
             document.getElementById('mat-id-edit').value = mat.id;
             document.getElementById('mat-nombre').value = mat.nombre || '';
             document.getElementById('mat-curso').value = mat.curso || '';
@@ -9599,7 +9599,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         function openModalCriterio() {
             closeModals();
             populateSelectOptions();
-            document.getElementById('modal-criterio-titulo').innerText = "Nuevo Criterio Curricular";
+            document.getElementById('titulo-modal-criterio').innerText = "Nuevo Criterio Curricular";
             document.getElementById('crit-id-edit').value = '';
             document.getElementById('crit-codigo').value = '';
             const filtroMat = document.getElementById('filtro-materia-criterios')?.value;
@@ -9615,7 +9615,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const crit = (appState.criterios || []).find(c => String(c.id) === String(id));
             if (!crit) return;
             openModalCriterio();
-            document.getElementById('modal-criterio-titulo').innerText = "Editar Criterio Curricular";
+            document.getElementById('titulo-modal-criterio').innerText = "Editar Criterio Curricular";
             document.getElementById('crit-id-edit').value = crit.id;
             document.getElementById('crit-codigo').value = crit.codigo || '';
             document.getElementById('crit-materia').value = crit.materiaId || '';
@@ -9879,7 +9879,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         function openModalAlumno() {
             closeModals();
             populateSelectOptions();
-            document.getElementById('modal-alumno-titulo').innerText = "Añadir Alumno";
+            document.getElementById('titulo-modal-alumno').innerText = "Añadir Alumno";
             document.getElementById('alum-id-edit').value = '';
             document.getElementById('alum-nombre').value = '';
             document.getElementById('alum-apellidos').value = '';
@@ -9894,7 +9894,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const al = (appState.alumnos || []).find(a => String(a.id) === String(id));
             if (!al) return;
             openModalAlumno();
-            document.getElementById('modal-alumno-titulo').innerText = "Editar Alumno";
+            document.getElementById('titulo-modal-alumno').innerText = "Editar Alumno";
             document.getElementById('alum-id-edit').value = al.id;
             document.getElementById('alum-nombre').value = al.nombre || '';
             document.getElementById('alum-apellidos').value = al.apellidos || '';
@@ -11968,7 +11968,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.33', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.34', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
