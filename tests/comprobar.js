@@ -720,6 +720,55 @@ async function comprobacionesNavegador() {
       && /Se borra.*actividades con sus rúbricas.*Se conserva/.test(cnResumen2),
       'Curso nuevo: con las otras opciones borra también las actividades y quita el vínculo de los criterios', JSON.stringify(cnOpciones) + ' ' + cnResumen2);
     await pagina.evaluate(async () => { appState = normalizarEstado(window.__cnGuardado); delete window.__cnGuardado; await saveState(true); updateAllViews(); closeModals(); });
+    // ===== Borrar varios alumnos a la vez (v2.40). Nombres inventados; se restaura el estado al final =====
+    const bvInicio = await pagina.evaluate(() => {
+      window.__bvGuardado = JSON.parse(JSON.stringify(appState));
+      const m = appState.materias[0].id;
+      appState.alumnos.push({ id: 'bv-1', nombre: 'Otro', apellidos: 'Grupo Uno', grupo: 'ZZ', materiaId: m }, { id: 'bv-2', nombre: 'Otra', apellidos: 'Grupo Dos', grupo: 'ZZ', materiaId: m });
+      appState.evaluaciones.push({ id: 'bv-v1', actividadId: 'ns-r1', alumnoId: 'bv-1', puntuaciones: { i1: 5, i2: 5 }, notaFinal: 5 });
+      document.getElementById('filtro-alumno-materia').value = ''; document.getElementById('busqueda-alumno').value = '';
+      renderAlumnado(); document.getElementById('filtro-alumno-grupo').value = ''; renderAlumnado();
+      const caja = id => document.querySelector(`.chk-alumno-item[value="${id}"]`);
+      const o = { cabeceras: document.querySelectorAll('#tabla-alumnos-body').length && document.querySelector('#tabla-alumnos-body').closest('table').querySelectorAll('thead th').length,
+        celdas: document.querySelector('#tabla-alumnos-body tr').children.length, ocultoAlEmpezar: document.getElementById('btn-borrar-alumnos-seleccionados').classList.contains('hidden') };
+      caja('ns-a1').click(); caja('bv-1').click();
+      const todos = document.getElementById('chk-select-all-alumnos');
+      o.cuenta = document.getElementById('count-borrar-alumnos').textContent; o.visible = !document.getElementById('btn-borrar-alumnos-seleccionados').classList.contains('hidden'); o.indeterminado = todos.indeterminate;
+      document.getElementById('filtro-alumno-grupo').value = '4A'; renderAlumnado();
+      o.trasFiltrar = document.getElementById('count-borrar-alumnos').textContent; o.sigueMarcado = caja('ns-a1')?.checked;
+      todos.click();
+      o.filas4A = document.querySelectorAll('.chk-alumno-item').length; o.trasTodos = document.getElementById('count-borrar-alumnos').textContent; o.todosMarcado = todos.checked;
+      o.calif4A = appState.evaluaciones.filter(e => appState.alumnos.some(a => a.id === e.alumnoId && a.grupo === '4A')).length;
+      o.total = appState.alumnos.length;
+      return o;
+    });
+    ok(bvInicio.cabeceras === bvInicio.celdas && bvInicio.ocultoAlEmpezar && bvInicio.cuenta === '2' && bvInicio.visible && bvInicio.indeterminado,
+      'Borrar varios: casilla por fila, botón «Borrar seleccionados (N)» con la cuenta y casilla de cabecera a medias', JSON.stringify(bvInicio));
+    ok(bvInicio.trasFiltrar === '1' && bvInicio.sigueMarcado && bvInicio.filas4A > 1 && bvInicio.trasTodos === String(bvInicio.filas4A) && bvInicio.todosMarcado,
+      'Borrar varios: al filtrar se desmarca lo oculto y la cabecera marca solo lo que se ve', JSON.stringify(bvInicio));
+    await pagina.evaluate(() => { window.__bv = eliminarAlumnosSeleccionados(); });
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    const bvMensaje = await pagina.textContent('#confirm-app-mensaje');
+    await pagina.evaluate(async () => { cerrarConfirmacionApp(false); await window.__bv; });
+    const bvCancelado = await pagina.evaluate(() => appState.alumnos.length);
+    ok(bvMensaje.includes(bvInicio.filas4A + ' alumnos') && bvMensaje.includes(bvInicio.calif4A + ' calificaciones') && bvCancelado === bvInicio.total,
+      'Borrar varios: la confirmación cuenta alumnos y calificaciones, y cancelar no borra nada', bvMensaje);
+    await pagina.evaluate(() => { window.__bv = eliminarAlumnosSeleccionados(); });
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    await pagina.click('#btn-confirm-app-aceptar');
+    const bvHecho = await pagina.evaluate(async () => {
+      await window.__bv; delete window.__bv;
+      const persistido = JSON.parse(JSON.stringify(ultimoEstadoPersistido || {}));
+      return { quedan4A: appState.alumnos.filter(a => a.grupo === '4A').length, otros: appState.alumnos.filter(a => a.id.startsWith('bv-')).length, total: appState.alumnos.length,
+        califHuerfanas: appState.evaluaciones.filter(e => !appState.alumnos.some(a => a.id === e.alumnoId)).length, califOtro: appState.evaluaciones.some(e => e.id === 'bv-v1'),
+        punto: obtenerPuntosRestauracion()[0]?.motivo, puntoTotal: obtenerPuntosRestauracion()[0]?.data?.alumnos?.length,
+        oculto: document.getElementById('btn-borrar-alumnos-seleccionados').classList.contains('hidden'), persistido: (persistido.alumnos || []).length };
+    });
+    ok(bvHecho.quedan4A === 0 && bvHecho.otros === 2 && bvHecho.total === bvInicio.total - bvInicio.filas4A && bvHecho.califHuerfanas === 0 && bvHecho.califOtro && bvHecho.persistido === bvHecho.total,
+      'Borrar varios: borra solo lo seleccionado con sus calificaciones y lo guarda', JSON.stringify(bvHecho));
+    ok(bvHecho.punto === 'Antes de borrar ' + bvInicio.filas4A + ' alumnos' && bvHecho.puntoTotal === bvInicio.total && bvHecho.oculto,
+      'Borrar varios: deja antes un punto de restauración y oculta el botón al terminar', JSON.stringify(bvHecho));
+    await pagina.evaluate(async () => { appState = normalizarEstado(window.__bvGuardado); delete window.__bvGuardado; await saveState(true); document.getElementById('filtro-alumno-grupo').value = ''; updateAllViews(); });
 
     // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
     const vt = await pagina.evaluate(async () => {

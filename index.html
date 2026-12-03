@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-F2BctVeyfyavm4yAZlPnDmA6lo4OsHo2tmoWXhRozeE='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-37l3Wj2uMbemO96A1A47lBhn8CF52y5dDZlX3POezY4='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.39 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.41 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -522,6 +522,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                         <button data-onclick="openModalImportarSeneca()" title="Vincula tu alumnado con Séneca: lo envía la extensión EduEval-Séneca (o su archivo)" class="solo-seneca bg-sky-600 hover:bg-sky-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow">
                             <i class="fa-solid fa-link mr-1.5"></i> Importar de Séneca
                         </button>
+                        <button id="btn-borrar-alumnos-seleccionados" type="button" data-onclick="eliminarAlumnosSeleccionados()" class="hidden bg-rose-600 hover:bg-rose-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow">
+                            <i class="fa-solid fa-trash mr-1.5"></i> Borrar seleccionados (<span id="count-borrar-alumnos">0</span>)
+                        </button>
                     </div>
                 </div>
 
@@ -546,6 +549,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                         <table class="w-full text-left text-sm">
                             <thead class="bg-slate-100 border-b border-slate-200 text-slate-600 font-semibold uppercase text-xs">
                                 <tr>
+                                    <th class="py-3 pl-4 pr-0 w-8"><input type="checkbox" id="chk-select-all-alumnos" aria-label="Seleccionar todo el alumnado que se ve con los filtros actuales" title="Seleccionar todo lo que se ve con los filtros actuales" data-onchange="toggleSelectAllAlumnos(this)" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"></th>
                                     <th class="py-3 px-4">ID / Pseudónimo</th>
                                     <th data-onclick="toggleSortAlumnado('apellidos')" class="py-3 px-4 cursor-pointer hover:bg-slate-200/70 select-none transition">
                                         <div class="flex items-center space-x-1.5">
@@ -1356,6 +1360,12 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                         <details class="ay-item" id="ay-q-3-2" data-kw="alumna alumnado alumno backup borrar calificacion calificaciones copia discente eliminar estudiante estudiantes nota notas puntuacion quitar respaldo seguridad suprimir"><summary>¿Puedo filtrar y ordenar el alumnado?</summary><div class="ay-resp"><p>Sí. Usa los filtros de materia y de grupo, y pulsa las cabeceras «Apellidos, Nombre» o «Grupo» para ordenar. Desde cada fila puedes <strong>Editar</strong> o <strong>Borrar</strong> al alumno.</p>
 <p class="ay-aviso">Al borrar un alumno se pierden también sus calificaciones. Haz una copia de seguridad antes si tienes dudas.</p></div></details>
                         <details class="ay-item" id="ay-q-3-3" data-kw="alumna alumnado alumno discente estudiante estudiantes"><summary>¿Es importante el correo del alumno?</summary><div class="ay-resp"><p>Es opcional, pero muy útil: las importaciones de Moodle y de Classroom identifican al alumnado primero por correo y, si no coincide, por nombre y apellidos. Si los correos de tu archivo coinciden con los de EduEval, la importación es más fiable.</p></div></details>
+                        <details class="ay-item" id="ay-q-3-9" data-kw="alumna alumnado alumno borrar eliminar quitar suprimir varios todos grupo seleccionar marcar masivo curso nuevo calificacion calificaciones"><summary>¿Cómo borro varios alumnos a la vez?</summary><div class="ay-resp"><ol>
+<li>En <strong>Gestión Alumnado</strong>, filtra por materia o grupo si quieres (por ejemplo, para borrar un grupo entero).</li>
+<li>Marca la casilla de cada alumno, o la casilla de la cabecera para marcar todos los que se ven con los filtros actuales.</li>
+<li>Pulsa <strong>Borrar seleccionados (N)</strong>. La confirmación te dice cuántas calificaciones se borran con ellos y, antes de borrar, se guarda un punto de restauración.</li>
+</ol>
+<p>Solo se borra a quien se ve en la tabla: si cambias los filtros, se desmarcan los que quedan ocultos. Para empezar un curso con alumnado nuevo usa <strong>Copias de Seguridad → Empezar un curso nuevo</strong>.</p></div></details>
                     </div>
                     <a class="ay-volver" href="#sec-manual-inicio">↑ Volver al inicio del manual</a>
                 </div>
@@ -1970,7 +1980,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.39 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.41 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -6046,7 +6056,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.39', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.41', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -9986,8 +9996,13 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 });
             }
 
+            // La selección solo conserva las filas que se ven: nunca se borra a quien el filtro oculta.
+            const visibles = new Set(lista.map(al => String(al.id)));
+            _alumnosSeleccionados.forEach(id => { if (!visibles.has(id)) _alumnosSeleccionados.delete(id); });
+
             if (lista.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">No hay alumnado registrado con los filtros actuales.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">No hay alumnado registrado con los filtros actuales.</td></tr>`;
+                actualizarSeleccionAlumnosUI();
                 return;
             }
 
@@ -10001,6 +10016,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
 
                 return `
                     <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="py-3 pl-4 pr-0"><input type="checkbox" value="${escaparHtmlSeguro(safeId)}" aria-label="Seleccionar ${escaparHtmlSeguro(pseudo)}" data-onchange="cambiarSeleccionAlumno(this)" ${_alumnosSeleccionados.has(safeId) ? 'checked' : ''} class="chk-alumno-item rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"></td>
                         <td class="py-3 px-4 font-mono text-xs text-slate-500">${pseudo}</td>
                         <td class="py-3 px-4 font-semibold text-slate-800 text-xs sm:text-sm">${escaparHtmlSeguro(al.apellidos)}, ${escaparHtmlSeguro(al.nombre)}</td>
                         <td class="py-3 px-4 text-xs"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">${escaparHtmlSeguro(al.grupo || '-')}</span></td>
@@ -10018,6 +10034,49 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     </tr>
                 `;
             }).join('');
+            actualizarSeleccionAlumnosUI();
+        }
+
+        // ===== EduEval 2.40: borrar varios alumnos a la vez =====
+        const _alumnosSeleccionados = new Set();
+        function cambiarSeleccionAlumno(chk) {
+            if (chk.checked) _alumnosSeleccionados.add(String(chk.value)); else _alumnosSeleccionados.delete(String(chk.value));
+            actualizarSeleccionAlumnosUI();
+        }
+        function toggleSelectAllAlumnos(chkTodos) {
+            document.querySelectorAll('.chk-alumno-item').forEach(cb => {
+                cb.checked = chkTodos.checked;
+                if (cb.checked) _alumnosSeleccionados.add(String(cb.value)); else _alumnosSeleccionados.delete(String(cb.value));
+            });
+            actualizarSeleccionAlumnosUI();
+        }
+        function actualizarSeleccionAlumnosUI() {
+            const n = _alumnosSeleccionados.size, total = document.querySelectorAll('.chk-alumno-item').length;
+            const btn = document.getElementById('btn-borrar-alumnos-seleccionados');
+            if (btn) btn.classList.toggle('hidden', n === 0);
+            const cuenta = document.getElementById('count-borrar-alumnos'); if (cuenta) cuenta.textContent = n;
+            const todos = document.getElementById('chk-select-all-alumnos');
+            if (todos) { todos.checked = total > 0 && n === total; todos.indeterminate = n > 0 && n < total; }
+        }
+        async function eliminarAlumnosSeleccionados() {
+            const ids = new Set([..._alumnosSeleccionados].filter(id => (appState.alumnos || []).some(a => String(a.id) === id)));
+            if (ids.size === 0) return;
+            if (correctorTieneCambiosSinGuardar) return showToast('Guarda o descarta antes los cambios pendientes del corrector.', 'error');
+            const nCalif = (appState.evaluaciones || []).filter(e => ids.has(String(e.alumnoId))).length;
+            const ok = await pedirConfirmacionApp('Borrar alumnado seleccionado',
+                'Se borrarán ' + ids.size + (ids.size === 1 ? ' alumno o alumna' : ' alumnos y alumnas') + ' y ' + nCalif + (nCalif === 1 ? ' calificación' : ' calificaciones') + '.\n\nAntes se guardará un punto de restauración en este navegador. ¿Deseas continuar?',
+                'Borrar (' + ids.size + ')');
+            if (!ok) return;
+            if (correctorTieneCambiosSinGuardar) return showToast('Guarda o descarta antes los cambios pendientes del corrector.', 'error');
+            if (!await registrarPuntoRestauracion('Antes de borrar ' + ids.size + ' alumnos', true)) {
+                return showToast('No se pudo guardar el punto de restauración. No se ha borrado nada.', 'error');
+            }
+            appState.alumnos = (appState.alumnos || []).filter(a => !ids.has(String(a.id)));
+            appState.evaluaciones = (appState.evaluaciones || []).filter(e => !ids.has(String(e.alumnoId)));
+            _alumnosSeleccionados.clear();
+            if (!await saveState(true)) return;
+            updateAllViews();
+            showToast(ids.size + (ids.size === 1 ? ' alumno borrado' : ' alumnos borrados') + ' con sus calificaciones', 'info');
         }
 
         function openModalAlumno() {
@@ -12422,7 +12481,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.39', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.41', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
