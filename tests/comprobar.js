@@ -267,6 +267,8 @@ async function comprobacionesNavegador() {
       o.ocultos = elementos.map(oculto);
       o.ayudaAjusteVisible = !oculto('#ay-q-3-8');
       o.casilla = document.getElementById('cfg-usar-seneca').checked;
+      const enlace = document.getElementById('cfg-descargar-extension');
+      o.enlace = enlace && { href: enlace.getAttribute('href'), target: enlace.target, rel: enlace.rel, oculto: getComputedStyle(enlace).display === 'none' || !!enlace.closest('.solo-seneca') };
       o.rechazoAlumnado = await pedir('edueval-seneca/alumnado', 'aj-1');
       o.rechazoNotas = await pedir('edueval-seneca/pedir-notas', 'aj-2');
       o.pendiente = _senecaPendiente;
@@ -299,6 +301,8 @@ async function comprobacionesNavegador() {
       'Ajuste Séneca: sin datos vinculados empieza desactivado y oculta botones, ficha y ayuda de Séneca', JSON.stringify(ajS));
     ok(ajS.rechazoAlumnado && ajS.rechazoAlumnado.ok === false && /desactivado/.test(ajS.rechazoAlumnado.error) && ajS.rechazoNotas && ajS.rechazoNotas.tipo === 'edueval-seneca/notas' && ajS.rechazoNotas.ok === false && ajS.pendiente === null,
       'Ajuste Séneca: desactivado, rechaza lo que envía o pide la extensión y no guarda nada', JSON.stringify([ajS.rechazoAlumnado, ajS.rechazoNotas, ajS.pendiente]));
+    ok(ajS.enlace && ajS.enlace.href === 'https://github.com/ralmcan619/edueval/releases/tag/extension_chrome' && ajS.enlace.target === '_blank' && /noopener/.test(ajS.enlace.rel) && !ajS.enlace.oculto,
+      'Ajuste Séneca: el enlace para descargar la extensión se ve aunque Séneca esté desactivado y abre otra pestaña segura', JSON.stringify(ajS.enlace));
     ok(ajS.conDatos === '1' && ajS.sinDatos === '0', 'Ajuste Séneca: empieza activado solo si ya hay datos vinculados', JSON.stringify([ajS.conDatos, ajS.sinDatos]));
     ok(ajS.activado.guardado === '1' && !ajS.activado.clase && ajS.activado.ocultos.every(x => !x), 'Ajuste Séneca: al activarlo en Configuración vuelve a verse todo', JSON.stringify(ajS.activado));
     ok(ajS.desactivado.guardado === '0' && !ajS.desactivado.casilla && ajS.desactivado.vinculo && ajS.desactivado.vinculo.alumnoId === '1000077' && ajS.final === '1',
