@@ -376,11 +376,44 @@ Comprobado en Actividades → Nueva, 4º ESO / DIG, sin pulsar ✓:
 El identificador del criterio (15562…) es el que se guarda en EduEval (`criterio.seneca.criterioId`).
 Los códigos de Séneca coinciden con los de EduEval, así que el emparejamiento es casi automático.
 
+### Calificar y Nueva actividad (Séneca Formación, 03/12/2026, sin grabar nada)
+
+Lista de actividades (Actividades, filtros grupo + evaluación + Refrescar):
+- Tabla con cabeceras Categoría, ¿Diaria?, Actividad, Descripción corta, Fecha inicio, Fecha fin,
+  Mostrar a familia, Publicar nota. Celdas con `showOpciones(n)`; el menú `#menuContainer` ofrece
+  Detalle, Clonar actividad, Calificar, Eliminar, Clonar al año actual (`onMenuItemAction`).
+- «Nueva» → `cuerpo.nueva()`; «Volver» → `cuerpo.volver()` y conserva los filtros.
+
+Calificar (MODO=CALIFICAR):
+- Una fila por alumno; ocultos por fila `X_ALUMNO_n` (7 cifras = senecaId), `X_MATRICULA_n`,
+  `L_CERRADA_n`, `L_LOMLOE_n`…
+- Botón por alumno `button[data-modalalumnotarea]` (9 cifras, propio de alumno+actividad); icono `fa-plus`
+  si no hay nota, lápiz si la hay.
+- Ventana «Editar Calificación» (`.modal` dinámica):
+  - desplegable de alumnado: value = data-modalalumnotarea, en el mismo orden que la tabla;
+  - oculto `X_NOTACTEVA` = data-modalalumnotarea del alumno abierto → comprobación segura del alumno;
+  - oculto `X_ACTEVA` = identificador numérico de la actividad (8 cifras) → vínculo estable;
+  - una casilla por criterio: `input[type=number][name=X_CRIEVACOMBAS_<criterioId>]` (min 1, max 10),
+    más radios `M_RUBRICA_X_CRIEVACOMBAS_<criterioId>`; el criterioId es el que guarda EduEval;
+  - «Guardar y continuar» → `validarCampoNotaModal('SIGUIENTE', …)`; «Salir» → `refrescar()`;
+    «Cerrar Modal» cierra sin grabar; botón `limpiarCampo(this)` junto a la casilla.
+
+Nueva actividad:
+- Campos `X_GRUALUPROMAT`, `X_CONVCENTRO`, `X_CATACTEVA` (valor `id|S` en formación, `id|N` en real),
+  `D_ACTEVA` (máx. 50), `S_ACTEVA` (máx. 14), `T_DETALLE`, `L_CHECK`, `L_CAL` (marcada), `X_SISTCAL`,
+  `X_INSEVACOMBAS` (instrumento, 41 opciones fijas), listas dobles de competencias y criterios
+  (`pasarCriteriosCan()` pasa los seleccionados), `F_INICIO`/`F_FIN`, `L_MOSTRAR`, `L_PUBLICAR_NOTA`
+  (desmarcados), `L_AFECTA_TODOS`, `X_MATRICULA_CAN/SEL`.
+- Los desplegables recargan con `onchange="return valDat(...)"`.
+- Grabar: «Aceptar» → `cuerpo.aceptar()`; vuelve a la lista sin mensaje.
+
 ## 10. Fases propuestas
 
 > **Estado (03/12/2026):** fase 1 terminada (v2.31–2.32, extensión 0.1). Fase 2 implementada en v2.33 y
 > extensión 0.2: lectura de criterios y configuración desde «Nueva actividad» y asistente «Criterios de
-> Séneca» en EduEval.
+> Séneca» en EduEval. Fases 3 y 4 en v2.35 y extensión 0.3: EduEval prepara la nota de cada criterio por
+> actividad (sin nombres) y la extensión crea las actividades que faltan y graba las notas tras una única
+> confirmación del docente, comprobando el alumno en cada ventana; primero en Séneca Formación.
 
 | Fase | Contenido | Escribe en Séneca |
 |---|---|---|

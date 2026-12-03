@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-Dq/O51E+G/6/G7IYK9crWeogOcEksZGqngSORaj/NKc='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-QIGq1HuCrzWpsN2+LhKtYOtVVvtM0jkzgQFQvuBRX/8='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -323,7 +323,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.34 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.35 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -585,6 +585,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                         </button>
                         <button type="button" data-onclick="openModalExamen()" class="bg-violet-700 hover:bg-violet-800 text-white font-medium px-4 py-2 rounded-lg text-sm transition flex items-center shadow">
                             <i class="fa-solid fa-file-lines mr-2"></i> Nuevo Examen
+                        </button>
+                        <button type="button" data-onclick="openModalNotasSeneca()" title="Prepara las notas por criterio de una evaluación para que la extensión EduEval-Séneca las grabe en Séneca" class="bg-sky-600 hover:bg-sky-700 text-white font-medium px-4 py-2 rounded-lg text-sm transition flex items-center shadow">
+                            <i class="fa-solid fa-paper-plane mr-2"></i> Enviar a Séneca
                         </button>
                     </div>
                 </div>
@@ -1313,7 +1316,15 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li>Pulsa <strong>Guardar</strong>. Los criterios vinculados muestran un icono de enlace junto a su código.</li>
 </ol>
 <p>No se borra ni se cambia el texto de ningún criterio. Los criterios activos que queden sin pareja se listan aparte: sus notas no se podrán enviar a Séneca hasta emparejarlos.</p>
-<p class="ay-aviso">El vínculo es lo que permitirá, más adelante, enviar notas por criterio a Séneca. Los criterios del entorno de pruebas tienen otros identificadores: vuelve a vincular con el Séneca real.</p></div></details>
+<p class="ay-aviso">El vínculo es lo que permite enviar notas por criterio a Séneca. Los criterios del entorno de pruebas tienen otros identificadores: vuelve a vincular con el Séneca real.</p></div></details>
+                        <details class="ay-item" id="ay-q-3-7" data-kw="seneca enviar exportar notas calificaciones calificar actividades criterio criterios extension grabar cuaderno"><summary>¿Cómo envío mis notas a Séneca?</summary><div class="ay-resp"><ol>
+<li>Antes, una vez: vincula el alumnado (<strong>Importar de Séneca</strong>) y los criterios (<strong>Criterios de Séneca</strong>).</li>
+<li>En <strong>Actividades</strong> pulsa <strong>Enviar a Séneca</strong>, elige materia, evaluación y grupo, marca las actividades y pulsa <strong>Preparar para la extensión</strong>.</li>
+<li>En Séneca abre <strong>Cuaderno de clase → Actividades</strong>, elige el grupo y la evaluación y pulsa Refrescar. En el panel de la extensión pulsa <strong>Traer notas de EduEval</strong>, revisa y confirma.</li>
+<li>La extensión crea en Séneca las actividades que falten (con su nombre de EduEval, la categoría del cuaderno y sus criterios; sin publicar en PASEN) y graba la nota de cada criterio alumno a alumno. Al final te da un informe y EduEval anota qué actividades se enviaron.</li>
+</ol>
+<p>Se envía la nota de cada criterio en cada actividad, calculada igual que en los informes. No se envían nombres. Una nota que ya está en Séneca y es distinta no se toca: aparece en el informe.</p>
+<p class="ay-aviso">Séneca no admite notas menores que 1 en la evaluación criterial: EduEval no las envía ni las redondea. Tampoco envía las «no entregadas». Séneca calcula la nota de cada criterio con la media aritmética de sus actividades, así que puede no coincidir con la de EduEval si usas pesos distintos. Prueba primero en Séneca Formación.</p></div></details>
                         <details class="ay-item" id="ay-q-3-2" data-kw="alumna alumnado alumno backup borrar calificacion calificaciones copia discente eliminar estudiante estudiantes nota notas puntuacion quitar respaldo seguridad suprimir"><summary>¿Puedo filtrar y ordenar el alumnado?</summary><div class="ay-resp"><p>Sí. Usa los filtros de materia y de grupo, y pulsa las cabeceras «Apellidos, Nombre» o «Grupo» para ordenar. Desde cada fila puedes <strong>Editar</strong> o <strong>Borrar</strong> al alumno.</p>
 <p class="ay-aviso">Al borrar un alumno se pierden también sus calificaciones. Haz una copia de seguridad antes si tienes dudas.</p></div></details>
                         <details class="ay-item" id="ay-q-3-3" data-kw="alumna alumnado alumno discente estudiante estudiantes"><summary>¿Es importante el correo del alumno?</summary><div class="ay-resp"><p>Es opcional, pero muy útil: las importaciones de Moodle y de Classroom identifican al alumnado primero por correo y, si no coincide, por nombre y apellidos. Si los correos de tu archivo coinciden con los de EduEval, la importación es más fiable.</p></div></details>
@@ -1924,7 +1935,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.34 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.35 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -2560,6 +2571,48 @@ SOFTWARE.</pre></details>
                 <div class="flex gap-2">
                     <button type="button" data-onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
                     <button type="button" id="btn-guardar-critsen" disabled data-onclick="guardarCriteriosSeneca()" class="px-4 py-2 text-xs font-semibold bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white rounded-lg">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ENVIAR NOTAS A SÉNECA (v2.35) -->
+    <div id="modal-notas-seneca" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-4xl p-6 space-y-4 max-h-[92vh] flex flex-col">
+            <div class="flex justify-between items-start border-b pb-3">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Enviar notas a Séneca</h3>
+                    <p class="text-xs text-slate-500">Prepara la nota de cada criterio en cada actividad de una evaluación. La extensión EduEval-Séneca crea en Séneca las actividades que falten y graba las notas tras tu confirmación. Solo se envían identificadores de Séneca y notas: ni nombres ni otros datos.</p>
+                </div>
+                <button type="button" data-onclick="closeModals()" aria-label="Cerrar" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div>
+                    <label for="notsen-materia" class="block font-semibold mb-1">Materia</label>
+                    <select id="notsen-materia" class="w-full border border-slate-300 rounded-lg p-2 text-xs" data-onchange="analizarNotasSeneca(true)"></select>
+                </div>
+                <div>
+                    <label for="notsen-trimestre" class="block font-semibold mb-1">Evaluación</label>
+                    <select id="notsen-trimestre" class="w-full border border-slate-300 rounded-lg p-2 text-xs" data-onchange="analizarNotasSeneca(true)">
+                        <option value="1">1ª Evaluación</option>
+                        <option value="2">2ª Evaluación</option>
+                        <option value="3">3ª Evaluación / Ordinaria</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="notsen-grupo" class="block font-semibold mb-1">Grupo de Séneca</label>
+                    <select id="notsen-grupo" class="w-full border border-slate-300 rounded-lg p-2 text-xs" data-onchange="analizarNotasSeneca(false)"></select>
+                </div>
+            </div>
+            <div id="notsen-resumen" class="space-y-2 text-xs"></div>
+            <div id="notsen-tabla" class="overflow-y-auto flex-1 border border-slate-200 rounded-lg hidden"></div>
+            <div id="notsen-avisos" class="space-y-2 text-xs"></div>
+            <div id="notsen-listo" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg p-3 text-xs"></div>
+            <div class="flex justify-between items-center gap-2 pt-3 border-t">
+                <p id="notsen-contador" class="text-xs text-slate-600"></p>
+                <div class="flex gap-2">
+                    <button type="button" data-onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cerrar</button>
+                    <button type="button" id="btn-preparar-notsen" disabled data-onclick="prepararNotasSeneca()" class="px-4 py-2 text-xs font-semibold bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white rounded-lg">Preparar para la extensión</button>
                 </div>
             </div>
         </div>
@@ -5919,7 +5972,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.34', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.35', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -6704,6 +6757,7 @@ SOFTWARE.</pre></details>
                 'col-map-materia',
                 'seneca-materia',
                 'critsen-materia',
+                'notsen-materia',
                 'filtro-alumno-materia'
             ];
 
@@ -9009,7 +9063,25 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 if (trimestre && String(contexto.trimestre || '1') !== String(trimestre)) return;
 
                 const destino = contexto.esRecuperacion ? acumuladoRecuperacion : acumuladoOrdinario;
+                const r = aportesCriteriosEvaluacion(ev, act, contexto);
+                Object.entries(r.aportes).forEach(([cid, a]) => { if (!destino[cid]) destino[cid] = []; destino[cid].push(a); });
+                Object.entries(r.evidencias).forEach(([cid, l]) => { if (!detalleEvidencias[cid]) detalleEvidencias[cid] = []; detalleEvidencias[cid].push(...l); });
+            });
 
+            const todosCriteriosIds = new Set([
+                ...Object.keys(acumuladoOrdinario),
+                ...Object.keys(acumuladoRecuperacion)
+            ]);
+            return resumirNotasCriterios(todosCriteriosIds, acumuladoOrdinario, acumuladoRecuperacion, detalleEvidencias);
+        }
+
+        // Lo que una evaluación (un alumno en una actividad) aporta a cada criterio: { aportes: { cid: { nota, peso } },
+        // evidencias: { cid: [...] } }. Es el cálculo de los informes; también da la nota de cada criterio en la actividad (v2.35).
+        function aportesCriteriosEvaluacion(ev, act, contexto) {
+            const aportes = {}, detalleEvidencias = {};
+            const destino = aportes;
+            const fin = () => ({ aportes: Object.fromEntries(Object.entries(aportes).filter(([, l]) => l.length).map(([cid, l]) => [cid, l[0]])), evidencias: detalleEvidencias });
+            {
                 const ejerciciosExamen = Array.isArray(ev.examenSnapshot) ? ev.examenSnapshot : (act?.tipo === 'examen' ? act.ejercicios : null);
                 if (Array.isArray(ejerciciosExamen) && ejerciciosExamen.length > 0) {
                     const puntuacionesExamen = ev.notaSoloFinal
@@ -9031,11 +9103,11 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                         if (!detalleEvidencias[cid]) detalleEvidencias[cid] = [];
                         detalle.ejercicios.forEach(({ejercicio,nota,obtenido,max}) => detalleEvidencias[cid].push({actividad:contexto.tituloActividad||act?.titulo||'Examen',item:String(ejercicio.enunciado||'Ejercicio').slice(0,100),puntuacion:obtenido,maximo:max,nota,recuperacion:contexto.esRecuperacion,grupo:contexto.grupo,trimestre:contexto.trimestre,materiaId:contexto.materiaId}));
                     });
-                    return;
+                    return fin();
                 }
 
                 const rubricaEvaluada = rubricaParaCalculo(ev, act);
-                if (!Array.isArray(rubricaEvaluada) || rubricaEvaluada.length === 0) return;
+                if (!Array.isArray(rubricaEvaluada) || rubricaEvaluada.length === 0) return fin();
 
                 // Dentro de la actividad, la nota de cada criterio es la media de sus ítems ponderada por la parte del peso de cada ítem
                 // asignada a ese criterio. La actividad aporta esa nota con un peso igual a lo que vale el criterio en ella.
@@ -9067,13 +9139,11 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     if (!destino[cid]) destino[cid] = [];
                     destino[cid].push({ nota: d.suma / d.peso, peso: d.peso });
                 });
-            });
+                return fin();
+            }
+        }
 
-            const todosCriteriosIds = new Set([
-                ...Object.keys(acumuladoOrdinario),
-                ...Object.keys(acumuladoRecuperacion)
-            ]);
-
+        function resumirNotasCriterios(todosCriteriosIds, acumuladoOrdinario, acumuladoRecuperacion, detalleEvidencias) {
             const resultado = {};
             todosCriteriosIds.forEach(cid => {
                 const listaOrd = acumuladoOrdinario[cid] || [];
@@ -10111,7 +10181,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         // Solo se aceptan mensajes de esta misma ventana; los datos se validan igual que un archivo y nada se guarda
         // sin pasar por el asistente. Si EduEval está bloqueada, el alumnado espera en memoria hasta desbloquearla.
         let _senecaPendiente = null, _appListaParaSeneca = false;
-        const _senecaMensajesVistos = new Set();
+        const _senecaMensajesVistos = new Set(), _resultadosNotasSeneca = new Map();
         function _origenDestinoMensajes() { return location.origin && location.origin !== 'null' ? location.origin : '*'; }
         // Ventanas modales abiertas (las capas «fixed» con id modal-…; no los títulos que también empiezan por modal-)
         function hayModalAbiertoParaSeneca() {
@@ -10143,6 +10213,24 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         window.addEventListener('message', ev => {
             if (ev.source !== window) return;   // solo esta ventana (la extensión escribe en ella), nunca marcos ni otras pestañas
             const m = ev.data;
+            // v2.35: la extensión pide las notas preparadas o devuelve el informe del envío a Séneca.
+            if (m && typeof m === 'object' && typeof m.id === 'string' && m.id.length <= 100 && (m.tipo === 'edueval-seneca/pedir-notas' || m.tipo === 'edueval-seneca/resultado-notas')) {
+                if (m.tipo === 'edueval-seneca/pedir-notas') {
+                    const r = responderPeticionNotasSeneca(m);
+                    window.postMessage({ tipo: 'edueval-seneca/notas', id: m.id, ok: r.ok, datos: r.ok ? r.datos : null, error: r.error || '' }, _origenDestinoMensajes());
+                    return;
+                }
+                // La extensión reintenta cada medio segundo hasta recibir respuesta: mientras se guarda no se contesta.
+                const previo = _resultadosNotasSeneca.get(m.id);
+                if (previo === 'en-curso') return;
+                if (previo === 'ok') { window.postMessage({ tipo: 'edueval-seneca/recibido', id: m.id, ok: true, error: '' }, _origenDestinoMensajes()); return; }
+                _resultadosNotasSeneca.set(m.id, 'en-curso');
+                aplicarResultadoNotasSeneca(m.datos).catch(e => String(e && e.message || e)).then(error => {
+                    if (error) _resultadosNotasSeneca.delete(m.id); else _resultadosNotasSeneca.set(m.id, 'ok');
+                    window.postMessage({ tipo: 'edueval-seneca/recibido', id: m.id, ok: !error, error: error || '' }, _origenDestinoMensajes());
+                });
+                return;
+            }
             const tipos = { 'edueval-seneca/alumnado': 'alumnado', 'edueval-seneca/criterios': 'criterios' };
             if (!m || typeof m !== 'object' || !Object.prototype.hasOwnProperty.call(tipos, m.tipo) || typeof m.id !== 'string' || m.id.length > 100) return;
             const tipo = tipos[m.tipo];
@@ -10847,6 +10935,247 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             closeModals();
             updateAllViews();
             showToast(`Séneca: ${vinculados} criterios vinculados, ${creados} creados`, 'success', 6000);
+        }
+
+        // ===== ENVIAR NOTAS A SÉNECA (v2.35) =====
+        // EduEval calcula la nota de cada criterio en cada actividad (el mismo cálculo de los informes) y prepara un paquete
+        // con una clase y una evaluación. Solo lleva identificadores de Séneca (alumno, criterio, grupo) y notas. La extensión
+        // lo pide a esta pestaña (edueval-seneca/pedir-notas), lo graba en Séneca y devuelve un informe
+        // (edueval-seneca/resultado-notas), con el que se anota en cada actividad: actividad.seneca = { actividadId, grupoId,
+        // trimestre, descripcion, entorno, curso, enviado, notas } (campo nuevo y opcional).
+        const FORMATO_SENECA_NOTAS = 'edueval-seneca-notas';
+        const EVALUACIONES_SENECA = { '1': '1ª Evaluación', '2': '2ª Evaluación', '3': '3ª Evaluación / Ordinaria' };
+        const MINUTOS_PAQUETE_NOTAS_SENECA = 60;
+        let estadoNotasSeneca = null, _paqueteNotasSeneca = null;
+
+        function gruposSenecaMateria(materiaId) {
+            const grupos = new Map();
+            alumnosDeMateriaSeneca(materiaId).forEach(al => {
+                const s = al.seneca;
+                if (!s || !s.alumnoId || !s.grupoId) return;
+                const k = `${s.entorno}|${s.grupoId}`;
+                if (!grupos.has(k)) grupos.set(k, { clave: k, grupoId: String(s.grupoId), entorno: s.entorno, curso: s.curso || '', unidades: new Set(), alumnos: [] });
+                const g = grupos.get(k);
+                if (s.unidad) g.unidades.add(s.unidad);
+                g.alumnos.push(al);
+            });
+            return [...grupos.values()];
+        }
+
+        function criteriosDefinidosActividad(act) {
+            const ids = new Set();
+            if (act && act.tipo === 'examen') (act.ejercicios || []).forEach(ej => (ej.criteriosIds || []).forEach(id => ids.add(String(id))));
+            else (act?.rubrica || []).forEach(item => obtenerCriteriosVinculadosRubrica(item).forEach(id => ids.add(id)));
+            return ids;
+        }
+
+        function abreviarDescripcionSeneca(texto, max) {
+            return String(texto || '').replace(/\s+/g, ' ').trim().slice(0, max).trim();
+        }
+
+        // Analiza una actividad para un grupo: nota de cada criterio vinculado para cada alumno vinculado.
+        function analizarActividadNotasSeneca(act, grupo) {
+            const criteriosPorId = new Map((appState.criterios || []).map(c => [String(c.id), c]));
+            const r = { criterios: new Map(), notas: [], sinVinculo: new Set(), bajo1: [], noEntregada: [], sinNota: 0, alumnosConNota: 0 };
+            criteriosDefinidosActividad(act).forEach(cid => {
+                const c = criteriosPorId.get(cid);
+                if (c && _criterioVinculadoEnEntorno(c, grupo.entorno)) r.criterios.set(String(c.seneca.criterioId), { criterioId: String(c.seneca.criterioId), codigo: c.seneca.codigo || c.codigo || '' });
+                else r.sinVinculo.add(c ? (c.codigo || c.id) : cid);
+            });
+            const nombre = al => `${al.apellidos || ''}, ${al.nombre || ''}`.replace(/^, |, $/g, '');
+            grupo.alumnos.forEach(al => {
+                const ev = (appState.evaluaciones || []).find(e => String(e.actividadId) === String(act.id) && String(e.alumnoId) === String(al.id));
+                if (!ev) { r.sinNota++; return; }
+                if (obtenerEstadoEvaluacion(ev) === 'no_entregada') { r.noEntregada.push(nombre(al)); return; }
+                const { aportes } = aportesCriteriosEvaluacion(ev, act, obtenerContextoAcademicoEvaluacion(ev, act));
+                const notas = {};
+                Object.entries(aportes).forEach(([cid, a]) => {
+                    const c = criteriosPorId.get(String(cid));
+                    if (!c || !_criterioVinculadoEnEntorno(c, grupo.entorno)) { r.sinVinculo.add(c ? (c.codigo || c.id) : cid); return; }
+                    const n = Math.max(0, Math.min(10, redondear2(Number(a.nota))));
+                    if (!Number.isFinite(n)) return;
+                    const sid = String(c.seneca.criterioId);
+                    if (!r.criterios.has(sid)) r.criterios.set(sid, { criterioId: sid, codigo: c.seneca.codigo || c.codigo || '' });
+                    if (n < 1) r.bajo1.push(`${nombre(al)} (${c.codigo || ''}: ${n.toLocaleString('es-ES')})`);
+                    else notas[sid] = n;
+                });
+                if (Object.keys(notas).length) { r.notas.push({ alumnoId: String(al.seneca.alumnoId), criterios: notas }); r.alumnosConNota++; }
+                else if (!Object.keys(aportes).length) r.sinNota++;
+            });
+            return r;
+        }
+
+        function openModalNotasSeneca() {
+            closeModals();
+            populateSelectOptions();
+            estadoNotasSeneca = null;
+            const filtroMat = document.getElementById('filtro-actividad-materia')?.value;
+            const filtroTri = document.getElementById('filtro-actividad-trimestre')?.value;
+            if (filtroMat) document.getElementById('notsen-materia').value = filtroMat;
+            if (filtroTri) document.getElementById('notsen-trimestre').value = filtroTri;
+            analizarNotasSeneca(true);
+            document.getElementById('modal-notas-seneca').classList.remove('hidden');
+        }
+
+        function analizarNotasSeneca(cambiarGrupos) {
+            const materiaId = document.getElementById('notsen-materia').value;
+            const trimestre = document.getElementById('notsen-trimestre').value;
+            const selGrupo = document.getElementById('notsen-grupo');
+            const grupos = materiaId ? gruposSenecaMateria(materiaId) : [];
+            if (cambiarGrupos) {
+                const previo = selGrupo.value;
+                selGrupo.innerHTML = grupos.map(g => `<option value="${escaparHtmlSeguro(g.clave)}">${escaparHtmlSeguro([...g.unidades].join(' ') || g.grupoId)} · ${g.alumnos.length} alumnos${g.entorno !== 'produccion' ? ' (pruebas)' : ''}</option>`).join('');
+                if (grupos.some(g => g.clave === previo)) selGrupo.value = previo;
+            }
+            const grupo = grupos.find(g => g.clave === selGrupo.value) || null;
+            const anterior = estadoNotasSeneca;
+            const marcadas = anterior && anterior.materiaId === materiaId && anterior.trimestre === trimestre ? new Set(anterior.filas.filter(f => f.sel).map(f => String(f.act.id))) : null;
+            estadoNotasSeneca = { materiaId, trimestre, grupo, filas: [] };
+            document.getElementById('notsen-listo').classList.add('hidden');
+            const resumen = document.getElementById('notsen-resumen');
+            const partes = [];
+            if (!materiaId) partes.push('<div class="bg-rose-50 border border-rose-200 text-rose-900 rounded-lg p-2">Primero crea una materia.</div>');
+            else if (!grupo) partes.push('<div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2">Esta materia no tiene alumnado vinculado con Séneca. Vincúlalo en Gestión Alumnado → Importar de Séneca.</div>');
+            if (grupo) {
+                const acts = (appState.actividades || []).filter(a => String(a.materiaId) === String(materiaId) && String(a.trimestre || '1') === String(trimestre));
+                estadoNotasSeneca.filas = acts.map(act => {
+                    const an = analizarActividadNotasSeneca(act, grupo);
+                    const enviada = act.seneca && act.seneca.entorno === grupo.entorno && String(act.seneca.grupoId) === grupo.grupoId ? act.seneca : null;
+                    return { act, an, enviada, sel: marcadas ? marcadas.has(String(act.id)) : an.notas.length > 0 && an.criterios.size > 0 };
+                });
+                partes.push(`<div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong>Séneca:</strong> grupo ${escaparHtmlSeguro([...grupo.unidades].join(' ') || grupo.grupoId)} · ${escaparHtmlSeguro(EVALUACIONES_SENECA[trimestre])}${grupo.curso ? ' · Curso ' + escaparHtmlSeguro(grupo.curso) : ''} · ${grupo.alumnos.length} alumnos vinculados</div>`);
+                if (grupo.entorno !== 'produccion') partes.push('<div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2"><i class="fa-solid fa-triangle-exclamation mr-1"></i><strong>Alumnado del entorno de pruebas de Séneca.</strong> Las notas solo se podrán grabar en Séneca Formación.</div>');
+                if (!estadoNotasSeneca.filas.length) partes.push('<div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2">No hay actividades de esta materia en esta evaluación.</div>');
+            }
+            resumen.innerHTML = partes.join('');
+            dibujarTablaNotasSeneca();
+        }
+
+        function dibujarTablaNotasSeneca() {
+            const e = estadoNotasSeneca;
+            const tabla = document.getElementById('notsen-tabla');
+            if (!e || !e.filas.length) { tabla.innerHTML = ''; tabla.classList.add('hidden'); dibujarAvisosNotasSeneca(); return; }
+            const filas = e.filas.map((f, i) => {
+                const an = f.an;
+                const util = an.notas.length > 0 && an.criterios.size > 0;
+                const estado = [];
+                if (f.enviada) estado.push(`<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Enviada ${escaparHtmlSeguro(String(f.enviada.enviado || '').split('-').reverse().join('/'))}</span>`);
+                if (an.sinVinculo.size) estado.push(`<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">${an.sinVinculo.size} criterio(s) sin vincular</span>`);
+                if (an.bajo1.length) estado.push(`<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800">${an.bajo1.length} nota(s) &lt; 1</span>`);
+                return `<tr>
+                    <td class="py-2 px-3 text-center"><input type="checkbox" data-fila="${i}" data-onchange="cambiarSeleccionNotasSeneca(this)" aria-label="Enviar ${escaparHtmlSeguro(f.act.titulo || '')}"${f.sel ? ' checked' : ''}${util ? '' : ' disabled'}></td>
+                    <td class="py-2 px-3"><div class="font-semibold text-slate-800">${escaparHtmlSeguro(f.act.titulo || 'Actividad')}</div><div class="text-[11px] text-slate-500">${f.act.tipo === 'examen' ? 'Examen' : 'Actividad'}${f.act.esRecuperacion ? ' · recuperación' : ''} · ${[...an.criterios.values()].map(c => escaparHtmlSeguro(c.codigo)).join(', ') || 'sin criterios vinculados'}</div></td>
+                    <td class="py-2 px-3 text-center">${an.alumnosConNota}</td>
+                    <td class="py-2 px-3">${estado.join(' ') || '<span class="text-slate-400">—</span>'}</td>
+                </tr>`;
+            }).join('');
+            tabla.innerHTML = `<table class="w-full text-left text-xs"><thead class="bg-slate-100 text-slate-600 font-semibold uppercase text-[10px]"><tr><th class="py-2 px-3 text-center">Enviar</th><th class="py-2 px-3">Actividad (nombre en Séneca)</th><th class="py-2 px-3 text-center">Alumnos con nota</th><th class="py-2 px-3">Estado</th></tr></thead><tbody class="divide-y divide-slate-100">${filas}</tbody></table>`;
+            tabla.classList.remove('hidden');
+            dibujarAvisosNotasSeneca();
+        }
+
+        function dibujarAvisosNotasSeneca() {
+            const caja = document.getElementById('notsen-avisos');
+            const e = estadoNotasSeneca;
+            const sel = e ? e.filas.filter(f => f.sel) : [];
+            const avisos = [];
+            const sinVinculo = new Set(), bajo1 = [], noEnt = [];
+            sel.forEach(f => {
+                f.an.sinVinculo.forEach(c => sinVinculo.add(c));
+                f.an.bajo1.forEach(t => bajo1.push(`${f.act.titulo}: ${t}`));
+                f.an.noEntregada.forEach(t => noEnt.push(`${f.act.titulo}: ${t}`));
+            });
+            const lista = (titulo, explicacion, items, color) => `<details class="${color} rounded-lg p-2"><summary class="cursor-pointer font-semibold">${titulo}</summary><p class="text-[11px] mt-1">${explicacion}</p><p class="mt-1">${items.map(escaparHtmlSeguro).join(' · ')}</p></details>`;
+            if (sinVinculo.size) avisos.push(lista(`Criterios sin vincular con Séneca: ${sinVinculo.size}`, 'Sus notas no se envían. Vincúlalos en Materias y Criterios → Criterios de Séneca.', [...sinVinculo], 'bg-amber-50 border border-amber-200 text-amber-900'));
+            if (bajo1.length) avisos.push(lista(`Notas menores que 1: ${bajo1.length}`, 'Séneca no admite notas por debajo de 1 en la evaluación criterial. No se envían ni se redondean: decide tú qué grabar.', bajo1, 'bg-rose-50 border border-rose-200 text-rose-900'));
+            if (noEnt.length) avisos.push(lista(`No entregadas: ${noEnt.length}`, 'No se envía nada para estos casos.', noEnt, 'bg-slate-50 border border-slate-200 text-slate-700'));
+            const descripciones = new Map();
+            sel.forEach(f => { const d = abreviarDescripcionSeneca(f.act.titulo, 50).toLocaleLowerCase('es'); descripciones.set(d, (descripciones.get(d) || 0) + 1); });
+            const repetidas = [...descripciones.entries()].filter(([, n]) => n > 1).map(([d]) => d);
+            if (repetidas.length) avisos.push(`<div class="bg-rose-50 border border-rose-200 text-rose-900 rounded-lg p-2">Hay actividades con el mismo nombre (${repetidas.map(escaparHtmlSeguro).join(', ')}). En Séneca se reconocen por el nombre: cambia uno antes de enviar.</div>`);
+            caja.innerHTML = avisos.join('');
+            const p = document.getElementById('notsen-contador');
+            const btn = document.getElementById('btn-preparar-notsen');
+            const nNotas = sel.reduce((s, f) => s + f.an.notas.reduce((t, n) => t + Object.keys(n.criterios).length, 0), 0);
+            p.textContent = e && e.grupo ? `Actividades: ${sel.length} · Notas por criterio que se enviarán: ${nNotas}` : '';
+            btn.disabled = !sel.length || !nNotas || repetidas.length > 0;
+        }
+
+        function cambiarSeleccionNotasSeneca(el) {
+            const f = estadoNotasSeneca && estadoNotasSeneca.filas[parseInt(el.getAttribute('data-fila'), 10)];
+            if (!f) return;
+            f.sel = el.checked;
+            document.getElementById('notsen-listo').classList.add('hidden');
+            dibujarAvisosNotasSeneca();
+        }
+
+        // Paquete para la extensión: una clase y una evaluación; sin nombres.
+        function construirPaqueteNotasSeneca(e) {
+            const materia = (appState.materias || []).find(m => String(m.id) === String(e.materiaId));
+            return {
+                formato: FORMATO_SENECA_NOTAS, version: 1, id: (crypto.randomUUID ? crypto.randomUUID() : generarIdUnico('paq')),
+                generadoEn: new Date().toISOString(), entorno: e.grupo.entorno, cursoAcademico: e.grupo.curso, grupoId: e.grupo.grupoId,
+                unidades: [...e.grupo.unidades], trimestre: e.trimestre, evaluacion: EVALUACIONES_SENECA[e.trimestre], materia: materia ? materia.nombre : '',
+                actividades: e.filas.filter(f => f.sel && f.an.notas.length).map(f => ({
+                    ref: String(f.act.id), descripcion: abreviarDescripcionSeneca(f.act.titulo || 'Actividad', 50), descripcionCorta: abreviarDescripcionSeneca(f.act.titulo || 'Actividad', 14),
+                    tipo: f.act.tipo === 'examen' ? 'examen' : 'actividad', senecaActividadId: f.enviada && f.enviada.actividadId ? String(f.enviada.actividadId) : '',
+                    criterios: [...f.an.criterios.values()], notas: f.an.notas
+                }))
+            };
+        }
+
+        function prepararNotasSeneca() {
+            const e = estadoNotasSeneca;
+            if (!e || !e.grupo) return;
+            const datos = construirPaqueteNotasSeneca(e);
+            if (!datos.actividades.length) return showToast('No hay notas que enviar en las actividades elegidas.', 'error');
+            _paqueteNotasSeneca = { datos, creado: Date.now() };
+            const caja = document.getElementById('notsen-listo');
+            caja.innerHTML = `<p class="font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>Listo: ${datos.actividades.length} actividad(es) preparadas durante ${MINUTOS_PAQUETE_NOTAS_SENECA} minutos.</p>
+                <div class="mt-1 space-y-1"><p>1. En Séneca${datos.entorno !== 'produccion' ? ' <strong>Formación</strong>' : ''} abre Alumnado → Cuaderno de clase → <strong>Actividades</strong>, elige el grupo y <strong>${escaparHtmlSeguro(datos.evaluacion)}</strong> y pulsa Refrescar.</p>
+                <p>2. En el panel de la extensión pulsa <strong>Traer notas de EduEval</strong>, revisa y confirma.</p>
+                <p>3. Al terminar, la extensión te da un informe y lo anota aquí. No cierres esta pestaña mientras tanto.</p></div>`;
+            caja.classList.remove('hidden');
+        }
+
+        // Respuestas a la extensión. Devuelve el mensaje de respuesta (o null si no es para nosotros).
+        function responderPeticionNotasSeneca(m) {
+            if (_bloqueado || !cryptoSesionLocal) return { ok: false, error: 'EduEval está bloqueada: desbloquéala, prepara las notas y vuelve a pulsar.' };
+            const p = _paqueteNotasSeneca;
+            if (!p || Date.now() - p.creado > MINUTOS_PAQUETE_NOTAS_SENECA * 60000) {
+                _paqueteNotasSeneca = null;
+                return { ok: false, error: 'No hay notas preparadas. En EduEval: Actividades → Enviar a Séneca → «Preparar para la extensión».' };
+            }
+            return { ok: true, datos: p.datos };
+        }
+
+        // Valida el informe de la extensión y anota el envío en cada actividad. Devuelve '' o un error.
+        async function aplicarResultadoNotasSeneca(d) {
+            const p = _paqueteNotasSeneca;
+            if (!d || typeof d !== 'object' || !Array.isArray(d.actividades) || d.actividades.length > 200) return 'El informe de la extensión no es válido.';
+            if (!p || d.paqueteId !== p.datos.id) return 'El informe no corresponde a las notas preparadas ahora en EduEval.';
+            if (_bloqueado || !cryptoSesionLocal) return 'EduEval está bloqueada: el informe no se ha anotado.';
+            const refs = new Map(p.datos.actividades.map(a => [a.ref, a]));
+            const hoy = new Date().toISOString().split('T')[0];
+            const num = v => (Number.isInteger(v) && v >= 0 && v < 100000 ? v : 0);
+            let anotadas = 0;
+            const totales = { escritas: 0, iguales: 0, conflictos: 0, omitidas: 0, errores: 0 };
+            for (const r of d.actividades) {
+                if (!r || typeof r !== 'object' || !refs.has(String(r.ref))) continue;
+                ['escritas', 'iguales', 'conflictos', 'omitidas'].forEach(k => { totales[k] += num(r[k]); });
+                totales.errores += Array.isArray(r.errores) ? Math.min(r.errores.length, 1000) : 0;
+                const id = String(r.senecaActividadId || '');
+                if (!/^\d{1,15}$/.test(id)) continue;
+                const act = (appState.actividades || []).find(a => String(a.id) === String(r.ref));
+                if (!act) continue;
+                act.seneca = { actividadId: id, grupoId: p.datos.grupoId, trimestre: p.datos.trimestre, descripcion: refs.get(String(r.ref)).descripcion,
+                    entorno: p.datos.entorno, curso: p.datos.cursoAcademico, enviado: hoy, notas: num(r.escritas) + num(r.iguales) };
+                anotadas++;
+            }
+            if (anotadas && !await saveState()) return 'No se ha podido guardar el informe en EduEval.';
+            showToast(`Séneca: ${totales.escritas} notas grabadas, ${totales.iguales} ya estaban, ${totales.conflictos} distintas sin tocar, ${totales.omitidas} omitidas` + (totales.errores ? `, ${totales.errores} errores` : '') + '.', totales.errores || totales.conflictos ? 'info' : 'success', 12000);
+            if (!document.getElementById('modal-notas-seneca').classList.contains('hidden')) analizarNotasSeneca(false);
+            return '';
         }
 
         // INFORMES LOMLOE
@@ -11968,7 +12297,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.34', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.35', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
