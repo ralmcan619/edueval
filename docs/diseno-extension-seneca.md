@@ -383,6 +383,8 @@ Lista de actividades (Actividades, filtros grupo + evaluación + Refrescar):
   Mostrar a familia, Publicar nota. Celdas con `showOpciones(n)`; el menú `#menuContainer` ofrece
   Detalle, Clonar actividad, Calificar, Eliminar, Clonar al año actual (`onMenuItemAction`).
 - «Nueva» → `cuerpo.nueva()`; «Volver» → `cuerpo.volver()` y conserva los filtros.
+- «Refrescar» es un botón (`onclick="javascript:refrescar()"`), no un enlace. Si el grupo no tiene
+  actividades en esa evaluación, Séneca no dibuja la tabla.
 
 Calificar (MODO=CALIFICAR):
 - Una fila por alumno; ocultos por fila `X_ALUMNO_n` (7 cifras = senecaId), `X_MATRICULA_n`,
@@ -393,8 +395,9 @@ Calificar (MODO=CALIFICAR):
   - desplegable de alumnado: value = data-modalalumnotarea, en el mismo orden que la tabla;
   - oculto `X_NOTACTEVA` = data-modalalumnotarea del alumno abierto → comprobación segura del alumno;
   - oculto `X_ACTEVA` = identificador numérico de la actividad (8 cifras) → vínculo estable;
-  - una casilla por criterio: `input[type=number][name=X_CRIEVACOMBAS_<criterioId>]` (min 1, max 10),
-    más radios `M_RUBRICA_X_CRIEVACOMBAS_<criterioId>`; el criterioId es el que guarda EduEval;
+  - una casilla por criterio: `input[type=number]` con `X_CRIEVACOMBAS_<criterioId>` en el atributo
+    **id** (no en `name`; comprobado en el Séneca real) (min 1, max 10), más un texto `C_NIVLOMLOE` y
+    radios `M_RUBRICA_X_CRIEVACOMBAS_<criterioId>`; el criterioId es el que guarda EduEval;
   - «Guardar y continuar» → `validarCampoNotaModal('SIGUIENTE', …)`; «Salir» → `refrescar()`;
     «Cerrar Modal» cierra sin grabar; botón `limpiarCampo(this)` junto a la casilla.
 
@@ -413,7 +416,8 @@ Nueva actividad:
 > extensión 0.2: lectura de criterios y configuración desde «Nueva actividad» y asistente «Criterios de
 > Séneca» en EduEval. Fases 3 y 4 en v2.35 y extensión 0.3: EduEval prepara la nota de cada criterio por
 > actividad (sin nombres) y la extensión crea las actividades que faltan y graba las notas tras una única
-> confirmación del docente, comprobando el alumno en cada ventana; primero en Séneca Formación.
+> confirmación del docente, comprobando el alumno en cada ventana. Probado en el Séneca real el
+> 03/12/2026 con la extensión 0.3.4: una actividad creada y 60 notas por criterio (20 alumnos) grabadas.
 
 | Fase | Contenido | Escribe en Séneca |
 |---|---|---|
