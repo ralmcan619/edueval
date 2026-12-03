@@ -362,7 +362,25 @@ nueva mientras duraba la sesión. Aun así, la extensión no debe depender de el
 - Pestaña «Modelo de calificación» y si hace falta configurarla para la nota propuesta.
 - La pantalla «Mis alumnos y alumnas» no cargó; no es necesaria.
 
+### Criterios en «Nueva actividad» (Séneca real, 03/12/2026, sin grabar nada)
+
+Comprobado en Actividades → Nueva, 4º ESO / DIG, sin pulsar ✓:
+
+| Paso | Observado |
+|---|---|
+| Al abrir | Solo `X_GRUALUPROMAT` tiene opciones; el año es un texto (`<span id="D_ANNO">2026/2027</span>`), no `C_ANNO` |
+| Grupo → evaluación → categoría | Se rellenan los desplegables siguientes. Opción de categoría con valor `id\|N` |
+| Sistema `X_SISTCAL` = 834 «Numérico abierto (Evaluación Criterial)» | Aparecen las competencias en `X_COMESPLOMLOE_CAN` (valor numérico, texto `DIG.4.1.Identificar…`) |
+| Botón «pasar todas» (`pasarTodosCompetenciasCan()`) | Séneca carga los criterios en `X_CRIEVACOMBAS_CAN`: valor numérico (p. ej. 15562), texto `DIG.4.1.1.Conectar…` |
+
+El identificador del criterio (15562…) es el que se guarda en EduEval (`criterio.seneca.criterioId`).
+Los códigos de Séneca coinciden con los de EduEval, así que el emparejamiento es casi automático.
+
 ## 10. Fases propuestas
+
+> **Estado (03/12/2026):** fase 1 terminada (v2.31–2.32, extensión 0.1). Fase 2 implementada en v2.33 y
+> extensión 0.2: lectura de criterios y configuración desde «Nueva actividad» y asistente «Criterios de
+> Séneca» en EduEval.
 
 | Fase | Contenido | Escribe en Séneca |
 |---|---|---|

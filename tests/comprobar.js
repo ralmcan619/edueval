@@ -403,6 +403,105 @@ async function comprobacionesNavegador() {
     await pagina.waitForSelector('#modal-importar-seneca:not(.hidden)', { timeout: 10000 }).catch(() => {});
     const trasDesbloquear = await pagina.evaluate(() => !document.getElementById('modal-importar-seneca').classList.contains('hidden'));
     ok(acuse?.ok === true && !bloqueada && trasDesbloquear, 'Envío directo: con EduEval bloqueada espera y se abre al desbloquear', JSON.stringify([acuse, bloqueada, trasDesbloquear]));
+
+    // ===== Criterios de Séneca (v2.33): emparejar criterios y guardar su identificador =====
+    const critSen = [
+      { id: '15562', codigo: 'DIG.4.1.1', texto: 'Conectar dispositivos.', competencia: 'DIG.4.1' },   // mismo código
+      { id: '15563', codigo: 'DIG.4.1.2', texto: 'Instalar sistemas.', competencia: 'DIG.4.1' },       // mismo código (en EduEval en minúsculas y con espacio)
+      { id: '15568', codigo: 'DIG.4.2.1', texto: 'Gestionar el aprendizaje.', competencia: 'DIG.4.2' }, // ambiguo: dos en EduEval
+      { id: '15575', codigo: 'DIG.4.3.1', texto: 'Proteger datos.', competencia: 'DIG.4.3' },          // ya vinculado
+      { id: '15581', codigo: 'DIG.4.4.1', texto: 'Uso ético <img src=x onerror="window.__xss=3">', competencia: 'DIG.4.4' } // no está en EduEval
+    ];
+    const archivoCrit = { formato: 'edueval-seneca-criterios', version: 1, entorno: 'formacion', cursoAcademico: '2026-2027', grupo: { id: '30000001', texto: '4º de E.S.O. / DIG / 4º ESO A' }, materia: 'DIG',
+      configuracion: { sistemaCriterial: true, categorias: ['EDUEVAL'] }, competencias: [{ id: '8196', codigo: 'DIG.4.4', texto: 'Ciudadanía digital crítica.' }], criterios: critSen };
+    const critEdu = mat => [
+      { id: 'k1', codigo: 'DIG.4.1.1', materiaId: mat, competencia: 'CE1', enunciado: 'Uno', peso: null, estado: 'activo' },
+      { id: 'k2', codigo: 'dig.4.1.2 ', materiaId: mat, competencia: 'CE1', enunciado: 'Dos', peso: null, estado: 'activo' },
+      { id: 'k3', codigo: 'DIG.4.2.1', materiaId: mat, competencia: 'CE2', enunciado: 'Tres A', peso: null, estado: 'activo' },
+      { id: 'k4', codigo: 'DIG.4.2.1', materiaId: mat, competencia: 'CE2', enunciado: 'Tres B', peso: null, estado: 'activo' },
+      { id: 'k5', codigo: 'DIG.4.3.1', materiaId: mat, competencia: 'CE3', enunciado: 'Cuatro', peso: null, estado: 'activo', seneca: { criterioId: '15575', codigo: 'DIG.4.3.1', entorno: 'formacion', vinculado: '2026-01-10' } },
+      { id: 'k6', codigo: 'DIG.9.9.9', materiaId: mat, competencia: 'CE9', enunciado: 'Propio', peso: null, estado: 'activo' }
+    ];
+    const c1 = await pagina.evaluate(({ critSen, edu, archivoCrit }) => {
+      const o = {};
+      o.tipos = emparejarCriteriosSeneca(critSen, edu, 'formacion').map(f => f.tipo + ':' + (f.destino || '-'));
+      o.real = emparejarCriteriosSeneca([critSen[3]], edu, 'produccion').map(f => f.tipo + ':' + f.destino);
+      // Con dos del mismo código, si solo uno está activo se elige ese
+      o.inactivo = emparejarCriteriosSeneca([critSen[2]], edu.map(c => c.id === 'k4' ? { ...c, estado: 'inactivo' } : c), 'formacion').map(f => f.tipo + ':' + f.destino);
+      o.otroFormato = validarCriteriosSeneca({ formato: 'edueval-seneca-alumnado', version: 1, criterios: [] }).errores;
+      o.malCodigo = validarCriteriosSeneca({ ...archivoCrit, criterios: [{ id: '1', codigo: 'hola' }] }).errores;
+      o.repetido = validarCriteriosSeneca({ ...archivoCrit, criterios: [critSen[0], { ...critSen[1], codigo: 'DIG.4.1.1' }] }).errores;
+      o.valido = validarCriteriosSeneca(archivoCrit);
+      const f = (id, destino) => ({ s: { id, codigo: 'X' }, tipo: 'codigo', destino, ok: true });
+      o.dosVeces = comprobarCriteriosSeneca([f('15562', 'k6'), f('15563', 'k6')], edu, 'formacion');
+      o.ocupado = comprobarCriteriosSeneca([f('15562', 'k5')], edu, 'formacion');
+      o.idDeOtro = comprobarCriteriosSeneca([f('15575', 'k6')], edu, 'formacion');
+      o.correcto = comprobarCriteriosSeneca([f('15562', 'k1'), f('15581', '__nuevo'), { ...f('15568', '__ninguno') }], edu, 'formacion');
+      return o;
+    }, { critSen, edu: critEdu('M1'), archivoCrit });
+    ok(JSON.stringify(c1.tipos) === JSON.stringify(['codigo:k1', 'codigo:k2', 'ambiguo:-', 'vinculado:k5', 'nuevo:__nuevo']), 'Criterios Séneca: mismo código (aunque cambien mayúsculas o espacios), ambiguo, vinculado y nuevo', JSON.stringify(c1.tipos));
+    ok(JSON.stringify(c1.real) === '["codigo:k5"]' && JSON.stringify(c1.inactivo) === '["codigo:k3"]', 'Criterios Séneca: el Séneca real ignora vínculos de pruebas y se prefiere el criterio activo', JSON.stringify([c1.real, c1.inactivo]));
+    ok(c1.otroFormato.length === 1 && /código/.test(c1.malCodigo.join()) && /repetido/.test(c1.repetido.join()) && c1.valido.errores.length === 0 && c1.valido.datos.criterios.length === 5,
+      'Criterios Séneca: valida formato, códigos y repetidos', JSON.stringify(c1));
+    ok(/dos criterios de Séneca/.test(c1.dosVeces) && /ya está vinculado con otro/.test(c1.ocupado) && /ya está vinculado con/.test(c1.idDeOtro) && c1.correcto === '',
+      'Criterios Séneca: bloquea un criterio en dos filas y vínculos ya ocupados', JSON.stringify([c1.dosVeces, c1.ocupado, c1.idDeOtro, c1.correcto]));
+
+    // Envío directo de criterios: abre el asistente en Materias y Criterios con la materia que comparte códigos
+    await pagina.evaluate(({ edu }) => {
+      closeModals();
+      appState.materias.push({ id: 'mat-vacia', nombre: 'Otra', curso: '1º' });
+      const m = appState.materias[0].id;
+      appState.criterios = edu.map(c => ({ ...c, materiaId: m }));
+      window.__xss = 0;
+    }, { edu: critEdu('M1') });
+    acuse = await enviar({ tipo: 'edueval-seneca/criterios', id: 'crit-1', datos: archivoCrit });
+    await pagina.waitForSelector('#modal-criterios-seneca:not(.hidden)', { timeout: 5000 }).catch(() => {});
+    const vc = await pagina.evaluate(() => ({ abierto: !document.getElementById('modal-criterios-seneca').classList.contains('hidden'), seccion: !document.getElementById('sec-asignaturas').classList.contains('hidden'),
+      materia: document.getElementById('critsen-materia').value === appState.materias[0].id, filas: document.querySelectorAll('#critsen-tabla tbody tr').length,
+      resumen: document.getElementById('critsen-resumen').textContent, sinPareja: document.getElementById('critsen-sin-pareja').textContent, imgs: document.querySelectorAll('#critsen-tabla img').length, xss: window.__xss,
+      contador: document.getElementById('critsen-contador').textContent }));
+    ok(acuse?.ok === true && vc.abierto && vc.seccion && vc.materia && vc.filas === 5 && /Recibido de la extensión/.test(vc.resumen) && /entorno de pruebas/.test(vc.resumen) && vc.imgs === 0 && vc.xss === 0,
+      'Criterios Séneca: el envío directo abre el asistente con la materia que comparte códigos y no ejecuta HTML', JSON.stringify([acuse, vc]));
+    ok(/DIG\.9\.9\.9/.test(vc.sinPareja) && /DIG\.4\.2\.1/.test(vc.sinPareja) && !/DIG\.4\.1\.1/.test(vc.sinPareja) && /Se vincularán: 2/.test(vc.contador),
+      'Criterios Séneca: lista los criterios sin pareja y confirma solos los de mismo código', JSON.stringify(vc));
+    acuse = await enviar({ tipo: 'edueval-seneca/criterios', id: 'crit-2', datos: { ...archivoCrit, criterios: [{ id: 'x', codigo: 'DIG.4.1.1' }] } });
+    ok(acuse?.ok === false && /identificador/.test(acuse.error), 'Criterios Séneca: un envío no válido se rechaza y se explica', JSON.stringify(acuse));
+    await pagina.selectOption('#critsen-tabla select[data-fila="2"]', 'k3');
+    await pagina.evaluate(() => confirmarCriteriosSeneca('nuevo'));
+    await pagina.evaluate(() => { window.__guardadoCrit = guardarCriteriosSeneca(); });
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    await pagina.click('#btn-confirm-app-aceptar');
+    const gc = await pagina.evaluate(async () => {
+      await window.__guardadoCrit;
+      const por = id => appState.criterios.find(c => c.id === id) || {};
+      const nuevo = appState.criterios.find(c => c.seneca && c.seneca.criterioId === '15581');
+      document.getElementById('filtro-materia-criterios').value = appState.materias[0].id;
+      renderCriterios();
+      return { k1: por('k1').seneca, k2: por('k2'), k3: por('k3').seneca, k4: por('k4').seneca, k5: por('k5').seneca, k6: por('k6').seneca,
+        nuevo: nuevo && { codigo: nuevo.codigo, competencia: nuevo.competencia, enunciado: nuevo.enunciado, materia: nuevo.materiaId === appState.materias[0].id, estado: nuevo.estado },
+        total: appState.criterios.length, iconos: document.querySelectorAll('#tabla-criterios-body .fa-link').length,
+        cerrado: document.getElementById('modal-criterios-seneca').classList.contains('hidden'), punto: obtenerPuntosRestauracion()[0]?.motivo };
+    });
+    ok(gc.k1?.criterioId === '15562' && gc.k1?.codigo === 'DIG.4.1.1' && gc.k1?.entorno === 'formacion' && gc.k1?.curso === '2026-2027' && /^\d{4}-\d{2}-\d{2}$/.test(gc.k1?.vinculado || '')
+      && gc.k2.seneca?.criterioId === '15563' && gc.k2.codigo === 'dig.4.1.2 ' && gc.k3?.criterioId === '15568' && !gc.k4 && gc.k5?.vinculado === '2026-01-10' && !gc.k6,
+      'Criterios Séneca: guarda identificador, código, entorno, curso y fecha sin cambiar el criterio de EduEval', JSON.stringify(gc));
+    ok(gc.nuevo && gc.nuevo.codigo === 'DIG.4.4.1' && /^DIG\.4\.4 - Ciudadanía/.test(gc.nuevo.competencia) && /Uso ético/.test(gc.nuevo.enunciado) && gc.nuevo.materia && gc.nuevo.estado === 'activo' && gc.total === 7,
+      'Criterios Séneca: crea el que falta con su competencia y el texto de Séneca', JSON.stringify(gc.nuevo));
+    ok(gc.cerrado && gc.iconos === 5 && gc.punto === 'Antes de vincular criterios de Séneca', 'Criterios Séneca: cierra, marca los vinculados en la lista y deja un punto de restauración', JSON.stringify(gc));
+    const gc2 = await pagina.evaluate(async archivoCrit => {
+      const o = {};
+      editarCriterio('k1');
+      document.getElementById('crit-enunciado').value = 'Uno editado';
+      await guardarCriterio();
+      o.trasEditar = appState.criterios.find(c => c.id === 'k1').seneca?.criterioId;
+      const copia = JSON.parse(JSON.stringify({ materias: appState.materias, criterios: appState.criterios, alumnos: [], actividades: [], evaluaciones: [] }));
+      o.copiaValida = validarDatosBackup(copia).valido;
+      o.copiaConserva = normalizarEstado(copia).criterios.find(c => c.id === 'k1').seneca?.criterioId;
+      o.segunda = emparejarCriteriosSeneca(validarCriteriosSeneca(archivoCrit).datos.criterios, appState.criterios.filter(c => c.materiaId === appState.materias[0].id), 'formacion').map(f => f.tipo);
+      return o;
+    }, archivoCrit).catch(e => ({ error: String(e) }));
+    ok(gc2.trasEditar === '15562' && gc2.copiaValida && gc2.copiaConserva === '15562', 'Criterios Séneca: editar el criterio y las copias de seguridad conservan el vínculo', JSON.stringify(gc2));
+    ok(JSON.stringify(gc2.segunda) === JSON.stringify(['vinculado', 'vinculado', 'vinculado', 'vinculado', 'vinculado']), 'Criterios Séneca: una segunda lectura reconoce todos los vinculados', JSON.stringify(gc2.segunda));
   } finally { await navegador.close(); servidor.close(); }
 }
 

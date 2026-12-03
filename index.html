@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-qrbqBmFgRY6NLq1+7hclbalOF484jJ6xstN8Scz+FJM='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-rN8u06eEfOLB5WI8sgQkUc/XjHerkuan4zxOYj8x+9s='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -323,7 +323,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.32 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.33 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -433,6 +433,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                         </button>
                         <button type="button" data-onclick="openModalImportarCriterios()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow-sm">
                             <i class="fa-solid fa-file-import mr-1.5"></i> Importar Criterios
+                        </button>
+                        <button type="button" data-onclick="openModalCriteriosSeneca()" title="Vincula los criterios con los de Séneca: los envía la extensión EduEval-Séneca (o su archivo)" class="bg-sky-600 hover:bg-sky-700 text-white font-medium px-3.5 py-2 rounded-lg text-sm transition flex items-center shadow-sm">
+                            <i class="fa-solid fa-link mr-1.5"></i> Criterios de Séneca
                         </button>
                     </div>
                 </div>
@@ -1295,7 +1298,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 </ol>
 <p>Si un alumno ya existe en esa materia (mismo email, o mismo nombre y apellidos), sus datos se actualizan en lugar de duplicarse. Si das clase de varias materias al mismo grupo, repite la importación eligiendo cada materia.</p></div></details>
                         <details class="ay-item" id="ay-q-3-5" data-kw="seneca vincular vinculo identificador emparejar extension cuaderno alumna alumnado alumno importar"><summary>¿Cómo vinculo mi alumnado con Séneca?</summary><div class="ay-resp"><ol>
-<li>Abre el Cuaderno de Séneca con el grupo elegido. En el panel de la extensión EduEval-Séneca pulsa <strong>Leer alumnado</strong> y después <strong>Enviar a EduEval</strong>.</li>
+<li>Abre el Cuaderno de Séneca con el grupo elegido. En el panel de la extensión EduEval-Séneca pulsa <strong>Leer de Séneca</strong> y después <strong>Enviar a EduEval</strong>.</li>
 <li>EduEval se abre (o pasa al frente) con <strong>Importar de Séneca</strong> ya cargado. Si estaba bloqueada, aparece al desbloquearla. Elige la materia de EduEval.</li>
 <li>Revisa la tabla: <em>Exacto</em> (mismo nombre), <em>Probable</em> (nombre parecido: compruébalo), <em>Ambiguo</em> (elige tú a quién corresponde) y <em>Nuevo</em> (no está en EduEval: puedes crearlo). Marca <strong>Confirmar</strong> en las filas que quieras guardar; las que dejes sin marcar no se guardan.</li>
 <li>Pulsa <strong>Guardar</strong>. A partir de entonces cada alumno se reconoce por su identificador de Séneca, no por el nombre.</li>
@@ -1303,6 +1306,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <p>No se borra ni se renombra a nadie. Si alguien de EduEval no aparece en el archivo, solo se avisa. En la ficha de cada alumno puedes <strong>Quitar vínculo</strong>.</p>
 <p>Si la extensión no puede enviarlo (por ejemplo, con la versión de archivo único de EduEval), usa <strong>Descargar archivo</strong> en la extensión y elige ese archivo en el asistente. Ese archivo contiene nombres de tu alumnado: bórralo después de importarlo y no lo subas a la nube.</p>
 <p class="ay-aviso">Si los datos vienen del entorno de pruebas de Séneca, EduEval lo avisa: esos identificadores no sirven para el Séneca real.</p></div></details>
+                        <details class="ay-item" id="ay-q-3-6" data-kw="seneca vincular vinculo identificador emparejar extension criterio criterios competencia codigo materia"><summary>¿Cómo vinculo mis criterios con Séneca?</summary><div class="ay-resp"><ol>
+<li>En Séneca abre <strong>Cuaderno de clase → Actividades → Nueva</strong> y elige grupo, evaluación, categoría y el sistema <strong>«Numérico abierto (Evaluación Criterial)»</strong>. No hace falta grabar la actividad.</li>
+<li>En el panel de la extensión pulsa <strong>Leer de Séneca</strong> (pasa las competencias a la derecha si hace falta para ver sus criterios) y después <strong>Enviar a EduEval</strong>. En Séneca sal con <strong>Volver</strong>, sin pulsar ✓.</li>
+<li>EduEval abre <strong>Criterios de Séneca</strong> (en Materias y Criterios) y elige la materia que más códigos comparte. Revisa la tabla: <em>Mismo código</em> ya viene confirmado; <em>Ambiguo</em> te pide elegir; <em>No está en EduEval</em> se puede crear con el texto de Séneca o dejar sin usar.</li>
+<li>Pulsa <strong>Guardar</strong>. Los criterios vinculados muestran un icono de enlace junto a su código.</li>
+</ol>
+<p>No se borra ni se cambia el texto de ningún criterio. Los criterios activos que queden sin pareja se listan aparte: sus notas no se podrán enviar a Séneca hasta emparejarlos.</p>
+<p class="ay-aviso">El vínculo es lo que permitirá, más adelante, enviar notas por criterio a Séneca. Los criterios del entorno de pruebas tienen otros identificadores: vuelve a vincular con el Séneca real.</p></div></details>
                         <details class="ay-item" id="ay-q-3-2" data-kw="alumna alumnado alumno backup borrar calificacion calificaciones copia discente eliminar estudiante estudiantes nota notas puntuacion quitar respaldo seguridad suprimir"><summary>¿Puedo filtrar y ordenar el alumnado?</summary><div class="ay-resp"><p>Sí. Usa los filtros de materia y de grupo, y pulsa las cabeceras «Apellidos, Nombre» o «Grupo» para ordenar. Desde cada fila puedes <strong>Editar</strong> o <strong>Borrar</strong> al alumno.</p>
 <p class="ay-aviso">Al borrar un alumno se pierden también sus calificaciones. Haz una copia de seguridad antes si tienes dudas.</p></div></details>
                         <details class="ay-item" id="ay-q-3-3" data-kw="alumna alumnado alumno discente estudiante estudiantes"><summary>¿Es importante el correo del alumno?</summary><div class="ay-resp"><p>Es opcional, pero muy útil: las importaciones de Moodle y de Classroom identifican al alumnado primero por correo y, si no coincide, por nombre y apellidos. Si los correos de tu archivo coinciden con los de EduEval, la importación es más fiable.</p></div></details>
@@ -1913,7 +1924,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.32 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.33 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -2513,6 +2524,42 @@ SOFTWARE.</pre></details>
                 <div class="flex gap-2">
                     <button type="button" data-onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
                     <button type="button" id="btn-guardar-seneca" disabled data-onclick="guardarImportacionSeneca()" class="px-4 py-2 text-xs font-semibold bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white rounded-lg">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-criterios-seneca" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-4xl p-6 space-y-4 max-h-[92vh] flex flex-col">
+            <div class="flex justify-between items-start border-b pb-3">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Criterios de Séneca</h3>
+                    <p class="text-xs text-slate-500">Empareja los criterios de una materia de EduEval con los que ofrece Séneca y guarda su identificador. Hace falta para enviar notas a Séneca. Nada se guarda hasta que pulses «Guardar».</p>
+                </div>
+                <button type="button" data-onclick="closeModals()" aria-label="Cerrar" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                    <label for="file-criterios-seneca" class="block font-semibold mb-1">Archivo de la extensión (.json) <span class="text-slate-400 font-normal">(solo si no usas «Enviar a EduEval»)</span></label>
+                    <input type="file" id="file-criterios-seneca" accept=".json,application/json" class="w-full border border-slate-300 rounded-lg p-2 text-xs" data-onchange="leerArchivoCriteriosSeneca(event)">
+                </div>
+                <div>
+                    <label for="critsen-materia" class="block font-semibold mb-1">Materia de EduEval</label>
+                    <select id="critsen-materia" class="w-full border border-slate-300 rounded-lg p-2 text-xs" data-onchange="analizarCriteriosSeneca()"></select>
+                </div>
+            </div>
+            <div id="critsen-resumen" class="space-y-2 text-xs"></div>
+            <div id="critsen-acciones" class="hidden flex flex-wrap gap-2 text-xs">
+                <button type="button" data-onclick="confirmarCriteriosSeneca('codigo')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50">Confirmar todos los de mismo código</button>
+                <button type="button" data-onclick="confirmarCriteriosSeneca('nuevo')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50">Crear en EduEval todos los que faltan</button>
+            </div>
+            <div id="critsen-tabla" class="overflow-y-auto flex-1 border border-slate-200 rounded-lg hidden"></div>
+            <div id="critsen-sin-pareja" class="text-xs"></div>
+            <div class="flex justify-between items-center gap-2 pt-3 border-t">
+                <p id="critsen-contador" class="text-xs text-slate-600"></p>
+                <div class="flex gap-2">
+                    <button type="button" data-onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
+                    <button type="button" id="btn-guardar-critsen" disabled data-onclick="guardarCriteriosSeneca()" class="px-4 py-2 text-xs font-semibold bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white rounded-lg">Guardar</button>
                 </div>
             </div>
         </div>
@@ -5872,7 +5919,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.32', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.33', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -6587,7 +6634,7 @@ SOFTWARE.</pre></details>
                         <td class="py-3 px-4 text-center">
                             <input type="checkbox" value="${escaparHtmlSeguro(safeId)}" aria-label="Seleccionar criterio ${escaparHtmlSeguro(c.codigo)}" data-onchange="updateSelectedCriteriosUI()" class="chk-criterio-item rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
                         </td>
-                        <td class="py-3 px-4 font-mono text-xs font-bold text-brand-700 whitespace-nowrap">${escaparHtmlSeguro(c.codigo || '-')}</td>
+                        <td class="py-3 px-4 font-mono text-xs font-bold text-brand-700 whitespace-nowrap">${escaparHtmlSeguro(c.codigo || '-')}${c.seneca && c.seneca.criterioId ? ` <i class="fa-solid fa-link text-sky-600" title="${escaparHtmlSeguro(textoVinculoCriterioSeneca(c.seneca))}" aria-label="${escaparHtmlSeguro(textoVinculoCriterioSeneca(c.seneca))}"></i>` : ''}</td>
                         <td class="py-3 px-4 text-xs font-semibold text-slate-700">${escaparHtmlSeguro(c.competencia || '-')}</td>
                         <td class="py-3 px-4 text-xs text-slate-800">${escaparHtmlSeguro(c.enunciado || '-')}</td>
                         <td class="py-3 px-4 text-center whitespace-nowrap">${pesoBadge}</td>
@@ -6656,6 +6703,7 @@ SOFTWARE.</pre></details>
                 'examen-materia',
                 'col-map-materia',
                 'seneca-materia',
+                'critsen-materia',
                 'filtro-alumno-materia'
             ];
 
@@ -10067,19 +10115,21 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         function _origenDestinoMensajes() { return location.origin && location.origin !== 'null' ? location.origin : '*'; }
         // Ventanas modales abiertas (las capas «fixed» con id modal-…; no los títulos que también empiezan por modal-)
         function hayModalAbiertoParaSeneca() {
-            return [...document.querySelectorAll('[id^="modal-"].fixed')].some(m => !m.classList.contains('hidden') && m.id !== 'modal-importar-seneca');
+            return [...document.querySelectorAll('[id^="modal-"].fixed')].some(m => !m.classList.contains('hidden') && m.id !== 'modal-importar-seneca' && m.id !== 'modal-criterios-seneca');
         }
         let _esperaSenecaTimer = null;
         function entregarSenecaPendiente() {
             if (!_senecaPendiente || !_appListaParaSeneca || _bloqueado || !cryptoSesionLocal) return;
+            const esCrit = _senecaPendiente.tipo === 'criterios';
             if (correctorTieneCambiosSinGuardar) {
-                showToast('Ha llegado el alumnado de Séneca. Guarda la corrección y pulsa «Importar de Séneca» en Gestión Alumnado.', 'info', 10000);
+                showToast(esCrit ? 'Han llegado los criterios de Séneca. Guarda la corrección y pulsa «Criterios de Séneca» en Materias y Criterios.'
+                    : 'Ha llegado el alumnado de Séneca. Guarda la corrección y pulsa «Importar de Séneca» en Gestión Alumnado.', 'info', 10000);
                 return;
             }
             if (hayModalAbiertoParaSeneca()) {
                 // Hay otra ventana abierta (p. ej. el aviso de copias al iniciar): se espera a que se cierre.
                 if (!_esperaSenecaTimer) {
-                    showToast('Ha llegado el alumnado de Séneca: se abrirá al cerrar esta ventana.', 'info', 8000);
+                    showToast(`${esCrit ? 'Han llegado los criterios' : 'Ha llegado el alumnado'} de Séneca: se abrirá al cerrar esta ventana.`, 'info', 8000);
                     _esperaSenecaTimer = setInterval(() => {
                         if (!_senecaPendiente) { clearInterval(_esperaSenecaTimer); _esperaSenecaTimer = null; return; }
                         if (!hayModalAbiertoParaSeneca() && !_bloqueado) { clearInterval(_esperaSenecaTimer); _esperaSenecaTimer = null; entregarSenecaPendiente(); }
@@ -10087,23 +10137,25 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 }
                 return;
             }
-            switchTab('alumnado');
-            openModalImportarSeneca();
+            if (esCrit) { switchTab('asignaturas'); openModalCriteriosSeneca(); }
+            else { switchTab('alumnado'); openModalImportarSeneca(); }
         }
         window.addEventListener('message', ev => {
             if (ev.source !== window) return;   // solo esta ventana (la extensión escribe en ella), nunca marcos ni otras pestañas
             const m = ev.data;
-            if (!m || typeof m !== 'object' || m.tipo !== 'edueval-seneca/alumnado' || typeof m.id !== 'string' || m.id.length > 100) return;
+            const tipos = { 'edueval-seneca/alumnado': 'alumnado', 'edueval-seneca/criterios': 'criterios' };
+            if (!m || typeof m !== 'object' || !Object.prototype.hasOwnProperty.call(tipos, m.tipo) || typeof m.id !== 'string' || m.id.length > 100) return;
+            const tipo = tipos[m.tipo];
             const responder = (ok, error) => window.postMessage({ tipo: 'edueval-seneca/recibido', id: m.id, ok, error: error || '' }, _origenDestinoMensajes());
             if (_senecaMensajesVistos.has(m.id)) return responder(true);   // reintento de un envío ya recibido
-            const r = validarArchivoSeneca(m.datos);
+            const r = tipo === 'criterios' ? validarCriteriosSeneca(m.datos) : validarArchivoSeneca(m.datos);
             if (r.errores.length) {
                 responder(false, r.errores.slice(0, 3).join(' '));
-                if (_appListaParaSeneca) showToast('EduEval no ha podido usar el alumnado recibido de Séneca: ' + r.errores[0], 'error', 10000);
+                if (_appListaParaSeneca) showToast(`EduEval no ha podido usar ${tipo === 'criterios' ? 'los criterios recibidos' : 'el alumnado recibido'} de Séneca: ` + r.errores[0], 'error', 10000);
                 return;
             }
             _senecaMensajesVistos.add(m.id);
-            _senecaPendiente = { datos: r.datos, origen: 'extension' };
+            _senecaPendiente = { tipo, datos: r.datos, origen: 'extension' };
             responder(true);
             entregarSenecaPendiente();
         });
@@ -10243,7 +10295,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             populateSelectOptions();
             estadoImportSeneca = null;
             document.getElementById('file-importar-seneca').value = '';
-            if (_senecaPendiente) {   // alumnado enviado por la extensión: se usa una sola vez
+            if (_senecaPendiente && _senecaPendiente.tipo !== 'criterios') {   // alumnado enviado por la extensión: se usa una sola vez
                 estadoImportSeneca = { datos: _senecaPendiente.datos, origen: _senecaPendiente.origen, materiaId: '', filas: [] };
                 _senecaPendiente = null;
             }
@@ -10469,6 +10521,332 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             closeModals();
             updateAllViews();
             showToast(`Séneca: ${vinculados} vinculados, ${creados} creados` + (actualizados ? `, ${actualizados} actualizados` : ''), 'success', 6000);
+        }
+
+        // ----- Criterios de Séneca (fase 2): emparejar cada criterio de EduEval con el de Séneca -----
+        // El vínculo se guarda en criterio.seneca = { criterioId, codigo, entorno, curso, vinculado }.
+        // Es un campo nuevo y opcional: los datos y copias sin él siguen siendo válidos (no hace falta migración).
+        const FORMATO_SENECA_CRITERIOS = 'edueval-seneca-criterios';
+        const RE_CODIGO_CRITERIO_SENECA = /^[A-ZÁÉÍÓÚÑ]{2,10}(?:\.\d{1,3}){2,4}$/;
+        let estadoCriteriosSeneca = null;
+
+        function normalizarCodigoCriterio(c) {
+            return String(c || '').toUpperCase().replace(/\s+/g, '').replace(/[.\-_]+$/, '').replace(/[-_]/g, '.');
+        }
+
+        function validarCriteriosSeneca(datos) {
+            if (!datos || typeof datos !== 'object' || Array.isArray(datos)) return { errores: ['El archivo no tiene el formato esperado.'] };
+            if (datos.formato !== FORMATO_SENECA_CRITERIOS) return { errores: ['Este archivo no es una lista de criterios de Séneca generada por la extensión EduEval-Séneca.'] };
+            if (datos.version !== 1) return { errores: ['Esta versión del archivo no es compatible con esta versión de EduEval.'] };
+            if (!Array.isArray(datos.criterios) || datos.criterios.length === 0) return { errores: ['El archivo no contiene criterios.'] };
+            if (datos.criterios.length > 500) return { errores: ['El archivo tiene demasiados criterios para ser una materia.'] };
+            const txt = (v, max) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : (typeof v === 'number' && Number.isFinite(v) ? String(v) : '');
+            const errores = [], ids = new Set(), codigos = new Set(), criterios = [];
+            datos.criterios.forEach((c, i) => {
+                const n = i + 1;
+                if (!c || typeof c !== 'object' || Array.isArray(c)) return errores.push(`Criterio ${n}: no es válido.`);
+                const id = txt(c.id, 20), codigo = txt(c.codigo, 40).toUpperCase();
+                if (!/^\d{1,15}$/.test(id)) return errores.push(`Criterio ${n}: falta el identificador de Séneca o no es un número.`);
+                if (!RE_CODIGO_CRITERIO_SENECA.test(codigo)) return errores.push(`Criterio ${n}: el código no es válido.`);
+                if (ids.has(id) || codigos.has(codigo)) return errores.push(`Criterio ${n} (${codigo}): está repetido.`);
+                ids.add(id); codigos.add(codigo);
+                criterios.push({ id, codigo, texto: txt(c.texto, 2000), competencia: txt(c.competencia, 40).toUpperCase() });
+            });
+            const competencias = (Array.isArray(datos.competencias) ? datos.competencias : []).slice(0, 100)
+                .filter(c => c && typeof c === 'object' && !Array.isArray(c))
+                .map(c => ({ id: txt(c.id, 20), codigo: txt(c.codigo, 40).toUpperCase(), texto: txt(c.texto, 1000) }))
+                .filter(c => c.codigo);
+            const g = datos.grupo && typeof datos.grupo === 'object' && !Array.isArray(datos.grupo) ? datos.grupo : {};
+            const grupoId = txt(g.id, 20);
+            const conf = datos.configuracion && typeof datos.configuracion === 'object' && !Array.isArray(datos.configuracion) ? datos.configuracion : {};
+            return { errores, datos: {
+                entorno: datos.entorno === 'produccion' ? 'produccion' : 'formacion',
+                cursoAcademico: txt(datos.cursoAcademico, 20),
+                grupo: { id: /^\d{1,15}$/.test(grupoId) ? grupoId : '', texto: txt(g.texto, 200) },
+                materia: txt(datos.materia, 20),
+                configuracion: { sistemaCriterial: conf.sistemaCriterial === true, categorias: (Array.isArray(conf.categorias) ? conf.categorias : []).slice(0, 50).map(x => txt(x, 60)).filter(Boolean) },
+                competencias, criterios
+            } };
+        }
+
+        function _criterioVinculadoEnEntorno(c, entorno) { return !!(c && c.seneca && c.seneca.criterioId && c.seneca.entorno === entorno); }
+        function criteriosDeMateriaSeneca(materiaId) { return (appState.criterios || []).filter(c => String(c.materiaId) === String(materiaId)); }
+
+        function textoVinculoCriterioSeneca(s) {
+            if (!s || !s.criterioId) return '';
+            return `Vinculado con Séneca: ${s.codigo || ''}${s.entorno === 'produccion' ? '' : ' (entorno de pruebas)'}` + (s.vinculado ? ` · desde ${s.vinculado}` : '');
+        }
+
+        // Empareja los criterios de Séneca con los de una materia. No modifica nada.
+        // tipo: vinculado (mismo identificador) | codigo (mismo código) | ambiguo (varios con ese código) | nuevo
+        function emparejarCriteriosSeneca(criteriosSeneca, criteriosMateria, entorno) {
+            const porIdSeneca = new Map();
+            criteriosMateria.forEach(c => { if (_criterioVinculadoEnEntorno(c, entorno) && !porIdSeneca.has(String(c.seneca.criterioId))) porIdSeneca.set(String(c.seneca.criterioId), c); });
+            const libres = criteriosMateria.filter(c => !_criterioVinculadoEnEntorno(c, entorno));
+            return criteriosSeneca.map(s => {
+                const ya = porIdSeneca.get(String(s.id));
+                if (ya) {
+                    const distinto = normalizarCodigoCriterio(ya.codigo) !== normalizarCodigoCriterio(s.codigo);
+                    return { s, tipo: 'vinculado', candidatos: [ya.id], destino: ya.id, ok: true, aviso: distinto ? `En EduEval tiene el código ${ya.codigo}. No se cambia.` : '' };
+                }
+                const mismos = libres.filter(c => normalizarCodigoCriterio(c.codigo) === normalizarCodigoCriterio(s.codigo));
+                const activos = mismos.filter(c => c.estado !== 'inactivo');
+                const elegidos = activos.length === 1 ? activos : mismos;
+                if (elegidos.length === 1) return { s, tipo: 'codigo', candidatos: [elegidos[0].id], destino: elegidos[0].id, ok: true,
+                    aviso: elegidos[0].estado === 'inactivo' ? 'Este criterio está inactivo en EduEval.' : '' };
+                if (elegidos.length > 1) return { s, tipo: 'ambiguo', candidatos: elegidos.map(c => c.id), destino: '', ok: false, aviso: 'Hay varios criterios con este código en EduEval: elige cuál es.' };
+                return { s, tipo: 'nuevo', candidatos: [], destino: '__nuevo', ok: false, aviso: '' };
+            });
+        }
+
+        // Materia de EduEval con más códigos en común con la lista de Séneca (o la primera)
+        function materiaProbableCriteriosSeneca(d) {
+            const codigos = new Set(d.criterios.map(c => normalizarCodigoCriterio(c.codigo)));
+            let mejor = '', max = 0;
+            (appState.materias || []).forEach(m => {
+                const n = criteriosDeMateriaSeneca(m.id).filter(c => codigos.has(normalizarCodigoCriterio(c.codigo))).length;
+                if (n > max) { max = n; mejor = m.id; }
+            });
+            return mejor;
+        }
+
+        function _cargarCriteriosSeneca(datos, origen) {
+            estadoCriteriosSeneca = { datos, origen, materiaId: '', filas: [] };
+            const probable = materiaProbableCriteriosSeneca(datos);
+            if (probable) document.getElementById('critsen-materia').value = probable;
+            analizarCriteriosSeneca();
+        }
+
+        function openModalCriteriosSeneca() {
+            closeModals();
+            populateSelectOptions();
+            estadoCriteriosSeneca = null;
+            document.getElementById('file-criterios-seneca').value = '';
+            if (_senecaPendiente && _senecaPendiente.tipo === 'criterios') {   // enviado por la extensión: se usa una sola vez
+                const p = _senecaPendiente;
+                _senecaPendiente = null;
+                _cargarCriteriosSeneca(p.datos, p.origen);
+            } else analizarCriteriosSeneca();
+            document.getElementById('modal-criterios-seneca').classList.remove('hidden');
+        }
+
+        function leerArchivoCriteriosSeneca(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const fallo = msg => {
+                estadoCriteriosSeneca = null;
+                analizarCriteriosSeneca();
+                const caja = document.createElement('div');
+                caja.className = 'bg-rose-50 border border-rose-200 text-rose-900 rounded-lg p-2';
+                caja.style.whiteSpace = 'pre-line';
+                caja.textContent = msg;
+                document.getElementById('critsen-resumen').appendChild(caja);
+            };
+            if (file.size > 2 * 1024 * 1024) return fallo('El archivo es demasiado grande para ser una lista de criterios.');
+            const reader = new FileReader();
+            reader.onload = () => {
+                let datos;
+                try { datos = JSON.parse(String(reader.result).replace(/^﻿/, '')); } catch (_) { return fallo('No se pudo leer el archivo: no es un JSON válido.'); }
+                const r = validarCriteriosSeneca(datos);
+                if (r.errores.length) return fallo('No se puede importar este archivo:\n' + r.errores.slice(0, 8).join('\n') + (r.errores.length > 8 ? `\n… y ${r.errores.length - 8} más.` : ''));
+                _cargarCriteriosSeneca(r.datos, 'archivo');
+            };
+            reader.onerror = () => fallo('No se pudo leer el archivo.');
+            reader.readAsText(file);
+        }
+
+        function analizarCriteriosSeneca() {
+            const resumen = document.getElementById('critsen-resumen');
+            const tabla = document.getElementById('critsen-tabla');
+            resumen.innerHTML = '';
+            const e = estadoCriteriosSeneca;
+            if (!e) {
+                tabla.innerHTML = ''; tabla.classList.add('hidden');
+                document.getElementById('critsen-acciones').classList.add('hidden');
+                document.getElementById('critsen-sin-pareja').innerHTML = '';
+                actualizarContadorCriteriosSeneca();
+                return;
+            }
+            const d = e.datos;
+            e.materiaId = document.getElementById('critsen-materia').value;
+            e.filas = emparejarCriteriosSeneca(d.criterios, criteriosDeMateriaSeneca(e.materiaId), d.entorno);
+            const partes = [`<div class="bg-slate-50 border border-slate-200 rounded-lg p-2">${e.origen === 'extension' ? '<i class="fa-solid fa-link mr-1"></i>Recibido de la extensión EduEval-Séneca. ' : ''}<strong>Séneca:</strong> ${escaparHtmlSeguro(d.grupo.texto || 'sin grupo')}${d.cursoAcademico ? ' · Curso ' + escaparHtmlSeguro(d.cursoAcademico) : ''} · ${d.criterios.length} criterios</div>`];
+            if (d.entorno !== 'produccion') partes.push('<div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2"><i class="fa-solid fa-triangle-exclamation mr-1"></i><strong>Criterios del entorno de pruebas de Séneca.</strong> Sus identificadores no sirven para el Séneca real: úsalos solo para probar.</div>');
+            const conf = d.configuracion;
+            const avisosConf = [];
+            if (!conf.sistemaCriterial) avisosConf.push('Séneca no mostraba el sistema «Numérico abierto (Evaluación Criterial)», que es el que relaciona las notas con los criterios.');
+            if (!conf.categorias.length) avisosConf.push('El cuaderno de Séneca no tiene categorías: crea una en Parámetros → Categoría antes de crear actividades.');
+            partes.push(`<div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong>Cuaderno de Séneca:</strong> sistema criterial ${conf.sistemaCriterial ? 'disponible' : 'no visto'} · categorías: ${escaparHtmlSeguro(conf.categorias.join(', ') || 'ninguna')}</div>`);
+            if (avisosConf.length) partes.push(`<div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2">${avisosConf.map(escaparHtmlSeguro).join('<br>')}</div>`);
+            if (!e.materiaId) partes.push('<div class="bg-rose-50 border border-rose-200 text-rose-900 rounded-lg p-2">Primero crea la materia en «Nueva Materia».</div>');
+            resumen.innerHTML = partes.join('');
+            dibujarTablaCriteriosSeneca();
+        }
+
+        const ETIQUETAS_CRITERIOS_SENECA = {
+            vinculado: ['Ya vinculado', 'bg-emerald-100 text-emerald-800'],
+            codigo: ['Mismo código', 'bg-sky-100 text-sky-800'],
+            ambiguo: ['Ambiguo', 'bg-rose-100 text-rose-800'],
+            nuevo: ['No está en EduEval', 'bg-violet-100 text-violet-800']
+        };
+
+        function dibujarTablaCriteriosSeneca() {
+            const e = estadoCriteriosSeneca;
+            const tabla = document.getElementById('critsen-tabla');
+            const criterios = criteriosDeMateriaSeneca(e.materiaId);
+            const porId = new Map(criterios.map(c => [String(c.id), c]));
+            const libres = criterios.filter(c => !_criterioVinculadoEnEntorno(c, e.datos.entorno))
+                .sort((a, b) => String(a.codigo || '').localeCompare(String(b.codigo || ''), 'es', { numeric: true }));
+            const nombreCrit = c => c ? `${c.codigo || '-'} · ${String(c.enunciado || '').slice(0, 70)}${c.estado === 'inactivo' ? ' (inactivo)' : ''}` : '';
+            const filasHtml = e.filas.map((f, i) => {
+                const [etiqueta, color] = ETIQUETAS_CRITERIOS_SENECA[f.tipo];
+                let celda, check;
+                if (f.tipo === 'vinculado') {
+                    celda = `<span class="font-semibold">${escaparHtmlSeguro(nombreCrit(porId.get(String(f.destino))))}</span>`;
+                    check = '<span class="text-slate-500">—</span>';
+                } else {
+                    const cand = new Set(f.candidatos.map(String));
+                    const opt = (v, t) => `<option value="${escaparHtmlSeguro(v)}"${String(f.destino) === String(v) ? ' selected' : ''}>${escaparHtmlSeguro(t)}</option>`;
+                    const primeros = libres.filter(c => cand.has(String(c.id))), otros = libres.filter(c => !cand.has(String(c.id)));
+                    celda = `<select data-fila="${i}" data-onchange="cambiarDestinoCriterioSeneca(this)" aria-label="Criterio de EduEval para ${escaparHtmlSeguro(f.s.codigo)}" class="w-full border border-slate-300 rounded p-1 text-xs">`
+                        + (f.destino === '' ? opt('', '— Elige —') : '')
+                        + opt('__nuevo', '+ Crear en EduEval con el texto de Séneca')
+                        + opt('__ninguno', 'No usar este criterio de Séneca')
+                        + (primeros.length ? `<optgroup label="Coincidencias">${primeros.map(c => opt(c.id, nombreCrit(c))).join('')}</optgroup>` : '')
+                        + (otros.length ? `<optgroup label="Resto de la materia">${otros.map(c => opt(c.id, nombreCrit(c))).join('')}</optgroup>` : '')
+                        + '</select>';
+                    check = `<input type="checkbox" data-fila="${i}" data-onchange="cambiarConfirmacionCriterioSeneca(this)" aria-label="Confirmar ${escaparHtmlSeguro(f.s.codigo)}"${f.ok ? ' checked' : ''}>`;
+                }
+                return `<tr>
+                    <td class="py-2 px-3 text-center">${check}</td>
+                    <td class="py-2 px-3"><div class="font-mono font-bold text-slate-800">${escaparHtmlSeguro(f.s.codigo)}</div><div class="text-[11px] text-slate-500">${escaparHtmlSeguro(f.s.texto.slice(0, 140))}${f.s.texto.length > 140 ? '…' : ''}</div></td>
+                    <td class="py-2 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${color}">${etiqueta}</span></td>
+                    <td class="py-2 px-3">${celda}${f.aviso ? `<div class="text-[11px] text-amber-700 mt-1">${escaparHtmlSeguro(f.aviso)}</div>` : ''}</td>
+                </tr>`;
+            }).join('');
+            tabla.innerHTML = `<table class="w-full text-left text-xs"><thead class="bg-slate-100 text-slate-600 font-semibold uppercase text-[10px]"><tr><th class="py-2 px-3 text-center">Confirmar</th><th class="py-2 px-3">Séneca</th><th class="py-2 px-3">Resultado</th><th class="py-2 px-3">EduEval</th></tr></thead><tbody class="divide-y divide-slate-100">${filasHtml}</tbody></table>`;
+            tabla.classList.toggle('hidden', !e.materiaId);
+            document.getElementById('critsen-acciones').classList.toggle('hidden', !e.materiaId);
+            dibujarSinParejaCriteriosSeneca();
+            actualizarContadorCriteriosSeneca();
+        }
+
+        // Criterios activos de la materia que no quedarán emparejados: sus notas no se podrán enviar a Séneca.
+        function dibujarSinParejaCriteriosSeneca() {
+            const caja = document.getElementById('critsen-sin-pareja');
+            const e = estadoCriteriosSeneca;
+            if (!e || !e.materiaId) { caja.innerHTML = ''; return; }
+            const elegidos = new Set(e.filas.filter(f => f.tipo === 'vinculado' || f.ok).map(f => String(f.destino)));
+            const sinPareja = criteriosDeMateriaSeneca(e.materiaId).filter(c => c.estado !== 'inactivo' && !elegidos.has(String(c.id)) && !_criterioVinculadoEnEntorno(c, e.datos.entorno))
+                .sort((a, b) => String(a.codigo || '').localeCompare(String(b.codigo || ''), 'es', { numeric: true }));
+            caja.innerHTML = sinPareja.length ? `<details class="bg-amber-50 border border-amber-200 rounded-lg p-2"><summary class="cursor-pointer font-semibold text-amber-900">Sin pareja en Séneca: ${sinPareja.length} criterios activos de esta materia</summary><p class="text-[11px] text-slate-600 mt-1">No se borra nada. Sus notas no se podrán enviar a Séneca hasta emparejarlos (quizá en Séneca tienen otro código o no están en la programación del departamento).</p><p class="mt-1 text-slate-700">${sinPareja.map(c => escaparHtmlSeguro(c.codigo || c.id)).join(' · ')}</p></details>` : '';
+        }
+
+        function actualizarContadorCriteriosSeneca() {
+            const p = document.getElementById('critsen-contador');
+            const btn = document.getElementById('btn-guardar-critsen');
+            const e = estadoCriteriosSeneca;
+            if (!e || !e.materiaId) { p.textContent = ''; btn.disabled = true; return; }
+            const c = { vinculados: 0, vincular: 0, crear: 0, pendientes: 0 };
+            e.filas.forEach(f => {
+                if (f.tipo === 'vinculado') c.vinculados++;
+                else if (!f.ok || f.destino === '__ninguno') c.pendientes++;
+                else if (f.destino === '__nuevo') c.crear++;
+                else c.vincular++;
+            });
+            p.textContent = `Ya vinculados: ${c.vinculados} · Se vincularán: ${c.vincular} · Se crearán: ${c.crear} · Sin usar o sin confirmar: ${c.pendientes}`;
+            btn.disabled = c.vincular + c.crear === 0;
+        }
+
+        function _filaCriterioSeneca(el) {
+            const i = parseInt(el.getAttribute('data-fila'), 10);
+            return estadoCriteriosSeneca && estadoCriteriosSeneca.filas[i];
+        }
+        function cambiarDestinoCriterioSeneca(el) {
+            const f = _filaCriterioSeneca(el);
+            if (!f) return;
+            f.destino = el.value;
+            f.ok = el.value !== '' && el.value !== '__ninguno';
+            dibujarTablaCriteriosSeneca();
+        }
+        function cambiarConfirmacionCriterioSeneca(el) {
+            const f = _filaCriterioSeneca(el);
+            if (!f) return;
+            if (el.checked && (!f.destino || f.destino === '__ninguno')) { el.checked = false; return showToast('Elige primero a qué criterio de EduEval corresponde.', 'error'); }
+            f.ok = el.checked;
+            dibujarSinParejaCriteriosSeneca();
+            actualizarContadorCriteriosSeneca();
+        }
+        function confirmarCriteriosSeneca(tipo) {
+            if (!estadoCriteriosSeneca) return;
+            estadoCriteriosSeneca.filas.forEach(f => { if (f.tipo === tipo && f.destino && f.destino !== '__ninguno') f.ok = true; });
+            dibujarTablaCriteriosSeneca();
+        }
+
+        // Comprueba las filas confirmadas. Devuelve un mensaje de error o '' si se pueden guardar.
+        function comprobarCriteriosSeneca(filas, criteriosMateria, entorno) {
+            const porId = new Map(criteriosMateria.map(c => [String(c.id), c]));
+            const usados = new Set();
+            for (const f of filas) {
+                if (f.tipo === 'vinculado' || !f.ok || f.destino === '__ninguno') continue;
+                if (!f.destino) return `Elige a qué criterio de EduEval corresponde ${f.s.codigo}.`;
+                const otro = criteriosMateria.find(c => _criterioVinculadoEnEntorno(c, entorno) && String(c.seneca.criterioId) === String(f.s.id) && String(c.id) !== String(f.destino));
+                if (otro) return `El criterio ${f.s.codigo} de Séneca ya está vinculado con ${otro.codigo} de EduEval.`;
+                if (f.destino === '__nuevo') continue;
+                const c = porId.get(String(f.destino));
+                if (!c) return 'Uno de los criterios elegidos ya no existe. Vuelve a abrir el asistente.';
+                if (usados.has(String(f.destino))) return `El criterio ${c.codigo} de EduEval está elegido para dos criterios de Séneca. Corrige uno de ellos.`;
+                if (_criterioVinculadoEnEntorno(c, entorno) && String(c.seneca.criterioId) !== String(f.s.id)) return `El criterio ${c.codigo} de EduEval ya está vinculado con otro de Séneca.`;
+                usados.add(String(f.destino));
+            }
+            return '';
+        }
+
+        async function guardarCriteriosSeneca() {
+            const e = estadoCriteriosSeneca;
+            if (!e || !e.materiaId) return;
+            const d = e.datos;
+            const criterios = criteriosDeMateriaSeneca(e.materiaId);
+            const error = comprobarCriteriosSeneca(e.filas, criterios, d.entorno);
+            if (error) return showToast(error, 'error', 8000);
+            const confirmadas = e.filas.filter(f => f.tipo !== 'vinculado' && f.ok && f.destino !== '__ninguno');
+            const nCrear = confirmadas.filter(f => f.destino === '__nuevo').length, nVincular = confirmadas.length - nCrear;
+            const materia = (appState.materias || []).find(m => String(m.id) === String(e.materiaId));
+            const ok = await pedirConfirmacionApp('Guardar criterios de Séneca',
+                `Materia: ${materia ? materia.nombre : ''}\nSe vincularán ${nVincular} criterios y se crearán ${nCrear} nuevos.`
+                + (d.entorno !== 'produccion' ? '\n\nAtención: los criterios son del entorno de pruebas de Séneca.' : '')
+                + '\n\nAntes se guardará un punto de restauración. No se borra ni se cambia el texto de ningún criterio.', 'Guardar', 'amber');
+            if (!ok) return;
+            if (!await registrarPuntoRestauracion('Antes de vincular criterios de Séneca', true)) {
+                return showToast('No se pudo guardar la copia previa. Se ha cancelado.', 'error');
+            }
+            const porId = new Map(criterios.map(c => [String(c.id), c]));
+            const hoy = new Date().toISOString().split('T')[0];
+            const datosSeneca = (f, previo) => ({
+                criterioId: f.s.id, codigo: f.s.codigo, entorno: d.entorno, curso: d.cursoAcademico,
+                vinculado: previo && previo.vinculado && String(previo.criterioId) === String(f.s.id) && previo.entorno === d.entorno ? previo.vinculado : hoy
+            });
+            const textoCompetencia = cod => {
+                const comp = d.competencias.find(c => c.codigo === cod);
+                return comp ? `${comp.codigo} - ${comp.texto}`.slice(0, 160) : cod;
+            };
+            let vinculados = 0, creados = 0;
+            confirmadas.forEach(f => {
+                if (f.destino === '__nuevo') {
+                    appState.criterios.push({ id: generarIdUnico('crit'), codigo: f.s.codigo, materiaId: e.materiaId, competencia: textoCompetencia(f.s.competencia),
+                        enunciado: f.s.texto || f.s.codigo, peso: null, estado: 'activo', seneca: datosSeneca(f, null) });
+                    creados++;
+                } else {
+                    const c = porId.get(String(f.destino));
+                    c.seneca = datosSeneca(f, c.seneca);
+                    vinculados++;
+                }
+            });
+            if (!await saveState()) return;
+            estadoCriteriosSeneca = null;
+            closeModals();
+            updateAllViews();
+            showToast(`Séneca: ${vinculados} criterios vinculados, ${creados} creados`, 'success', 6000);
         }
 
         // INFORMES LOMLOE
@@ -11590,7 +11968,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.32', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.33', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
