@@ -503,6 +503,97 @@ async function comprobacionesNavegador() {
     ok(gc2.trasEditar === '15562' && gc2.copiaValida && gc2.copiaConserva === '15562', 'Criterios Séneca: editar el criterio y las copias de seguridad conservan el vínculo', JSON.stringify(gc2));
     ok(JSON.stringify(gc2.segunda) === JSON.stringify(['vinculado', 'vinculado', 'vinculado', 'vinculado', 'vinculado']), 'Criterios Séneca: una segunda lectura reconoce todos los vinculados', JSON.stringify(gc2.segunda));
 
+    // ===== Enviar notas a Séneca (v2.35): nota de cada criterio en cada actividad, paquete sin nombres e informe =====
+    const notas = await pagina.evaluate(() => {
+      closeModals();
+      const m = appState.materias[0].id;
+      const sen = id => ({ alumnoId: id, matricula: '2' + id, grupoId: '30000001', unidad: '4º ESO A', curso: '2026-2027', entorno: 'formacion', vinculado: '2026-12-01' });
+      appState.alumnos = appState.alumnos.filter(a => !String(a.id).startsWith('ns-'));
+      appState.alumnos.push(
+        { id: 'ns-a1', nombre: 'Ana', apellidos: 'Prueba Uno', grupo: '4A', materiaId: m, seneca: sen('1000001') },
+        { id: 'ns-a2', nombre: 'Luis', apellidos: 'Prueba Dos', grupo: '4A', materiaId: m, seneca: sen('1000002') },
+        { id: 'ns-a3', nombre: 'Eva', apellidos: 'Prueba Tres', grupo: '4A', materiaId: m, seneca: sen('1000003') },
+        { id: 'ns-a4', nombre: 'Sin', apellidos: 'Vínculo', grupo: '4A', materiaId: m });
+      const niv = [{ puntos: 0 }, { puntos: 10 }];
+      appState.actividades.push(
+        { id: 'ns-r1', titulo: 'Práctica redes', tipo: 'rubrica', materiaId: m, trimestre: '1', rubrica: [{ id: 'i1', nombre: 'Conexión', niveles: niv, criteriosOficialesIds: ['k1'] }, { id: 'i2', nombre: 'Uso', niveles: niv, criteriosOficialesIds: ['k3', 'k6'] }] },
+        { id: 'ns-e1', titulo: 'Examen tema 1', tipo: 'examen', materiaId: m, trimestre: '1', ejercicios: [{ id: 'e1', enunciado: 'Uno', maxPuntos: 4, criteriosIds: ['k1'] }, { id: 'e2', enunciado: 'Dos', maxPuntos: 6, criteriosIds: ['k2'] }] },
+        { id: 'ns-t2', titulo: 'Otra evaluación', tipo: 'rubrica', materiaId: m, trimestre: '2', rubrica: [{ id: 'i1', nombre: 'X', niveles: niv, criteriosOficialesIds: ['k1'] }] });
+      appState.evaluaciones.push(
+        { id: 'ns-v1', actividadId: 'ns-r1', alumnoId: 'ns-a1', puntuaciones: { i1: 8, i2: 6 }, notaFinal: 7 },
+        { id: 'ns-v2', actividadId: 'ns-r1', alumnoId: 'ns-a2', puntuaciones: { i1: 0.5, i2: 7 }, notaFinal: 3.75 },
+        { id: 'ns-v3', actividadId: 'ns-r1', alumnoId: 'ns-a3', puntuaciones: { i1: 9, i2: 9 }, notaFinal: 9, estadoEvaluacion: 'no_entregada' },
+        { id: 'ns-v4', actividadId: 'ns-r1', alumnoId: 'ns-a4', puntuaciones: { i1: 9, i2: 9 }, notaFinal: 9 },
+        { id: 'ns-v5', actividadId: 'ns-e1', alumnoId: 'ns-a1', puntuacionesEjercicios: { e1: 3, e2: 6 }, notaFinal: 9 },
+        { id: 'ns-v6', actividadId: 'ns-t2', alumnoId: 'ns-a1', puntuaciones: { i1: 5 }, notaFinal: 5 });
+      document.getElementById('filtro-actividad-materia').value = m;
+      document.getElementById('filtro-actividad-trimestre').value = '1';
+      openModalNotasSeneca();
+      const o = {};
+      o.abierto = !document.getElementById('modal-notas-seneca').classList.contains('hidden');
+      o.filas = [...document.querySelectorAll('#notsen-tabla tbody tr')].map(tr => tr.textContent.replace(/\s+/g, ' ').trim());
+      o.marcadas = document.querySelectorAll('#notsen-tabla input[type=checkbox]:checked').length;
+      o.contador = document.getElementById('notsen-contador').textContent;
+      o.avisos = document.getElementById('notsen-avisos').textContent.replace(/\s+/g, ' ');
+      o.boton = document.getElementById('btn-preparar-notsen').disabled;
+      o.grupo = document.getElementById('notsen-grupo').textContent;
+      // Informes: la refactorización no cambia la nota por criterio
+      const inf = calcularNotasCriteriosAlumno('ns-a1', m, '1');
+      o.informe = { k1: inf.k1 && inf.k1.media, k2: inf.k2 && inf.k2.media, k3: inf.k3 && inf.k3.media };
+      return o;
+    });
+    ok(notas.abierto && notas.filas.filter(f => /Práctica redes|Examen tema 1/.test(f)).length === 2 && !notas.filas.some(f => /Otra evaluación/.test(f)) && notas.marcadas === 2 && /Notas por criterio que se enviarán: 5/.test(notas.contador) && !notas.boton && /alumnos \(pruebas\)/.test(notas.grupo),
+      'Notas Séneca: el asistente lista las actividades de la evaluación y cuenta las notas que se enviarán', JSON.stringify(notas));
+    ok(/sin vincular con Séneca: 1/.test(notas.avisos) && /DIG\.9\.9\.9/.test(notas.avisos) && /menores que 1: 1/.test(notas.avisos) && /No entregadas: 1/.test(notas.avisos),
+      'Notas Séneca: avisa de criterios sin vincular, notas menores que 1 y no entregadas', notas.avisos);
+    ok(notas.informe.k1 === 7.75 && notas.informe.k2 === 10 && notas.informe.k3 === 6, 'Notas Séneca: los informes calculan igual que antes', JSON.stringify(notas.informe));
+    const pedir = () => pagina.evaluate(() => new Promise(res => {
+      const id = 'pedir-' + Math.random();
+      const t = setTimeout(() => res(null), 3000);
+      function f(ev) { if (ev.data && ev.data.tipo === 'edueval-seneca/notas' && ev.data.id === id) { clearTimeout(t); window.removeEventListener('message', f); res(ev.data); } }
+      window.addEventListener('message', f);
+      window.postMessage({ tipo: 'edueval-seneca/pedir-notas', id }, '*');
+    }));
+    const sinPreparar = await pedir();
+    await pagina.evaluate(() => prepararNotasSeneca());
+    const paquete = await pedir();
+    const paq = paquete && paquete.datos;
+    const porRef = ref => paq && paq.actividades.find(a => a.ref === ref);
+    ok(sinPreparar?.ok === false && /Preparar para la extensión/.test(sinPreparar.error) && paquete?.ok === true && paq.formato === 'edueval-seneca-notas' && paq.grupoId === '30000001' && paq.trimestre === '1' && paq.entorno === 'formacion' && paq.actividades.length === 2,
+      'Notas Séneca: la extensión solo recibe notas después de «Preparar»', JSON.stringify(sinPreparar));
+    ok(JSON.stringify(porRef('ns-r1')?.notas) === JSON.stringify([{ alumnoId: '1000001', criterios: { 15562: 8, 15568: 6 } }, { alumnoId: '1000002', criterios: { 15568: 7 } }])
+      && JSON.stringify(porRef('ns-e1')?.notas) === JSON.stringify([{ alumnoId: '1000001', criterios: { 15562: 7.5, 15563: 10 } }])
+      && porRef('ns-r1').descripcion === 'Práctica redes' && porRef('ns-r1').descripcionCorta === 'Práctica redes' && porRef('ns-e1').tipo === 'examen' && porRef('ns-e1').criterios.map(c => c.codigo).join() === 'DIG.4.1.1,DIG.4.1.2',
+      'Notas Séneca: nota de cada criterio por actividad con identificadores de Séneca; sin notas < 1 ni no entregadas', JSON.stringify(paq && paq.actividades));
+    ok(paq && !/Prueba (Uno|Dos|Tres)|"Ana"|Luis|Vínculo/.test(JSON.stringify(paq)), 'Notas Séneca: el paquete no lleva nombres del alumnado');
+    const informe = datos => enviar({ tipo: 'edueval-seneca/resultado-notas', id: 'res-' + JSON.stringify(datos).length + Math.random(), datos });
+    const malo = await informe({ paqueteId: 'otro', actividades: [] });
+    const bueno = { paqueteId: paq.id, actividades: [{ ref: 'ns-r1', senecaActividadId: '12345678', escritas: 2, iguales: 0, conflictos: 0, omitidas: 0, errores: [] }, { ref: 'ns-e1', senecaActividadId: '', escritas: 0, iguales: 0, conflictos: 0, omitidas: 1, errores: ['x'] }, { ref: 'ajena', senecaActividadId: '1' }] };
+    const msgBueno = { tipo: 'edueval-seneca/resultado-notas', id: 'res-bueno', datos: bueno };
+    const acuseBueno = await enviar(msgBueno);
+    const reintento = await enviar(msgBueno);
+    const anotado = await pagina.evaluate(() => {
+      const r1 = appState.actividades.find(a => a.id === 'ns-r1'), e1 = appState.actividades.find(a => a.id === 'ns-e1');
+      const copia = JSON.parse(JSON.stringify(appState));
+      return { r1: r1.seneca, e1: e1.seneca || null, ajena: appState.actividades.some(a => a.seneca && a.seneca.actividadId === '1'),
+        enviada: [...document.querySelectorAll('#notsen-tabla tbody tr')].find(tr => /Práctica redes/.test(tr.textContent))?.textContent.includes('Enviada'),
+        copiaValida: validarDatosBackup(copia).valido, copiaConserva: normalizarEstado(copia).actividades.find(a => a.id === 'ns-r1').seneca?.actividadId };
+    });
+    ok(malo?.ok === false && /no corresponde/.test(malo.error) && acuseBueno?.ok === true && reintento?.ok === true && anotado.r1?.actividadId === '12345678' && anotado.r1.grupoId === '30000001' && anotado.r1.trimestre === '1'
+      && anotado.r1.entorno === 'formacion' && anotado.r1.notas === 2 && /^\d{4}-\d{2}-\d{2}$/.test(anotado.r1.enviado) && anotado.e1 === null && !anotado.ajena && anotado.enviada,
+      'Notas Séneca: el informe de la extensión anota cada actividad enviada y rechaza informes ajenos', JSON.stringify([malo, acuseBueno, reintento, anotado]));
+    ok(anotado.copiaValida && anotado.copiaConserva === '12345678', 'Notas Séneca: las copias de seguridad conservan el vínculo de la actividad', JSON.stringify(anotado));
+    await pagina.evaluate(() => prepararNotasSeneca());
+    const p2 = await pedir();
+    const repetida = await pagina.evaluate(() => {
+      appState.actividades.find(a => a.id === 'ns-e1').titulo = 'Práctica redes';
+      analizarNotasSeneca(true);
+      return { avisos: document.getElementById('notsen-avisos').textContent, boton: document.getElementById('btn-preparar-notsen').disabled };
+    });
+    ok(p2?.ok && p2.datos.actividades.find(a => a.ref === 'ns-r1').senecaActividadId === '12345678' && /mismo nombre/.test(repetida.avisos) && repetida.boton,
+      'Notas Séneca: recuerda la actividad ya creada y no deja enviar dos con el mismo nombre', JSON.stringify(repetida));
+    await pagina.evaluate(() => { appState.actividades.find(a => a.id === 'ns-e1').titulo = 'Examen tema 1'; closeModals(); });
+
     // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
     const vt = await pagina.evaluate(async () => {
       const o = {};
