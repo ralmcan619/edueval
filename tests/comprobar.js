@@ -502,6 +502,28 @@ async function comprobacionesNavegador() {
     }, archivoCrit).catch(e => ({ error: String(e) }));
     ok(gc2.trasEditar === '15562' && gc2.copiaValida && gc2.copiaConserva === '15562', 'Criterios Séneca: editar el criterio y las copias de seguridad conservan el vínculo', JSON.stringify(gc2));
     ok(JSON.stringify(gc2.segunda) === JSON.stringify(['vinculado', 'vinculado', 'vinculado', 'vinculado', 'vinculado']), 'Criterios Séneca: una segunda lectura reconoce todos los vinculados', JSON.stringify(gc2.segunda));
+
+    // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
+    const vt = await pagina.evaluate(async () => {
+      const o = {};
+      o.noCapas = [...document.querySelectorAll('[id^="modal-"]')].filter(m => !m.classList.contains('fixed')).map(m => m.id);
+      o.dialogosSinCapa = [...document.querySelectorAll('[role="dialog"][id^="modal-"]')].filter(m => !m.classList.contains('fixed')).length;
+      const visible = id => { const el = document.getElementById(id); return !!el && !el.classList.contains('hidden') && el.offsetParent !== null; };
+      o.titulos = [];
+      for (const [abrir, id] of [[openModalMateria, 'titulo-modal-materia'], [openModalCriterio, 'titulo-modal-criterio'], [openModalAlumno, 'titulo-modal-alumno'], [openModalActividad, 'titulo-modal-actividad'], [openModalExamen, 'titulo-modal-examen']]) {
+        closeModals(); abrir(); await new Promise(r => setTimeout(r, 60));
+        o.titulos.push(visible(id) ? 'ok' : id);
+      }
+      closeModals(); openModalMateria(); await new Promise(r => setTimeout(r, 60));
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      o.escapeCierra = document.getElementById('modal-materia').classList.contains('hidden');
+      closeModals();
+      o.ningunoAbierto = ![...document.querySelectorAll('[id^="modal-"]')].some(m => !m.classList.contains('hidden'));
+      return o;
+    }).catch(e => ({ error: String(e) }));
+    ok(vt.noCapas && vt.noCapas.length === 0 && vt.dialogosSinCapa === 0, 'Ventanas: solo las capas de ventana tienen id "modal-…" y papel de diálogo', JSON.stringify(vt));
+    ok(vt.titulos && vt.titulos.every(t => t === 'ok'), 'Ventanas: el título se ve al abrir materia, criterio, alumno, actividad y examen tras cerrar otra', JSON.stringify(vt.titulos));
+    ok(vt.escapeCierra && vt.ningunoAbierto, 'Ventanas: Escape cierra la ventana abierta y, al cerrar, no queda nada «abierto» que bloquee los atajos', JSON.stringify(vt));
   } finally { await navegador.close(); servidor.close(); }
 }
 
