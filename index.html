@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-37l3Wj2uMbemO96A1A47lBhn8CF52y5dDZlX3POezY4='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-o+XFGRf2FnRg1NHw/2ZQUDx9FeOS4d2KEiu9vIDGFGI='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.41 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.42 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1391,6 +1391,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li><strong>Crear Rúbrica con IA:</strong> Gemini propone ítems, niveles y criterios a partir del enunciado. Revísala siempre antes de guardar. Necesita la clave API (véase «Inteligencia artificial»).</li>
 <li><strong>Desde Moodle:</strong> al importar un informe de Moodle puedes crear la rúbrica con sus columnas (véase «Importar correcciones»).</li>
 </ul></div></details>
+                        <details class="ay-item" id="ay-q-4-6" data-kw="asignar vincular enlazar criterio criterios rubrica item items tabla evaluacion lomloe gemini ia inteligencia artificial sugerir"><summary>¿Cómo asigno los criterios a los ítems de una rúbrica de una vez?</summary><div class="ay-resp"><p>Cuando la rúbrica ya está cargada (hecha a mano, importada, copiada o creada con IA), en el <strong>Diseñador de Rúbrica</strong> pulsa <strong>Asignar Criterios a Rúbrica</strong>:</p>
+<ol>
+<li>Aparece una tabla con los ítems en filas y los criterios activos de la materia en columnas. Pasa el ratón por un código para ver su enunciado.</li>
+<li>Marca qué criterios evalúa cada ítem. Debajo verás los ítems que siguen sin criterio y los criterios que ningún ítem evalúa.</li>
+<li>Si quieres, pulsa <strong>Sugerir con IA</strong>: Gemini propone los vínculos a partir de los ítems y sus niveles (no se envían datos del alumnado). La propuesta solo rellena la tabla: revísala.</li>
+<li>Pulsa <strong>Aplicar a la rúbrica</strong> y después <strong>Guardar Rúbrica</strong>.</li>
+</ol>
+<p>Las casillas de cada ítem siguen funcionando igual. Si cambias los criterios de un ítem, su reparto de puntos entre criterios vuelve a ser a partes iguales.</p></div></details>
                         <details class="ay-item" id="ay-q-4-3" data-kw="examen examenes crear nota global ejercicios criterios gemini ia puntos peso trocear sin ia calificar evaluar nota puntuacion rubrica"><summary>¿Cómo creo un examen?</summary><div class="ay-resp"><ol>
 <li>Pulsa <strong>Nuevo Examen</strong> y rellena título, asignatura, grupo, evaluación y fecha.</li>
 <li>Elige cómo lo vas a calificar:
@@ -1980,7 +1988,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.41 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.42 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -2439,6 +2447,9 @@ SOFTWARE.</pre></details>
                         <button type="button" id="btn-importar-rubrica" data-onclick="abrirPanelImportarRubrica()" title="Importa ítems, pesos, criterios y niveles desde un archivo Excel, CSV o JSON" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
                             <i class="fa-solid fa-file-import mr-1.5"></i> Importar rúbrica
                         </button>
+                        <button type="button" id="btn-asignar-criterios-rubrica" data-onclick="abrirPanelAsignarCriteriosRubrica()" title="Marca en una tabla qué criterios de evaluación evalúa cada ítem de la rúbrica" class="bg-slate-700 hover:bg-slate-800 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
+                            <i class="fa-solid fa-link mr-1.5"></i> Asignar Criterios a Rúbrica
+                        </button>
                         <button type="button" id="btn-exportar-rubrica-classroom" data-onclick="exportarRubricaClassroom()" title="Descarga la rúbrica en el formato de hoja de cálculo que Google Classroom permite importar" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
                             <i class="fa-solid fa-file-export mr-1.5"></i> Exportar para Classroom
                         </button>
@@ -2475,6 +2486,25 @@ SOFTWARE.</pre></details>
                     <div class="flex justify-end gap-2">
                         <button type="button" data-onclick="cancelarImportarRubrica()" class="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
                         <button type="button" id="btn-cargar-importar-rubrica" disabled data-onclick="cargarImportacionRubricaEnEditor()" class="px-3 py-1.5 text-xs font-semibold bg-sky-600 text-white rounded-lg hover:bg-sky-700 disabled:opacity-40">Cargar en el editor</button>
+                    </div>
+                </div>
+
+                <div id="panel-asignar-criterios-rubrica" class="hidden p-4 rounded-xl border border-purple-200 bg-purple-50 space-y-3">
+                    <div class="flex flex-wrap justify-between items-start gap-2">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800"><i class="fa-solid fa-link text-purple-600 mr-1.5"></i>Asignar criterios a la rúbrica</p>
+                            <p class="text-[11px] text-slate-600">Marca qué criterios evalúa cada ítem (pasa el ratón por un código para ver su enunciado). Nada cambia hasta que pulses «Aplicar a la rúbrica», y nada se guarda hasta «Guardar Rúbrica».</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px]">
+                            <button type="button" id="btn-asignar-criterios-ia" data-onclick="sugerirAsignacionCriteriosIA()" title="Gemini propone los vínculos a partir de los ítems y sus niveles; tú los revisas antes de aplicar" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-indigo-700 hover:bg-slate-50 disabled:opacity-40"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Sugerir con IA</button>
+                            <button type="button" data-onclick="quitarTodosAsignarCriterios()" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-eraser mr-1"></i>Quitar todos</button>
+                        </div>
+                    </div>
+                    <div id="tabla-asignar-criterios-rubrica"></div>
+                    <div id="resumen-asignar-criterios-rubrica" class="text-[11px] space-y-1"></div>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" data-onclick="cancelarAsignarCriteriosRubrica()" class="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
+                        <button type="button" id="btn-aplicar-asignar-criterios" data-onclick="aplicarAsignarCriteriosRubrica()" class="px-3 py-1.5 text-xs font-semibold bg-brand-600 text-white rounded-lg hover:bg-brand-700">Aplicar a la rúbrica</button>
                     </div>
                 </div>
                 <p class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info mr-1"></i> «Exportar para Classroom» descarga un archivo Excel. Para importarlo, súbelo antes a Google Drive y conviértelo en hoja de cálculo de Google (Archivo → Guardar como hoja de cálculo de Google).</p>
@@ -6056,7 +6086,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.41', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.42', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -8033,6 +8063,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
 
             closeModals();
             cancelarImportarRubrica();
+            cancelarAsignarCriteriosRubrica();
             document.getElementById('rubrica-actividad-id').value = actividad.id;
             document.getElementById('rubrica-actividad-subtitulo').innerText = `Actividad: ${actividad.titulo}`;
 
@@ -8353,6 +8384,168 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const actId = document.getElementById('rubrica-actividad-id').value;
             const act = (appState.actividades || []).find(a => String(a.id) === String(actId));
             renderRubricaEditorList(act ? act.materiaId : null);
+        }
+        // ===== EduEval 2.42: asignar criterios a los ítems de la rúbrica en una tabla =====
+        // Trabaja sobre una copia de las marcas: «Aplicar a la rúbrica» las pasa a tempRubricaEditorState (sin guardar).
+        // Los vínculos con criterios que no salen en la tabla (inactivos o de otra materia) se conservan tal cual.
+        let estadoAsignarCriterios = null;
+        function criteriosAsignablesRubrica() {
+            const act = materiaEditorRubricaActual();
+            const materiaId = act ? act.materiaId : null;
+            return (appState.criterios || []).filter(c => (!materiaId || c.materiaId === materiaId) && c.estado !== 'inactivo');
+        }
+        function cancelarAsignarCriteriosRubrica() {
+            estadoAsignarCriterios = null;
+            const panel = document.getElementById('panel-asignar-criterios-rubrica');
+            if (panel) panel.classList.add('hidden');
+            ['tabla-asignar-criterios-rubrica', 'resumen-asignar-criterios-rubrica'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+        }
+        function abrirPanelAsignarCriteriosRubrica() {
+            const panel = document.getElementById('panel-asignar-criterios-rubrica');
+            if (!panel) return;
+            const visible = !panel.classList.contains('hidden');
+            cancelarAsignarCriteriosRubrica();
+            if (visible) return;
+            if (!Array.isArray(tempRubricaEditorState) || tempRubricaEditorState.length === 0) {
+                return showToast('La rúbrica no tiene ítems. Créala, impórtala o cópiala antes de asignar criterios.', 'error');
+            }
+            const criterios = criteriosAsignablesRubrica();
+            if (criterios.length === 0) return showToast('Esta materia no tiene criterios activos. Añádelos en Criterios antes de asignarlos.', 'error');
+            cancelarImportarRubrica();
+            const idsTabla = new Set(criterios.map(c => String(c.id)));
+            estadoAsignarCriterios = {
+                rubrica: tempRubricaEditorState,
+                items: tempRubricaEditorState.slice(),
+                criterios,
+                marcas: tempRubricaEditorState.map(it => new Set(obtenerCriteriosVinculadosRubrica(it).filter(id => idsTabla.has(id))))
+            };
+            panel.classList.remove('hidden');
+            renderAsignarCriteriosRubrica();
+            if (typeof panel.scrollIntoView === 'function') panel.scrollIntoView({ block: 'nearest' });
+        }
+        function renderAsignarCriteriosRubrica() {
+            const est = estadoAsignarCriterios;
+            const cont = document.getElementById('tabla-asignar-criterios-rubrica');
+            if (!est || !cont) return;
+            const cab = est.criterios.map((c, j) => `<th scope="col" class="px-1.5 py-1 font-mono font-bold text-purple-700 text-center whitespace-nowrap" title="${escaparHtmlSeguro(`${c.codigo || ''}: ${c.enunciado || ''}`)}">${escaparHtmlSeguro(c.codigo || `C${j + 1}`)}</th>`).join('');
+            const filas = est.items.map((it, i) => {
+                const nombre = String(it.nombre || '').trim() || `Ítem ${i + 1}`;
+                const celdas = est.criterios.map(c => `<td class="text-center px-1.5 py-1"><input type="checkbox" data-fila="${i}" data-col="${escaparHtmlSeguro(String(c.id))}" data-onchange="cambiarMarcaAsignarCriterios(this)" aria-label="${escaparHtmlSeguro(`Ítem ${i + 1} evalúa ${c.codigo || ''}`)}"${est.marcas[i].has(String(c.id)) ? ' checked' : ''} class="rounded border-slate-300 text-purple-600 focus:ring-purple-500 cursor-pointer"></td>`).join('');
+                return `<tr class="border-t border-slate-200"><th scope="row" class="text-left font-semibold text-slate-700 px-2 py-1 bg-white max-w-[210px]" style="position:sticky;left:0"><span class="block truncate" title="${escaparHtmlSeguro(nombre)}">${i + 1}. ${escaparHtmlSeguro(nombre)}</span></th>${celdas}<td class="text-center px-2 font-bold text-purple-700" data-cuenta="${i}">${est.marcas[i].size}</td></tr>`;
+            }).join('');
+            cont.innerHTML = `<div class="overflow-x-auto overflow-y-auto max-h-60 bg-white border border-slate-200 rounded-lg"><table class="text-[11px] w-full"><thead class="bg-purple-50"><tr><th scope="col" class="text-left px-2 py-1 text-slate-600 bg-purple-50" style="position:sticky;left:0">Ítem de la rúbrica</th>${cab}<th scope="col" class="px-2 py-1 text-slate-600" title="Criterios marcados en el ítem">Nº</th></tr></thead><tbody>${filas}</tbody></table></div>`;
+            renderResumenAsignarCriterios();
+        }
+        function renderResumenAsignarCriterios() {
+            const est = estadoAsignarCriterios;
+            const el = document.getElementById('resumen-asignar-criterios-rubrica');
+            if (!est || !el) return;
+            const sinCriterio = est.items.map((it, i) => est.marcas[i].size ? null : `${i + 1}. ${String(it.nombre || '').trim() || `Ítem ${i + 1}`}`).filter(Boolean);
+            const sinItem = est.criterios.filter(c => !est.marcas.some(m => m.has(String(c.id)))).map(c => c.codigo || String(c.id));
+            el.innerHTML = (sinCriterio.length
+                ? `<p class="text-amber-800"><i class="fa-solid fa-triangle-exclamation mr-1"></i><strong>Ítems sin ningún criterio (${sinCriterio.length}):</strong> ${escaparHtmlSeguro(sinCriterio.join(' · '))}</p>`
+                : `<p class="text-emerald-700"><i class="fa-solid fa-check mr-1"></i>Todos los ítems tienen al menos un criterio.</p>`)
+                + (sinItem.length
+                    ? `<p class="text-slate-600"><strong>Criterios que no evalúa ningún ítem (${sinItem.length}):</strong> ${escaparHtmlSeguro(sinItem.join(', '))}</p>`
+                    : `<p class="text-slate-600">Todos los criterios activos de la materia están en algún ítem.</p>`);
+        }
+        function cambiarMarcaAsignarCriterios(el) {
+            const est = estadoAsignarCriterios;
+            if (!est || !el) return;
+            const i = Number(el.dataset.fila), cid = String(el.dataset.col || '');
+            if (!est.marcas[i] || !est.criterios.some(c => String(c.id) === cid)) return;
+            if (el.checked) est.marcas[i].add(cid); else est.marcas[i].delete(cid);
+            const cuenta = document.querySelector(`#tabla-asignar-criterios-rubrica [data-cuenta="${i}"]`);
+            if (cuenta) cuenta.textContent = String(est.marcas[i].size);
+            renderResumenAsignarCriterios();
+        }
+        function quitarTodosAsignarCriterios() {
+            if (!estadoAsignarCriterios) return;
+            estadoAsignarCriterios.marcas = estadoAsignarCriterios.items.map(() => new Set());
+            renderAsignarCriteriosRubrica();
+        }
+        function aplicarAsignarCriteriosRubrica() {
+            const est = estadoAsignarCriterios;
+            if (!est) return;
+            const cambiada = est.rubrica !== tempRubricaEditorState || est.items.length !== tempRubricaEditorState.length || est.items.some((it, i) => tempRubricaEditorState[i] !== it);
+            if (cambiada) {
+                cancelarAsignarCriteriosRubrica();
+                return showToast('La rúbrica ha cambiado mientras la tabla estaba abierta. No se ha aplicado nada: vuelve a pulsar «Asignar Criterios a Rúbrica».', 'error', 9000);
+            }
+            const idsTabla = new Set(est.criterios.map(c => String(c.id)));
+            let cambiados = 0;
+            est.items.forEach((item, i) => {
+                const antes = Array.isArray(item.criteriosOficialesIds) ? item.criteriosOficialesIds : (item.criterioOficialId ? [item.criterioOficialId] : []);
+                const fuera = antes.filter(id => !idsTabla.has(String(id)));
+                const nuevos = [...fuera, ...est.criterios.filter(c => est.marcas[i].has(String(c.id))).map(c => c.id)];
+                const a = new Set(antes.map(String)), b = new Set(nuevos.map(String));
+                if (a.size === b.size && [...a].every(x => b.has(x))) return;
+                item.criteriosOficialesIds = nuevos;
+                delete item.pesosCriterios; // otros criterios: el peso del ítem se reparte a partes iguales
+                if (Object.prototype.hasOwnProperty.call(item, 'criterioOficialId')) item.criterioOficialId = nuevos[0] || '';
+                cambiados++;
+            });
+            cancelarAsignarCriteriosRubrica();
+            rerenderEditorRubrica();
+            showToast(cambiados
+                ? `Criterios asignados: ${cambiados} ${cambiados === 1 ? 'ítem cambiado' : 'ítems cambiados'}. Revisa la rúbrica y pulsa «Guardar Rúbrica».`
+                : 'No había cambios que aplicar.', cambiados ? 'success' : 'info');
+        }
+        async function sugerirAsignacionCriteriosIA() {
+            const est = estadoAsignarCriterios;
+            if (!est) return;
+            const apiKey = String(appState.apiConfig?.apiKey || '').trim();
+            if (!apiKey) return showToast('Para sugerir criterios con IA, guarda primero una clave API de Gemini en Configuración.', 'error', 8000);
+            const act = materiaEditorRubricaActual();
+            const items = est.items.map((it, i) => ({
+                id: `R${i + 1}`,
+                aspecto: String(it.nombre || `Ítem ${i + 1}`),
+                niveles: (it.niveles || []).map(n => ({ puntos: Number(n.puntos), descriptor: String(n.desc || '') }))
+            }));
+            const catalogo = est.criterios.map(c => ({ id: String(c.id), codigo: String(c.codigo || ''), competencia: String(c.competencia || ''), enunciado: String(c.enunciado || '') }));
+            const actividad = { titulo: String(act?.titulo || ''), enunciado: String(act?.descripcion || '').slice(0, 3000) };
+            const prompt = `Vincula cada ítem de una rúbrica con los criterios de evaluación de la asignatura que evalúa.\n\nREGLAS\n1. Lee el aspecto evaluado y los descriptores de sus niveles; usa el título y el enunciado de la actividad como contexto.\n2. Usa solo IDs exactos del CATÁLOGO. No inventes IDs.\n3. Asigna a cada ítem los criterios que evalúa de forma sustantiva; si hay varios, inclúyelos. Si ninguno encaja de verdad, devuelve una lista vacía para ese ítem.\n4. Devuelve exactamente una entrada por ID de ítem (R1, R2...). Esta petición contiene solo la rúbrica y criterios académicos, no datos del alumnado.\n\nACTIVIDAD\n${JSON.stringify(actividad, null, 2)}\n\nRÚBRICA\n${JSON.stringify(items, null, 2)}\n\nCATÁLOGO DE CRITERIOS\n${JSON.stringify(catalogo, null, 2)}`;
+            const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { id: { type: 'STRING' }, criteriosOficialesIds: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['id', 'criteriosOficialesIds'] } } }, required: ['items'] };
+            if (!await confirmarEnvioIA(prompt) || estadoAsignarCriterios !== est) return;
+            const btn = document.getElementById('btn-asignar-criterios-ia');
+            const origHtml = btn ? btn.innerHTML : '';
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Pensando...'; }
+            try {
+                let response;
+                try {
+                    response = await fetch(urlGemini(), {
+                        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+                        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.1 } })
+                    });
+                } catch (err) { throw crearErrorConexionGemini(err); }
+                const payload = await response.json().catch(() => ({}));
+                if (!response.ok) throw crearErrorRespuestaGemini(response, payload);
+                const raw = (payload.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+                if (!raw) throw new Error('Gemini no devolvió ninguna propuesta. La tabla no ha cambiado.');
+                let parsed;
+                try { parsed = JSON.parse(raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
+                catch { throw new Error('Gemini devolvió una respuesta no válida. La tabla no ha cambiado.'); }
+                if (!parsed || !Array.isArray(parsed.items)) throw new Error('Gemini devolvió una respuesta no válida. La tabla no ha cambiado.');
+                if (estadoAsignarCriterios !== est) return; // se cerró o reabrió la tabla mientras tanto
+                const idsValidos = new Set(catalogo.map(c => c.id));
+                const porId = new Map();
+                let descartados = 0;
+                parsed.items.forEach(it => {
+                    if (!it || typeof it.id !== 'string' || !/^R\d+$/.test(it.id) || porId.has(it.id) || !Array.isArray(it.criteriosOficialesIds)) return;
+                    const ids = [...new Set(it.criteriosOficialesIds.map(String))];
+                    descartados += ids.filter(id => !idsValidos.has(id)).length;
+                    porId.set(it.id, ids.filter(id => idsValidos.has(id)));
+                });
+                const sinRespuesta = items.filter(it => !porId.has(it.id)).length;
+                est.marcas = items.map((it, i) => porId.has(it.id) ? new Set(porId.get(it.id)) : est.marcas[i]);
+                renderAsignarCriteriosRubrica();
+                const avisos = [sinRespuesta ? `${sinRespuesta} ${sinRespuesta === 1 ? 'ítem se ha quedado' : 'ítems se han quedado'} como estaban` : '', descartados ? (descartados === 1 ? 'se ha descartado 1 código que no es de esta materia' : `se han descartado ${descartados} códigos que no son de esta materia`) : ''].filter(Boolean);
+                showToast(`Propuesta de la IA cargada en la tabla${avisos.length ? ` (${avisos.join('; ')})` : ''}. Revísala y pulsa «Aplicar a la rúbrica».`, avisos.length ? 'info' : 'success', 9000);
+            } catch (err) {
+                showToast(err?.message || 'No se pudo obtener la propuesta de la IA.', 'error', 9000);
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+            }
         }
         // ===== IMPORTAR / EXPORTAR RÚBRICA (Excel, CSV y JSON) =====
         // Los datos del archivo nunca se insertan como HTML sin escapar ni se copian con spread/Object.assign:
@@ -12481,7 +12674,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.41', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.42', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });

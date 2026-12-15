@@ -770,6 +770,96 @@ async function comprobacionesNavegador() {
       'Borrar varios: deja antes un punto de restauración y oculta el botón al terminar', JSON.stringify(bvHecho));
     await pagina.evaluate(async () => { appState = normalizarEstado(window.__bvGuardado); delete window.__bvGuardado; await saveState(true); document.getElementById('filtro-alumno-grupo').value = ''; updateAllViews(); });
 
+    // ===== Asignar criterios a la rúbrica en una tabla (v2.42). Datos inventados; se restaura el estado al final =====
+    const acInicio = await pagina.evaluate(() => {
+      window.__acGuardado = JSON.parse(JSON.stringify(appState));
+      const mat = appState.materias[0].id;
+      appState.criterios = [
+        { id: 'acA', codigo: 'AC.1', materiaId: mat, enunciado: 'Criterio A de prueba' },
+        { id: 'acB', codigo: 'AC.2', materiaId: mat, enunciado: 'Criterio B de prueba' },
+        { id: 'acC', codigo: 'AC.3', materiaId: mat, enunciado: 'Criterio C de prueba' },
+        { id: 'acI', codigo: 'AC.OLD', materiaId: mat, enunciado: 'Inactivo', estado: 'inactivo' }];
+      const niveles = [{ puntos: 0, desc: 'Mal' }, { puntos: 10, desc: 'Bien' }];
+      appState.actividades = [{ id: 'AC', materiaId: mat, titulo: 'Rúbrica para asignar', tipo: 'actividad', trimestre: '1', rubrica: [
+        { id: 'ac-i1', nombre: 'Análisis', peso: 50, criteriosOficialesIds: ['acA', 'acI'], niveles },
+        { id: 'ac-i2', nombre: 'Presentación', peso: 30, criteriosOficialesIds: ['acA', 'acB'], pesosCriterios: { acA: 10, acB: 20 }, niveles },
+        { id: 'ac-i3', nombre: 'Sin criterio', peso: 20, criteriosOficialesIds: [], niveles }] }];
+      appState.evaluaciones = [];
+      abrirEditorRubrica('AC');
+      const btn = document.getElementById('btn-asignar-criterios-rubrica');
+      const o = { boton: !!btn && /Asignar Criterios a Rúbrica/.test(btn.textContent) };
+      btn.click();
+      const panel = document.getElementById('panel-asignar-criterios-rubrica');
+      o.visible = !panel.classList.contains('hidden');
+      o.filas = panel.querySelectorAll('tbody tr').length;
+      o.columnas = [...panel.querySelectorAll('thead th')].map(th => th.textContent.trim());
+      o.marcadas = [...panel.querySelectorAll('tbody input[type=checkbox]')].filter(c => c.checked).map(c => c.dataset.fila + ':' + c.dataset.col);
+      o.titulo = panel.querySelector('thead th[title]')?.title;
+      o.resumen = document.getElementById('resumen-asignar-criterios-rubrica').textContent.replace(/\s+/g, ' ');
+      const caja = (f, c) => panel.querySelector(`input[data-fila="${f}"][data-col="${c}"]`);
+      caja(0, 'acA').click(); caja(0, 'acC').click(); caja(2, 'acB').click();
+      o.cuenta0 = panel.querySelector('[data-cuenta="0"]').textContent;
+      o.resumen2 = document.getElementById('resumen-asignar-criterios-rubrica').textContent.replace(/\s+/g, ' ');
+      o.sinAplicar = JSON.stringify(tempRubricaEditorState.map(it => it.criteriosOficialesIds));
+      document.getElementById('btn-aplicar-asignar-criterios').click();
+      o.panelOculto = panel.classList.contains('hidden');
+      o.rub = JSON.parse(JSON.stringify(tempRubricaEditorState));
+      o.guardada = JSON.stringify(appState.actividades[0].rubrica.map(it => it.criteriosOficialesIds));
+      o.casillasEditor = [...document.querySelectorAll('#lista-criterios-rubrica-editor input[type=checkbox]')].filter(c => c.checked).length;
+      return o;
+    });
+    ok(acInicio.boton && acInicio.visible && acInicio.filas === 3 && JSON.stringify(acInicio.columnas) === '["Ítem de la rúbrica","AC.1","AC.2","AC.3","Nº"]' && /Criterio A de prueba/.test(acInicio.titulo || ''),
+      'Asignar criterios: el botón abre una tabla con los ítems y solo los criterios activos (con su enunciado)', JSON.stringify(acInicio));
+    ok(JSON.stringify(acInicio.marcadas) === '["0:acA","1:acA","1:acB"]' && /Ítems sin ningún criterio \(1\): 3\. Sin criterio/.test(acInicio.resumen) && /no evalúa ningún ítem \(1\): AC\.3/.test(acInicio.resumen),
+      'Asignar criterios: salen marcados los vínculos que ya hay y avisa de ítems sin criterio y criterios sin ítem', JSON.stringify(acInicio));
+    ok(acInicio.cuenta0 === '1' && /Todos los ítems tienen al menos un criterio/.test(acInicio.resumen2) && acInicio.sinAplicar === '[["acA","acI"],["acA","acB"],[]]',
+      'Asignar criterios: marcar actualiza la cuenta y el resumen sin tocar la rúbrica hasta aplicar', JSON.stringify(acInicio));
+    ok(JSON.stringify(acInicio.rub.map(it => it.criteriosOficialesIds)) === '[["acI","acC"],["acA","acB"],["acB"]]' && acInicio.rub[1].pesosCriterios?.acB === 20 && acInicio.panelOculto,
+      'Asignar criterios: «Aplicar» pasa las marcas al editor, conserva el vínculo con un criterio inactivo y el reparto del ítem sin cambios', JSON.stringify(acInicio.rub));
+    ok(acInicio.guardada === '[["acA","acI"],["acA","acB"],[]]' && acInicio.casillasEditor === 4,
+      'Asignar criterios: no se guarda nada hasta «Guardar Rúbrica» y el editor muestra las casillas nuevas', JSON.stringify(acInicio));
+
+    const acCambio = await pagina.evaluate(() => {
+      abrirPanelAsignarCriteriosRubrica();
+      document.querySelector('#panel-asignar-criterios-rubrica input[data-fila="0"][data-col="acA"]').click();
+      tempRubricaEditorState = JSON.parse(JSON.stringify(tempRubricaEditorState)); // como si se hubiera importado o copiado otra rúbrica
+      const antes = JSON.stringify(tempRubricaEditorState.map(it => it.criteriosOficialesIds));
+      aplicarAsignarCriteriosRubrica();
+      return { antes, despues: JSON.stringify(tempRubricaEditorState.map(it => it.criteriosOficialesIds)), oculto: document.getElementById('panel-asignar-criterios-rubrica').classList.contains('hidden'),
+        aviso: document.getElementById('toast-container').textContent.replace(/\s+/g, ' ') };
+    });
+    ok(acCambio.antes === acCambio.despues && acCambio.oculto && /La rúbrica ha cambiado/.test(acCambio.aviso),
+      'Asignar criterios: si la rúbrica cambia con la tabla abierta, no aplica nada y lo avisa', JSON.stringify(acCambio));
+
+    let acPeticion = null;
+    await pagina.route('https://generativelanguage.googleapis.com/**', async ruta => {
+      acPeticion = ruta.request().postData() || '';
+      const propuesta = { items: [{ id: 'R1', criteriosOficialesIds: ['acA', 'acB', 'INVENTADO'] }, { id: 'R3', criteriosOficialesIds: ['acC'] }] };
+      await ruta.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(propuesta) }] } }] }) });
+    });
+    await pagina.evaluate(() => {
+      appState.apiConfig = { ...(appState.apiConfig || {}), apiKey: 'clave-de-prueba' };
+      abrirPanelAsignarCriteriosRubrica();
+      window.__acIA = sugerirAsignacionCriteriosIA();
+    });
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    const acMensajeIA = await pagina.textContent('#confirm-app-mensaje');
+    await pagina.click('#btn-confirm-app-aceptar');
+    const acIA = await pagina.evaluate(async () => {
+      await window.__acIA; delete window.__acIA;
+      const panel = document.getElementById('panel-asignar-criterios-rubrica');
+      const o = { marcadas: [...panel.querySelectorAll('tbody input[type=checkbox]')].filter(c => c.checked).map(c => c.dataset.fila + ':' + c.dataset.col),
+        sinAplicar: JSON.stringify(tempRubricaEditorState.map(it => it.criteriosOficialesIds)), aviso: document.getElementById('toast-container').textContent.replace(/\s+/g, ' ') };
+      cancelarAsignarCriteriosRubrica();
+      return o;
+    });
+    await pagina.unroute('https://generativelanguage.googleapis.com/**');
+    ok(/Revisar antes de enviar|Se enviará a Google Gemini/.test(acMensajeIA) && /Análisis/.test(acPeticion || '') && /AC\.3/.test(acPeticion || '') && !/clave-de-prueba/.test(acPeticion || ''),
+      'Asignar criterios con IA: enseña antes lo que envía (ítems y criterios) y lo envía a Gemini', acMensajeIA.slice(0, 200));
+    ok(JSON.stringify(acIA.marcadas) === '["0:acA","0:acB","1:acA","1:acB","2:acC"]' && acIA.sinAplicar === '[["acI","acC"],["acA","acB"],["acB"]]' && /descartado 1/.test(acIA.aviso),
+      'Asignar criterios con IA: la propuesta solo rellena la tabla, descarta códigos inventados y deja como estaba el ítem sin respuesta', JSON.stringify(acIA));
+    await pagina.evaluate(async () => { appState = normalizarEstado(window.__acGuardado); delete window.__acGuardado; await saveState(true); closeModals(); updateAllViews(); });
+
     // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
     const vt = await pagina.evaluate(async () => {
       const o = {};
