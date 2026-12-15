@@ -860,6 +860,47 @@ async function comprobacionesNavegador() {
       'Asignar criterios con IA: la propuesta solo rellena la tabla, descarta códigos inventados y deja como estaba el ítem sin respuesta', JSON.stringify(acIA));
     await pagina.evaluate(async () => { appState = normalizarEstado(window.__acGuardado); delete window.__acGuardado; await saveState(true); closeModals(); updateAllViews(); });
 
+    // ===== Marcar como no entregadas las entregas que faltan (v2.44). Datos inventados; se restaura el estado al final =====
+    const neInicio = await pagina.evaluate(async () => {
+      window.__neGuardado = JSON.parse(JSON.stringify(appState));
+      const mat = appState.materias[0].id;
+      appState.criterios.push({ id: 'neC', codigo: 'NE.1', materiaId: mat, competencia: 'NE', enunciado: 'Criterio NE' });
+      const rub = [{ id: 'ne-i1', nombre: 'Trabajo', peso: 100, criteriosOficialesIds: ['neC'], niveles: [{ puntos: 0, desc: 'Mal' }, { puntos: 10, desc: 'Bien' }] }];
+      appState.actividades.push({ id: 'NE1', materiaId: mat, titulo: 'Tarea uno', tipo: 'actividad', trimestre: '1', grupo: 'NEG', rubrica: rub },
+        { id: 'NE2', materiaId: mat, titulo: 'Tarea dos', tipo: 'actividad', trimestre: '1', grupo: 'NEG', rubrica: JSON.parse(JSON.stringify(rub)) });
+      appState.alumnos.push({ id: 'ne-a1', nombre: 'Uno', apellidos: 'Inventado', grupo: 'NEG', materiaId: mat }, { id: 'ne-a2', nombre: 'Dos', apellidos: 'Inventado', grupo: 'NEG', materiaId: mat },
+        { id: 'ne-a3', nombre: 'Tres', apellidos: 'Inventado', grupo: 'NEG', materiaId: mat });
+      const ev = (id, act, alu, nota, extra = {}) => ({ id, actividadId: act, alumnoId: alu, materiaId: mat, puntuaciones: nota === null ? {} : { 'ne-i1': nota }, notaFinal: nota, estadoEvaluacion: nota === null ? 'sin_calificar' : 'completa', ...extra });
+      appState.evaluaciones.push(ev('ne-e1', 'NE1', 'ne-a1', 8), ev('ne-e2', 'NE1', 'ne-a2', 9), ev('ne-e3', 'NE2', 'ne-a1', 6), ev('ne-e4', 'NE2', 'ne-a3', null, { observaciones: 'Revisar' }));
+      await saveState(true);
+      const o = { mediaAntes: calcularNotasCriteriosAlumno('ne-a2', mat, '', 'NEG').neC?.media };
+      await irACorregirActividad('NE2');
+      o.boton = document.getElementById('btn-no-entregadas-faltan').disabled;
+      o.texto = document.getElementById('txt-no-entregadas-faltan').textContent;
+      window.__ne = marcarNoEntregadasQueFaltan();
+      return o;
+    });
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    const neMensaje = await pagina.textContent('#confirm-app-mensaje');
+    await pagina.click('#btn-confirm-app-aceptar');
+    const neHecho = await pagina.evaluate(async () => {
+      await window.__ne; delete window.__ne;
+      const mat = appState.materias[0].id;
+      const de = alu => appState.evaluaciones.find(e => e.actividadId === 'NE2' && e.alumnoId === alu);
+      return { a1: de('ne-a1')?.notaFinal, a1Estado: de('ne-a1')?.estadoEvaluacion, a2: de('ne-a2'), a3: de('ne-a3'), total: appState.evaluaciones.filter(e => e.actividadId === 'NE2').length,
+        mediaDespues: calcularNotasCriteriosAlumno('ne-a2', mat, '', 'NEG').neC?.media, punto: obtenerPuntosRestauracion()[0]?.motivo,
+        persistido: (ultimoEstadoPersistido?.evaluaciones || []).filter(e => e.actividadId === 'NE2').length,
+        botonDespues: document.getElementById('btn-no-entregadas-faltan').disabled, estado: obtenerEstadoEvaluacion(de('ne-a2')) };
+    });
+    ok(neInicio.boton === false && /\(2\)/.test(neInicio.texto) && /2 alumnos del grupo NEG/.test(neMensaje) && /Tarea dos/.test(neMensaje),
+      'No entregadas en bloque: el botón cuenta las que faltan (2) y pide confirmación', neInicio.texto + ' | ' + neMensaje);
+    ok(neHecho.a1 === 6 && neHecho.a1Estado === 'completa' && neHecho.total === 3 && neHecho.a2?.notaFinal === 0 && neHecho.estado === 'no_entregada' && neHecho.a3?.notaFinal === 0 && neHecho.a3?.observaciones === 'Revisar' && neHecho.a3?.id === 'ne-e4',
+      'No entregadas en bloque: pone 0 «No entregado» solo a quien no tenía nota y conserva sus observaciones', JSON.stringify(neHecho));
+    ok(neInicio.mediaAntes === 9 && neHecho.mediaDespues === 4.5,
+      'No entregadas en bloque: la entrega que faltaba pasa a contar como 0 en la media del criterio (9 -> 4,5)', `${neInicio.mediaAntes} -> ${neHecho.mediaDespues}`);
+    ok(/Antes de marcar no entregadas: Tarea dos/.test(neHecho.punto || '') && neHecho.persistido === 3 && neHecho.botonDespues === true,
+      'No entregadas en bloque: guarda antes un punto de restauración, lo guarda todo y el botón queda desactivado', JSON.stringify(neHecho));
+    await pagina.evaluate(async () => { appState = normalizarEstado(window.__neGuardado); delete window.__neGuardado; await saveState(true); updateAllViews(); switchTab('dashboard'); });
     // ===== Avisos de actividades sin nota y criterios sin evaluar en los informes (v2.45). Datos inventados; se restaura al final =====
     const sn = await pagina.evaluate(() => {
       window.__snGuardado = JSON.parse(JSON.stringify(appState));
