@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-xavv1idwetSgP6SSBinAjk3MKfsU/Ug20ZrQTk5+Dlk='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-jVsus2Ku9epI8bqdbPgGIrIoAhb25X9JplpgtHOL5Mg='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.47 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.48 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1498,6 +1498,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li>Dentro de cada competencia se usan los criterios con peso positivo si los hay; si ninguno tiene peso, se promedian por igual.</li>
 <li>Al final se promedian por igual las competencias evaluadas. El resultado es la <strong>media LOMLOE</strong> (0–10).</li>
 </ol>
+<p><strong>Otra forma de calcular la nota final:</strong> en <strong>Materias y Criterios → Editar Materia</strong>, en «Cálculo de la nota final», puedes elegir <strong>Por criterios</strong>. Entonces la nota final es la media de todos los criterios evaluados, cada uno con el mismo peso (los pesos de los criterios se respetan dentro de su competencia). Con el cálculo por competencias, una competencia con un solo criterio pesa igual que otra con cinco; con el cálculo por criterios, la de cinco pesa cinco veces más. Al elegirlo verás cuántas notas suben o bajan antes de guardar. No cambia ninguna nota guardada y puedes volver atrás cuando quieras.</p>
 <p>La «nota de acta de Séneca» es esa media redondeada al entero más cercano, entre 1 y 10. En cada ficha verás el cálculo explicado.</p>
 <p><strong>Ojo con lo que no tiene nota:</strong> una actividad sin calificar no cuenta en la media, ni siquiera como 0, y un criterio sin evaluar no entra en ella. La ficha del alumno avisa de sus actividades sin nota y criterios sin evaluar, y la vista general del grupo tiene la columna «Sin nota». Corrígelas o márcalas como no entregadas en Corrección.</p></div></details>
                         <details class="ay-item" id="ay-q-7-2" data-kw="actividad alumna alumnado alumno backup boletin calificacion calificaciones copia discente estudiante estudiantes evaluacion ficha informe nota notas plantilla puntuacion reporte respaldo rubrica seguridad tarea trabajo"><summary>¿Cómo genero el informe para tutorías o familias?</summary><div class="ay-resp"><ol>
@@ -1624,7 +1625,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                             <div class="ay-item ay-term" data-kw="item fila aspecto evaluacion plantilla rubrica"><dt>Ítem</dt><dd>Cada fila de una rúbrica: un aspecto concreto a valorar, como «Calidad del código» o «Presentación».</dd></div>
                             <div class="ay-item ay-term" data-kw="nivel desempeno puntos "><dt>Nivel de desempeño</dt><dd>Cada casilla de un ítem, con sus puntos: por ejemplo 0 (no lo logra) a 3 (lo logra del todo).</dd></div>
                             <div class="ay-item ay-term" data-kw="evidencia nota apoyo calificacion calificaciones criterio criterios evaluacion nota notas plantilla puntuacion rubrica"><dt>Evidencia</dt><dd>Cada nota concreta que apoya un criterio: un ítem de rúbrica o un ejercicio de examen vinculado a él.</dd></div>
-                            <div class="ay-item ay-term" data-kw="media lomloe nota global calificacion calificaciones nota notas puntuacion"><dt>Media LOMLOE</dt><dd>La nota global de 0 a 10 que sale de promediar las competencias evaluadas.</dd></div>
+                            <div class="ay-item ay-term" data-kw="media lomloe nota global calificacion calificaciones nota notas puntuacion"><dt>Media LOMLOE</dt><dd>La nota global de 0 a 10 que sale de promediar las competencias evaluadas (o todos los criterios evaluados, si en la materia eliges el cálculo «por criterios»).</dd></div>
                             <div class="ay-item ay-term" data-kw="acta seneca redondeo nota entera calificacion calificaciones nota notas puntuacion"><dt>Nota de acta (Séneca)</dt><dd>La media LOMLOE redondeada a un número entero del 1 al 10, para pasarla al acta o a Séneca.</dd></div>
                             <div class="ay-item ay-term" data-kw="pseudonimo codigo alu privacidad alumna alumnado alumno discente estudiante estudiantes"><dt>Pseudónimo</dt><dd>Código tipo <code>ALU-1002</code> que EduEval da a cada alumno para identificarlo en pantalla sin mostrar su nombre completo.</dd></div>
                             <div class="ay-item ay-term" data-kw="contrasena maestra clave clave contrasena password"><dt>Contraseña maestra</dt><dd>La contraseña que creas la primera vez. Protege todos tus datos y no se puede recuperar si se olvida.</dd></div>
@@ -1751,6 +1752,15 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                 <div>
                     <label for="mat-curso" class="block text-xs font-semibold text-slate-600 mb-1">Curso / Nivel *</label>
                     <input type="text" id="mat-curso" placeholder="Ej: 1º Bachillerato" class="w-full border border-slate-300 rounded-lg p-2 text-sm">
+                </div>
+                <div>
+                    <label for="mat-calculo-final" class="block text-xs font-semibold text-slate-600 mb-1">Cálculo de la nota final (media LOMLOE)</label>
+                    <select id="mat-calculo-final" data-onchange="previsualizarCalculoNotaFinal()" class="w-full border border-slate-300 rounded-lg p-2 text-sm">
+                        <option value="competencias">Por competencias: cada competencia evaluada pesa lo mismo</option>
+                        <option value="criterios">Por criterios: cada criterio evaluado pesa lo mismo</option>
+                    </select>
+                    <p class="text-[11px] text-slate-500 mt-1">«Por competencias» es el cálculo de siempre: una competencia con un solo criterio pesa igual que otra con cinco. «Por criterios» hace la media de todos los criterios evaluados; los pesos de los criterios se siguen respetando dentro de su competencia. Puedes cambiarlo cuando quieras: las notas guardadas no se tocan.</p>
+                    <div id="mat-calculo-final-previa" class="hidden mt-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-[11px] text-slate-700 space-y-1"></div>
                 </div>
             </div>
             <div class="flex justify-end space-x-2 pt-3 border-t">
@@ -1994,7 +2004,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.47 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.48 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -6173,7 +6183,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.47', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.48', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -6853,6 +6863,9 @@ SOFTWARE.</pre></details>
                             ? 'font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200'
                             : 'font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-200';
                         badgePesos.innerText = `Pesos por competencia: ${resumenPesos.map(grupo => grupo.pesos.length ? `${grupo.nombre}: ${grupo.suma}%` : `${grupo.nombre}: reparto igual`).join(' · ')}. Se normaliza dentro de cada competencia.`;
+                    }
+                    if (modoCalculoNotaFinal(filtroMat) === 'criterios') {
+                        badgePesos.innerText = badgePesos.innerText.replace('; competencias equitativas', '') + ' · Nota final «por criterios»: cada criterio evaluado pesa lo mismo (se cambia en Editar Materia).';
                     }
                 } else {
                     bannerPesos.classList.add('hidden');
@@ -9568,7 +9581,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             return resultado;
         }
 
-        function calcularDesgloseCompetenciasLOMLOE(criteriosMateria, notasCriterios) {
+        function calcularDesgloseCompetenciasLOMLOE(criteriosMateria, notasCriterios, modoForzado) {
+            const modo = modoForzado === 'criterios' || modoForzado === 'competencias' ? modoForzado : modoCalculoNotaFinal((criteriosMateria || [])[0]?.materiaId);
             const grupos = new Map();
             (criteriosMateria || []).forEach(c => {
                 const info = notasCriterios?.[c.id];
@@ -9591,10 +9605,23 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     : usados.reduce((acc, item) => acc + valorExactoCriterio(item.info), 0) / usados.length;
                 return { nombre: grupo.nombre, media: redondear2(media), mediaExacta: media, criterios: grupo.criterios, criteriosUsados: usados.map(item => item.criterio.id), ponderada: conPeso.length > 0, sumaPesos };
             });
+            if (modo === 'criterios') {
+                // v2.43: cada criterio usado pesa lo mismo; dentro de una competencia con pesos, se reparten según esos pesos
+                // (la competencia aporta tantas partes como criterios usados). Así una competencia con cinco criterios pesa cinco veces más que una con uno.
+                let suma = 0, total = 0, nCriterios = 0;
+                competencias.forEach(comp => {
+                    const usados = comp.criterios.filter(item => comp.criteriosUsados.includes(item.criterio.id));
+                    usados.forEach(item => {
+                        const w = comp.ponderada && comp.sumaPesos > 0 ? parseFloat(item.criterio.peso) / comp.sumaPesos * usados.length : 1;
+                        suma += w * valorExactoCriterio(item.info); total += w; nCriterios++;
+                    });
+                });
+                return { competencias, mediaFinal: total > 0 ? redondear2(suma / total) : null, modo, nCriterios };
+            }
             const mediaFinal = competencias.length > 0
                 ? redondear2((competencias.reduce((acc, competencia) => acc + (typeof competencia.mediaExacta === 'number' ? competencia.mediaExacta : competencia.media), 0) / competencias.length))
                 : null;
-            return { competencias, mediaFinal };
+            return { competencias, mediaFinal, modo };
         }
 
         function calcularMediaPonderadaLOMLOE(criteriosMateria, notasCriterios) {
@@ -9995,6 +10022,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             document.getElementById('mat-id-edit').value = '';
             document.getElementById('mat-nombre').value = '';
             document.getElementById('mat-curso').value = '';
+            document.getElementById('mat-calculo-final').value = 'competencias';
+            previsualizarCalculoNotaFinal();
             document.getElementById('modal-materia').classList.remove('hidden');
         }
 
@@ -10009,6 +10038,45 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             document.getElementById('mat-id-edit').value = mat.id;
             document.getElementById('mat-nombre').value = mat.nombre || '';
             document.getElementById('mat-curso').value = mat.curso || '';
+            document.getElementById('mat-calculo-final').value = modoCalculoNotaFinal(mat.id);
+            previsualizarCalculoNotaFinal();
+        }
+
+        // ===== EduEval 2.43: cálculo de la nota final por competencias (de siempre) o por criterios =====
+        // materia.calculoNotaFinal: 'criterios' o ausente (= por competencias). No cambia ninguna nota guardada: solo cómo se promedia.
+        function modoCalculoNotaFinal(materiaId) {
+            const m = (appState.materias || []).find(x => String(x.id) === String(materiaId));
+            return m && m.calculoNotaFinal === 'criterios' ? 'criterios' : 'competencias';
+        }
+        function previsualizarCalculoNotaFinal() {
+            const caja = document.getElementById('mat-calculo-final-previa');
+            if (!caja) return;
+            const matId = document.getElementById('mat-id-edit')?.value;
+            const elegido = document.getElementById('mat-calculo-final')?.value === 'criterios' ? 'criterios' : 'competencias';
+            const actual = matId ? modoCalculoNotaFinal(matId) : 'competencias';
+            if (!matId || elegido === actual) { caja.classList.add('hidden'); caja.innerHTML = ''; return; }
+            const criteriosMat = (appState.criterios || []).filter(c => String(c.materiaId) === String(matId) && c.estado !== 'inactivo');
+            const alumnos = (appState.alumnos || []).filter(a => String(a.materiaId) === String(matId));
+            const fmt = n => n.toFixed(2).replace('.', ',');
+            let conNota = 0, suben = 0, bajan = 0, aSuspenso = 0, aAprobado = 0, sumaAntes = 0, sumaDespues = 0, mayorBajada = 0;
+            alumnos.forEach(al => {
+                const notas = calcularNotasCriteriosAlumno(al.id, matId, '', al.grupo || '');
+                const antes = calcularDesgloseCompetenciasLOMLOE(criteriosMat, notas, actual).mediaFinal;
+                const despues = calcularDesgloseCompetenciasLOMLOE(criteriosMat, notas, elegido).mediaFinal;
+                if (antes === null || despues === null) return;
+                conNota++; sumaAntes += antes; sumaDespues += despues;
+                if (despues > antes + 0.004) suben++;
+                if (despues < antes - 0.004) { bajan++; mayorBajada = Math.max(mayorBajada, antes - despues); }
+                if (antes >= 5 && despues < 5) aSuspenso++;
+                if (antes < 5 && despues >= 5) aAprobado++;
+            });
+            caja.classList.remove('hidden');
+            caja.innerHTML = conNota === 0
+                ? '<p>Esta materia todavía no tiene alumnado con notas por criterios: no cambia ninguna media.</p>'
+                : `<p class="font-semibold text-slate-800">Si guardas este cambio, en la nota del curso completo (${conNota} ${conNota === 1 ? 'alumno/a' : 'alumnos'} con notas):</p>
+                   <p>Media del grupo: ${fmt(sumaAntes / conNota)} → <strong>${fmt(sumaDespues / conNota)}</strong>. Suben ${suben} · bajan ${bajan}${bajan ? ` (la mayor bajada, ${fmt(mayorBajada)} puntos)` : ''} · sin cambios ${conNota - suben - bajan}.</p>
+                   <p class="${aSuspenso || aAprobado ? 'font-semibold text-amber-800' : ''}">Pasan de aprobado a suspenso: ${aSuspenso} · de suspenso a aprobado: ${aAprobado}.</p>
+                   <p class="text-slate-500">Puedes volver al cálculo anterior cuando quieras: no se borra ni se cambia ninguna nota guardada.</p>`;
         }
 
         async function eliminarMateriaSeleccionada() {
@@ -10036,14 +10104,18 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const curso = document.getElementById('mat-curso').value.trim();
             if (!nombre || !curso) return showToast("Completa el nombre y el curso de la materia", "error");
 
+            const porCriterios = document.getElementById('mat-calculo-final')?.value === 'criterios';
             if (editId) {
                 const idx = appState.materias.findIndex(m => String(m.id) === String(editId));
                 if (idx !== -1) {
                     appState.materias[idx] = { ...appState.materias[idx], nombre, curso };
+                    if (porCriterios) appState.materias[idx].calculoNotaFinal = 'criterios';
+                    else delete appState.materias[idx].calculoNotaFinal;
                 }
                 showToast("Materia actualizada", "success");
             } else {
                 const nueva = { id: generarIdUnico('mat'), nombre, curso };
+                if (porCriterios) nueva.calculoNotaFinal = 'criterios';
                 appState.materias.push(nueva);
                 showToast("Materia añadida", "success");
             }
@@ -11754,7 +11826,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 const desgloseCompetencias = calcularDesgloseCompetenciasLOMLOE(criteriosMat, notasCrit);
                 const mediaFinal = desgloseCompetencias.mediaFinal;
                 const desgloseCompetenciasHtml = desgloseCompetencias.competencias.length > 0
-                    ? `<div class="border rounded-xl overflow-hidden"><table class="w-full text-left text-xs"><thead class="bg-slate-100 border-b text-slate-600 font-semibold"><tr><th class="p-2.5">Competencia específica</th><th class="p-2.5">Criterios y evidencias</th><th class="p-2.5 text-right">Media competencia</th></tr></thead><tbody class="divide-y">${desgloseCompetencias.competencias.map(comp => `<tr><td class="p-2.5 align-top font-semibold text-slate-800">${escaparHtmlSeguro(comp.nombre)}<div class="text-[10px] font-normal text-slate-500 mt-1">${comp.ponderada ? `Solo criterios con peso positivo · suma ${comp.sumaPesos}%` : 'Criterios con el mismo peso'}</div></td><td class="p-2.5"><div class="space-y-2">${comp.criterios.map(({ criterio, info }) => `<div class="border-l-2 border-slate-200 pl-2"><div class="flex flex-wrap justify-between gap-x-3"><span><strong class="font-mono">${escaparHtmlSeguro(criterio.codigo)}</strong> · ${info.media.toFixed(2)}/10 · peso ${comp.ponderada ? (parseFloat(criterio.peso) > 0 ? criterio.peso + '%' : 'sin peso; no pondera') : 'igual'}</span><span class="text-slate-500">${info.evidencias} evid.</span></div>${info.detalleEvidencias?.length ? `<div class="text-[10px] text-slate-500">${info.detalleEvidencias.map(ev => `${escaparHtmlSeguro(ev.actividad)} / ${escaparHtmlSeguro(ev.item)}: ${ev.puntuacion}/${ev.maximo} puntos → ${ev.nota.toFixed(2)}/10${typeof ev.peso === 'number' ? ` (peso ${escaparHtmlSeguro(String(redondear2(ev.peso)).replace('.', ','))})` : ''}${ev.recuperacion ? ' (recuperación)' : ''}${ev.trimestre ? ` · ${ev.trimestre}ª Ev` : ''}${ev.grupo ? ` · Grupo ${escaparHtmlSeguro(ev.grupo)}` : ''}`).join(' · ')}</div>` : ''}${info.mediaOrdinaria !== null || info.mejorRecuperacion !== null ? `<div class="text-[10px] ${info.recuperacionAplicada ? 'text-emerald-700' : 'text-slate-500'}">Ordinaria: ${info.mediaOrdinaria !== null ? info.mediaOrdinaria.toFixed(2) : 'sin evidencias'} · Mejor recuperación: ${info.mejorRecuperacion !== null ? info.mejorRecuperacion.toFixed(2) : 'sin evidencia'} · ${info.recuperacionAplicada ? 'se aplica la recuperación' : 'se mantiene la nota ordinaria'}</div>` : ''}</div>`).join('')}</div></td><td class="p-2.5 text-right align-top font-extrabold">${comp.media.toFixed(2)}</td></tr>`).join('')}</tbody><tfoot class="bg-brand-50 border-t"><tr><td colspan="2" class="p-2.5 font-semibold">Media final: promedio simple de ${desgloseCompetencias.competencias.length} competencia(s) evaluada(s)</td><td class="p-2.5 text-right font-extrabold text-brand-700">${desgloseCompetencias.mediaFinal.toFixed(2)} / 10</td></tr></tfoot></table></div>`
+                    ? `<div class="border rounded-xl overflow-hidden"><table class="w-full text-left text-xs"><thead class="bg-slate-100 border-b text-slate-600 font-semibold"><tr><th class="p-2.5">Competencia específica</th><th class="p-2.5">Criterios y evidencias</th><th class="p-2.5 text-right">Media competencia</th></tr></thead><tbody class="divide-y">${desgloseCompetencias.competencias.map(comp => `<tr><td class="p-2.5 align-top font-semibold text-slate-800">${escaparHtmlSeguro(comp.nombre)}<div class="text-[10px] font-normal text-slate-500 mt-1">${comp.ponderada ? `Solo criterios con peso positivo · suma ${comp.sumaPesos}%` : 'Criterios con el mismo peso'}</div></td><td class="p-2.5"><div class="space-y-2">${comp.criterios.map(({ criterio, info }) => `<div class="border-l-2 border-slate-200 pl-2"><div class="flex flex-wrap justify-between gap-x-3"><span><strong class="font-mono">${escaparHtmlSeguro(criterio.codigo)}</strong> · ${info.media.toFixed(2)}/10 · peso ${comp.ponderada ? (parseFloat(criterio.peso) > 0 ? criterio.peso + '%' : 'sin peso; no pondera') : 'igual'}</span><span class="text-slate-500">${info.evidencias} evid.</span></div>${info.detalleEvidencias?.length ? `<div class="text-[10px] text-slate-500">${info.detalleEvidencias.map(ev => `${escaparHtmlSeguro(ev.actividad)} / ${escaparHtmlSeguro(ev.item)}: ${ev.puntuacion}/${ev.maximo} puntos → ${ev.nota.toFixed(2)}/10${typeof ev.peso === 'number' ? ` (peso ${escaparHtmlSeguro(String(redondear2(ev.peso)).replace('.', ','))})` : ''}${ev.recuperacion ? ' (recuperación)' : ''}${ev.trimestre ? ` · ${ev.trimestre}ª Ev` : ''}${ev.grupo ? ` · Grupo ${escaparHtmlSeguro(ev.grupo)}` : ''}`).join(' · ')}</div>` : ''}${info.mediaOrdinaria !== null || info.mejorRecuperacion !== null ? `<div class="text-[10px] ${info.recuperacionAplicada ? 'text-emerald-700' : 'text-slate-500'}">Ordinaria: ${info.mediaOrdinaria !== null ? info.mediaOrdinaria.toFixed(2) : 'sin evidencias'} · Mejor recuperación: ${info.mejorRecuperacion !== null ? info.mejorRecuperacion.toFixed(2) : 'sin evidencia'} · ${info.recuperacionAplicada ? 'se aplica la recuperación' : 'se mantiene la nota ordinaria'}</div>` : ''}</div>`).join('')}</div></td><td class="p-2.5 text-right align-top font-extrabold">${comp.media.toFixed(2)}</td></tr>`).join('')}</tbody><tfoot class="bg-brand-50 border-t"><tr><td colspan="2" class="p-2.5 font-semibold">${desgloseCompetencias.modo === 'criterios' ? `Media final: media de ${desgloseCompetencias.nCriterios} criterio(s) evaluado(s), cada uno con el mismo peso (cálculo «por criterios» de esta materia)` : `Media final: promedio simple de ${desgloseCompetencias.competencias.length} competencia(s) evaluada(s)`}</td><td class="p-2.5 text-right font-extrabold text-brand-700">${desgloseCompetencias.mediaFinal.toFixed(2)} / 10</td></tr></tfoot></table></div>`
                     : `<p class="text-xs text-slate-500 py-3">No hay competencias con criterios evaluados en este periodo.</p>`;
                 const notaActa = mediaFinal !== null ? Math.max(1, Math.min(10, Math.round(mediaFinal))) : null;
 
@@ -11822,10 +11894,10 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                                 <span class="block text-[10px] uppercase font-semibold opacity-75">Acta Séneca</span>
                                 <span class="text-base font-extrabold">${notaActa !== null ? notaActa : '-'}</span>
                             </div>
-                            <div class="px-4 py-2 rounded-xl bg-brand-600 text-white text-right" title="Promedio de las competencias específicas evaluadas. Dentro de cada competencia, si hay criterios con peso positivo, solo se ponderan esos; si no, los criterios se promedian por igual. La recuperación solo sustituye la media ordinaria si la mejora.">
+                            <div class="px-4 py-2 rounded-xl bg-brand-600 text-white text-right" title="${desgloseCompetencias.modo === 'criterios' ? 'Media de los criterios evaluados, cada uno con el mismo peso (dentro de una competencia con pesos, se reparten según esos pesos). La recuperación solo sustituye la media ordinaria si la mejora.' : 'Promedio de las competencias específicas evaluadas. Dentro de cada competencia, si hay criterios con peso positivo, solo se ponderan esos; si no, los criterios se promedian por igual. La recuperación solo sustituye la media ordinaria si la mejora.'}">
                                 <span class="block text-[10px] uppercase font-semibold opacity-80">Media LOMLOE</span>
                                 <span class="text-lg font-extrabold">${mediaFinal !== null ? mediaFinal.toFixed(2) : '-'} / 10</span>
-                                <span class="block text-[9px] opacity-80">Promedio por competencias</span>
+                                <span class="block text-[9px] opacity-80">${desgloseCompetencias.modo === 'criterios' ? 'Promedio por criterios' : 'Promedio por competencias'}</span>
                             </div>
                         </div>
                     </div>
@@ -11856,7 +11928,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     ${tablaTrimestresHtml}
 
                     <section class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
-                        <div><h4 class="font-bold text-slate-800 text-sm">Cálculo de la nota por competencias específicas</h4><p class="text-[11px] text-slate-500">Primero se promedian las evidencias de cada criterio (cada ítem de rúbrica y cada ejercicio de examen vinculado al criterio cuenta como una evidencia); la mejor recuperación sustituye la media ordinaria solo si la supera. Dentro de cada competencia se usan los criterios con peso positivo si los hay (los restantes quedan fuera); si ninguno tiene peso, se promedian por igual. Al final se promedian por igual las competencias evaluadas.</p></div>
+                        <div><h4 class="font-bold text-slate-800 text-sm">Cálculo de la nota por competencias específicas</h4><p class="text-[11px] text-slate-500">Primero se promedian las evidencias de cada criterio (cada ítem de rúbrica y cada ejercicio de examen vinculado al criterio cuenta como una evidencia); la mejor recuperación sustituye la media ordinaria solo si la supera. Dentro de cada competencia se usan los criterios con peso positivo si los hay (los restantes quedan fuera); si ninguno tiene peso, se promedian por igual. ${desgloseCompetencias.modo === 'criterios' ? 'En esta materia la nota final se calcula «por criterios»: es la media de todos los criterios evaluados, cada uno con el mismo peso (la media de cada competencia se muestra solo como información).' : 'Al final se promedian por igual las competencias evaluadas.'}</p></div>
                         ${desgloseCompetenciasHtml}
                     </section>
 
@@ -12788,7 +12860,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.47', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.48', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });

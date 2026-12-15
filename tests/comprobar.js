@@ -860,6 +860,59 @@ async function comprobacionesNavegador() {
       'Asignar criterios con IA: la propuesta solo rellena la tabla, descarta códigos inventados y deja como estaba el ítem sin respuesta', JSON.stringify(acIA));
     await pagina.evaluate(async () => { appState = normalizarEstado(window.__acGuardado); delete window.__acGuardado; await saveState(true); closeModals(); updateAllViews(); });
 
+    // ===== Nota final por competencias o por criterios (v2.43). Datos inventados; se restaura el estado al final =====
+    const nf = await pagina.evaluate(async () => {
+      window.__nfGuardado = JSON.parse(JSON.stringify(appState));
+      appState.materias.push({ id: 'nf-m', nombre: 'Materia NF', curso: '4º' });
+      const c = (id, comp, peso) => ({ id, codigo: id.toUpperCase(), materiaId: 'nf-m', competencia: comp, enunciado: 'Criterio ' + id, ...(peso ? { peso } : {}) });
+      appState.criterios.push(c('nf1', 'CE1'), c('nf2', 'CE1'), c('nf3', 'CE2'));
+      const crits = appState.criterios.filter(x => x.materiaId === 'nf-m');
+      const notas = { nf1: { media: 4, mediaExacta: 4 }, nf2: { media: 4, mediaExacta: 4 }, nf3: { media: 9, mediaExacta: 9 } };
+      const o = {};
+      o.porDefecto = calcularDesgloseCompetenciasLOMLOE(crits, notas);
+      o.forzado = calcularDesgloseCompetenciasLOMLOE(crits, notas, 'criterios').mediaFinal;
+      appState.criterios.find(x => x.id === 'nf1').peso = 75; appState.criterios.find(x => x.id === 'nf2').peso = 25;
+      const notasPeso = { nf1: { media: 2, mediaExacta: 2 }, nf2: { media: 6, mediaExacta: 6 }, nf3: { media: 9, mediaExacta: 9 } };
+      o.pesoComp = calcularDesgloseCompetenciasLOMLOE(crits, notasPeso, 'competencias').mediaFinal;
+      o.pesoCrit = calcularDesgloseCompetenciasLOMLOE(crits, notasPeso, 'criterios').mediaFinal;
+      delete appState.criterios.find(x => x.id === 'nf1').peso; delete appState.criterios.find(x => x.id === 'nf2').peso;
+      // Ventana de la materia: vista previa del cambio y guardado
+      appState.alumnos.push({ id: 'nf-a1', nombre: 'Uno', apellidos: 'Prueba', grupo: 'NF', materiaId: 'nf-m' }, { id: 'nf-a2', nombre: 'Dos', apellidos: 'Prueba', grupo: 'NF', materiaId: 'nf-m' });
+      const original = calcularNotasCriteriosAlumno;
+      calcularNotasCriteriosAlumno = (alId) => alId === 'nf-a1' ? notas : { nf1: { media: 6, mediaExacta: 6 }, nf2: { media: 6, mediaExacta: 6 }, nf3: { media: 6, mediaExacta: 6 } };
+      try {
+        populateSelectOptions(); document.getElementById('filtro-materia-criterios').value = 'nf-m'; renderCriterios();
+        editarMateriaSeleccionada();
+        o.selectInicial = document.getElementById('mat-calculo-final').value;
+        o.previaOculta = document.getElementById('mat-calculo-final-previa').classList.contains('hidden');
+        document.getElementById('mat-calculo-final').value = 'criterios';
+        document.getElementById('mat-calculo-final').dispatchEvent(new Event('change', { bubbles: true }));
+        o.previa = document.getElementById('mat-calculo-final-previa').textContent.replace(/\s+/g, ' ');
+        await guardarMateria();
+        o.guardado = appState.materias.find(m => m.id === 'nf-m').calculoNotaFinal;
+        o.persistido = (ultimoEstadoPersistido?.materias || []).find(m => m.id === 'nf-m')?.calculoNotaFinal;
+        o.desglose = calcularDesgloseCompetenciasLOMLOE(crits, notas);
+        renderCriterios();
+        o.banner = document.getElementById('badge-suma-pesos-criterios').innerText;
+        editarMateriaSeleccionada();
+        o.selectGuardado = document.getElementById('mat-calculo-final').value;
+        document.getElementById('mat-calculo-final').value = 'competencias';
+        await guardarMateria();
+        o.vuelta = Object.prototype.hasOwnProperty.call(appState.materias.find(m => m.id === 'nf-m'), 'calculoNotaFinal');
+        o.vueltaMedia = calcularMediaPonderadaLOMLOE(crits, notas);
+      } finally { calcularNotasCriteriosAlumno = original; }
+      return o;
+    });
+    ok(nf.porDefecto.modo === 'competencias' && casi(nf.porDefecto.mediaFinal, 6.5) && casi(nf.forzado, 5.67),
+      'Nota final: por defecto se sigue calculando por competencias (6,5); por criterios da la media de los criterios (5,67)', JSON.stringify(nf.porDefecto.mediaFinal) + ' ' + nf.forzado);
+    ok(casi(nf.pesoComp, 6) && casi(nf.pesoCrit, 5),
+      'Nota final por criterios: respeta los pesos de los criterios dentro de su competencia (75/25 -> 5,0; por competencias 6,0)', `${nf.pesoComp} ${nf.pesoCrit}`);
+    ok(nf.selectInicial === 'competencias' && nf.previaOculta && /2 alumnos/.test(nf.previa) && /6,25 → 5,8[34]/.test(nf.previa) && /bajan 1/.test(nf.previa) && /de aprobado a suspenso: 0/.test(nf.previa),
+      'Nota final: al elegir «por criterios» en Editar Materia se ve antes cuánto cambian las medias', nf.previa);
+    ok(nf.guardado === 'criterios' && nf.persistido === 'criterios' && nf.desglose.modo === 'criterios' && casi(nf.desglose.mediaFinal, 5.67) && /por criterios/.test(nf.banner) && nf.selectGuardado === 'criterios',
+      'Nota final: el cálculo «por criterios» se guarda en la materia y lo usan los informes y la vista de criterios', JSON.stringify({ g: nf.guardado, p: nf.persistido, b: nf.banner }));
+    ok(nf.vuelta === false && casi(nf.vueltaMedia, 6.5), 'Nota final: volver a «por competencias» quita el ajuste y recupera la media anterior', JSON.stringify(nf));
+    await pagina.evaluate(async () => { appState = normalizarEstado(window.__nfGuardado); delete window.__nfGuardado; await saveState(true); closeModals(); updateAllViews(); });
     // ===== Marcar como no entregadas las entregas que faltan (v2.44). Datos inventados; se restaura el estado al final =====
     const neInicio = await pagina.evaluate(async () => {
       window.__neGuardado = JSON.parse(JSON.stringify(appState));
