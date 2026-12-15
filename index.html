@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-0ELUxAUk42rS2qdSF2zdg7r9NVMI1gl4vxBZFTvWAuE='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-u7u8vx5jIttqvJnFj37mjEQQG1+OOEJFogEaOuMH3BA='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.43 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.46 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1494,7 +1494,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li>Al final se promedian por igual las competencias evaluadas. El resultado es la <strong>media LOMLOE</strong> (0–10).</li>
 </ol>
 <p><strong>Otra forma de calcular la nota final:</strong> en <strong>Materias y Criterios → Editar Materia</strong>, en «Cálculo de la nota final», puedes elegir <strong>Por criterios</strong>. Entonces la nota final es la media de todos los criterios evaluados, cada uno con el mismo peso (los pesos de los criterios se respetan dentro de su competencia). Con el cálculo por competencias, una competencia con un solo criterio pesa igual que otra con cinco; con el cálculo por criterios, la de cinco pesa cinco veces más. Al elegirlo verás cuántas notas suben o bajan antes de guardar. No cambia ninguna nota guardada y puedes volver atrás cuando quieras.</p>
-<p>La «nota de acta de Séneca» es esa media redondeada al entero más cercano, entre 1 y 10. En cada ficha verás el cálculo explicado.</p></div></details>
+<p>La «nota de acta de Séneca» es esa media redondeada al entero más cercano, entre 1 y 10. En cada ficha verás el cálculo explicado.</p>
+<p><strong>Ojo con lo que no tiene nota:</strong> una actividad sin calificar no cuenta en la media, ni siquiera como 0, y un criterio sin evaluar no entra en ella. La ficha del alumno avisa de sus actividades sin nota y criterios sin evaluar, y la vista general del grupo tiene la columna «Sin nota». Corrígelas o márcalas como no entregadas en Corrección.</p></div></details>
                         <details class="ay-item" id="ay-q-7-2" data-kw="actividad alumna alumnado alumno backup boletin calificacion calificaciones copia discente estudiante estudiantes evaluacion ficha informe nota notas plantilla puntuacion reporte respaldo rubrica seguridad tarea trabajo"><summary>¿Cómo genero el informe para tutorías o familias?</summary><div class="ay-resp"><ol>
 <li>En <strong>Informes LOMLOE → Ficha Alumno</strong>, elige al alumno y pulsa <strong>Informe Tutorías</strong>.</li>
 <li>Elige la evaluación (o el curso completo), el <strong>comportamiento y actitud</strong> en clase y escribe tus <strong>observaciones</strong>.</li>
@@ -1998,7 +1999,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.43 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.46 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -6096,7 +6097,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.43', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.46', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -9161,6 +9162,27 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             return evaluacionTieneNota(evaluacion) ? ` · ${Number(evaluacion.notaFinal).toFixed(2)}${sufijo}` : '';
         }
 
+        // ===== EduEval 2.45: avisos de actividades sin nota y criterios sin evaluar en los informes =====
+        // Una actividad sin nota no cuenta en la media (ni como 0) y un criterio sin evaluar no entra en ella: se avisa para que no pase desapercibido.
+        function actividadesSinNotaAlumno(alumno, actividades) {
+            return (actividades || []).filter(act => {
+                const evaluable = act?.tipo === 'examen' ? Array.isArray(act.ejercicios) && act.ejercicios.length > 0 : Array.isArray(act?.rubrica) && act.rubrica.length > 0;
+                if (!evaluable || (act.grupo && String(act.grupo) !== String(alumno?.grupo || ''))) return false;
+                const ev = (appState.evaluaciones || []).find(e => String(e.actividadId) === String(act.id) && String(e.alumnoId) === String(alumno?.id));
+                return !evaluacionTieneNota(ev);
+            });
+        }
+        function avisoSinNotaFichaHtml(alumno, actividades, criteriosMat, notasCrit) {
+            const sinNota = actividadesSinNotaAlumno(alumno, actividades);
+            const sinEvaluar = (criteriosMat || []).filter(c => typeof notasCrit?.[c.id]?.media !== 'number');
+            if (!sinNota.length && !sinEvaluar.length) return '';
+            const lista = (arr, max) => escaparHtmlSeguro(arr.slice(0, max).join(' · ')) + (arr.length > max ? ` y ${arr.length - max} más` : '');
+            return `<div id="aviso-sin-nota-ficha" class="no-print p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 text-xs space-y-1">
+                ${sinNota.length ? `<p data-sin-nota="${sinNota.length}"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i><strong>${sinNota.length} ${sinNota.length === 1 ? 'actividad sin nota' : 'actividades sin nota'}:</strong> ${lista(sinNota.map(a => a.titulo || 'Actividad'), 8)}. No cuentan en su media, ni siquiera como 0: corrígelas o márcalas como no entregadas en Corrección.</p>` : ''}
+                ${sinEvaluar.length ? `<p data-sin-evaluar="${sinEvaluar.length}"><strong>${sinEvaluar.length} ${sinEvaluar.length === 1 ? 'criterio sin evaluar' : 'criterios sin evaluar'}:</strong> ${lista(sinEvaluar.map(c => c.codigo || 'Criterio'), 12)}. No entran en la media.</p>` : ''}
+            </div>`;
+        }
+
         function obtenerEstadoEvaluacion(evaluacion, rubrica = null) {
             if (!evaluacion) return 'no_evaluada';
             if (evaluacion.estadoEvaluacion === 'no_entregada') return 'no_entregada';
@@ -11814,6 +11836,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                         </div>
                     </div>
                     <p class="text-[11px] text-slate-500 bg-white border border-slate-200 rounded-lg px-3 py-2">Estados de actividades: completas ${estadosActividadesAlumno.completa} · parciales ${estadosActividadesAlumno.parcial} · no entregadas ${estadosActividadesAlumno.no_entregada} · sin evaluar ${estadosActividadesAlumno.no_evaluada} · guardadas sin calificar ${estadosActividadesAlumno.sin_calificar}.</p>
+                    ${avisoSinNotaFichaHtml(alumno, actividadesInformeAlumno, criteriosMat, notasCrit)}
 
                     ${tablaTrimestresHtml}
 
@@ -12138,8 +12161,9 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     const notasCrit = calcularNotasCriteriosAlumno(al.id, matId, trimestre, al.grupo || '');
                     const media = calcularMediaPonderadaLOMLOE(criteriosMat, notasCrit);
                     const acta = media !== null ? Math.max(1, Math.min(10, Math.round(media))) : null;
-                    return { al, notasCrit, media, acta };
+                    return { al, notasCrit, media, acta, sinNota: actividadesSinNotaAlumno(al, actividadesMat).length };
                 });
+                const conSinNota = filasGrupo.filter(f => f.sinNota > 0);
 
                 const evaluadosGrupo = filasGrupo.filter(f => f.media !== null);
                 const aprobadosGrupo = evaluadosGrupo.filter(f => f.media >= 5).length;
@@ -12264,6 +12288,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                             <i class="fa-solid fa-file-csv mr-1.5"></i> CSV Séneca (Criterios)
                         </button>
                     </div>
+                    ${conSinNota.length ? `<div id="aviso-sin-nota-grupo" class="no-print p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 text-xs"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i><strong>${conSinNota.length} ${conSinNota.length === 1 ? 'alumno/a tiene' : 'alumnos tienen'} actividades sin nota</strong> (${conSinNota.reduce((a, f) => a + f.sinNota, 0)} en total, columna «Sin nota»). Una actividad sin nota no cuenta en la media, ni siquiera como 0. Corrígelas o márcalas como no entregadas en Corrección.</div>` : ''}
                     <div class="overflow-x-auto border rounded-xl">
                         <table class="w-full text-left text-xs">
                             <thead class="bg-slate-100 border-b text-slate-600 font-semibold">
@@ -12271,20 +12296,22 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                                     <th class="p-2.5">Apellidos, Nombre</th>
                                     <th class="p-2.5">Grupo</th>
                                     ${criteriosMat.map(c => `<th class="p-2.5 text-center font-mono">${escaparHtmlSeguro(c.codigo)}</th>`).join('')}
+                                    <th class="p-2.5 text-center" title="Actividades de esta selección que el alumno no tiene calificadas: no cuentan en su media">Sin nota</th>
                                     <th class="p-2.5 text-right bg-slate-200/70">Media LOMLOE</th>
                                     <th class="p-2.5 text-center bg-slate-200/70">Acta (1-10)</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y">
                                 ${filasGrupo.length === 0
-                                    ? `<tr><td colspan="${criteriosMat.length + 4}" class="p-4 text-center text-slate-400">No hay alumnado en esta selección.</td></tr>`
-                                    : filasGrupo.map(({ al, notasCrit, media, acta }) => `<tr>
+                                    ? `<tr><td colspan="${criteriosMat.length + 5}" class="p-4 text-center text-slate-400">No hay alumnado en esta selección.</td></tr>`
+                                    : filasGrupo.map(({ al, notasCrit, media, acta, sinNota }) => `<tr>
                                         <td class="p-2.5 font-semibold whitespace-nowrap">${escaparHtmlSeguro(al.apellidos)}, ${escaparHtmlSeguro(al.nombre)}</td>
                                         <td class="p-2.5 whitespace-nowrap">${escaparHtmlSeguro(al.grupo || '-')}</td>
                                         ${criteriosMat.map(c => {
                                             const m = notasCrit[c.id]?.media;
                                             return `<td class="p-2.5 text-center font-mono ${typeof m === 'number' ? (m >= 5 ? 'text-emerald-700' : 'text-rose-600') : 'text-slate-300'}">${typeof m === 'number' ? m.toFixed(2) : '-'}</td>`;
                                         }).join('')}
+                                        <td class="p-2.5 text-center font-bold ${sinNota ? 'text-amber-700 bg-amber-50' : 'text-slate-300'}" data-sin-nota="${sinNota}">${sinNota || '-'}</td>
                                         <td class="p-2.5 text-right font-extrabold bg-slate-50">${media !== null ? media.toFixed(2) : '-'}</td>
                                         <td class="p-2.5 text-center font-extrabold bg-slate-50">${acta !== null ? acta : '-'}</td>
                                     </tr>`).join('')}
@@ -12746,7 +12773,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.43', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.46', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
