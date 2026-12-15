@@ -991,6 +991,44 @@ async function comprobacionesNavegador() {
       'Avisos sin nota: la vista de grupo tiene la columna «Sin nota» y un aviso con el recuento', JSON.stringify(sn));
     await pagina.evaluate(async () => { appState = normalizarEstado(window.__snGuardado); delete window.__snGuardado; await saveState(true); const c = document.getElementById('informe-container'); ['data-selected-mat', 'data-selected-grp', 'data-selected-alu'].forEach(a => c.removeAttribute(a)); currentReportTab = 'alumno'; updateAllViews(); });
 
+    // ===== Las tres medias en los informes (v2.49). Datos inventados; se restaura el estado al final =====
+    const tm = await pagina.evaluate(() => {
+      window.__tmGuardado = JSON.parse(JSON.stringify(appState));
+      appState.materias.push({ id: 'tm-m', nombre: 'Materia TM', curso: '4º' });
+      appState.criterios.push({ id: 'tmA', codigo: 'TM.A', materiaId: 'tm-m', competencia: 'CE1', enunciado: 'A' }, { id: 'tmB', codigo: 'TM.B', materiaId: 'tm-m', competencia: 'CE1', enunciado: 'B' },
+        { id: 'tmC', codigo: 'TM.C', materiaId: 'tm-m', competencia: 'CE2', enunciado: 'C' });
+      const rub = cid => [{ id: 'tm-i', nombre: 'Ítem', peso: 100, criteriosOficialesIds: [cid], niveles: [{ puntos: 0, desc: 'Mal' }, { puntos: 10, desc: 'Bien' }] }];
+      const act = (id, cid, extra = {}) => ({ id, materiaId: 'tm-m', titulo: 'Tarea ' + id, tipo: 'actividad', trimestre: '1', rubrica: rub(cid), ...extra });
+      appState.actividades.push(act('TM1', 'tmA'), act('TM2', 'tmB'), act('TM3', 'tmC'), act('TM5', 'tmA'), act('TM4', 'tmA', { esRecuperacion: true }));
+      appState.alumnos.push({ id: 'tm-a1', nombre: 'Uno', apellidos: 'TM', grupo: 'TMG', materiaId: 'tm-m' }, { id: 'tm-a2', nombre: 'Dos', apellidos: 'TM', grupo: 'TMG', materiaId: 'tm-m' });
+      const ev = (id, a, nota, estado = 'completa') => ({ id, actividadId: a, alumnoId: 'tm-a1', materiaId: 'tm-m', puntuaciones: { 'tm-i': nota }, notaFinal: nota, estadoEvaluacion: estado });
+      // A = media(10, 4) = 7; B = 10; C = 0 (no entregada); la recuperación (2) no mejora A ni cuenta en la media de actividades.
+      appState.evaluaciones.push(ev('tm-e1', 'TM1', 10), ev('tm-e2', 'TM2', 10), ev('tm-e3', 'TM3', 0, 'no_entregada'), ev('tm-e5', 'TM5', 4), ev('tm-e4', 'TM4', 2));
+      const cont = document.getElementById('informe-container');
+      cont.setAttribute('data-selected-mat', 'tm-m'); cont.setAttribute('data-selected-grp', ''); cont.setAttribute('data-selected-alu', 'tm-a1');
+      const trim = document.getElementById('filtro-informe-trimestre'); if (trim) trim.value = '';
+      const leerFicha = () => Object.fromEntries([...document.querySelectorAll('#tres-medias-ficha [data-media]')].map(d => [d.dataset.media, d.querySelector('strong').textContent.trim() + (/cuenta para el acta/.test(d.textContent) ? '*' : '')]));
+      const leerGrupo = () => [...cont.querySelectorAll('tbody tr')].map(tr => [...tr.querySelectorAll('td[data-media]')].map(td => td.textContent.trim()).concat(tr.lastElementChild.textContent.trim()));
+      const marcada = () => cont.querySelector('thead th[data-media] .fa-check')?.closest('th')?.dataset.media;
+      switchReportTab('alumno');
+      const o = { ficha: leerFicha() };
+      switchReportTab('grupo');
+      o.cabeceras = [...cont.querySelectorAll('thead th[data-media]')].map(th => th.textContent.trim());
+      o.grupo = leerGrupo(); o.marcada = marcada();
+      appState.materias.find(m => m.id === 'tm-m').calculoNotaFinal = 'criterios';
+      renderInformeView();
+      o.grupoCrit = leerGrupo(); o.marcadaCrit = marcada();
+      switchReportTab('alumno'); o.fichaCrit = leerFicha();
+      return o;
+    });
+    ok(JSON.stringify(tm.ficha) === '{"criterios":"5.67","competencias":"4.25*","actividades":"6.00"}',
+      'Tres medias: la ficha muestra la media por criterios, por competencias (la que cuenta) y por actividades', JSON.stringify(tm.ficha));
+    ok(tm.cabeceras.length === 3 && tm.marcada === 'competencias' && JSON.stringify(tm.grupo) === '[["-","-","-","-"],["5.67","4.25","6.00","4"]]',
+      'Tres medias: la sábana del grupo tiene las tres columnas y el acta sale de la que cuenta', JSON.stringify(tm));
+    ok(tm.marcadaCrit === 'criterios' && JSON.stringify(tm.grupoCrit[1]) === '["5.67","4.25","6.00","6"]' && tm.fichaCrit.criterios === '5.67*',
+      'Tres medias: con la materia «por criterios» se resalta esa media y el acta pasa a salir de ella', JSON.stringify(tm));
+    await pagina.evaluate(async () => { appState = normalizarEstado(window.__tmGuardado); delete window.__tmGuardado; await saveState(true); const c = document.getElementById('informe-container'); ['data-selected-mat', 'data-selected-grp', 'data-selected-alu'].forEach(a => c.removeAttribute(a)); currentReportTab = 'alumno'; updateAllViews(); });
+
     // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
     const vt = await pagina.evaluate(async () => {
       const o = {};
