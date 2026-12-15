@@ -860,6 +860,43 @@ async function comprobacionesNavegador() {
       'Asignar criterios con IA: la propuesta solo rellena la tabla, descarta códigos inventados y deja como estaba el ítem sin respuesta', JSON.stringify(acIA));
     await pagina.evaluate(async () => { appState = normalizarEstado(window.__acGuardado); delete window.__acGuardado; await saveState(true); closeModals(); updateAllViews(); });
 
+    // ===== Avisos de actividades sin nota y criterios sin evaluar en los informes (v2.45). Datos inventados; se restaura al final =====
+    const sn = await pagina.evaluate(() => {
+      window.__snGuardado = JSON.parse(JSON.stringify(appState));
+      appState.materias.push({ id: 'sn-m', nombre: 'Materia SN', curso: '4º' });
+      appState.criterios.push({ id: 'snA', codigo: 'SN.A', materiaId: 'sn-m', competencia: 'CE1', enunciado: 'A' }, { id: 'snB', codigo: 'SN.B', materiaId: 'sn-m', competencia: 'CE1', enunciado: 'B' },
+        { id: 'snC', codigo: 'SN.C', materiaId: 'sn-m', competencia: 'CE2', enunciado: 'C' });
+      const rub = cid => [{ id: 'sn-i', nombre: 'Ítem', peso: 100, criteriosOficialesIds: [cid], niveles: [{ puntos: 0, desc: 'Mal' }, { puntos: 10, desc: 'Bien' }] }];
+      appState.actividades.push({ id: 'SN1', materiaId: 'sn-m', titulo: 'Primera SN', tipo: 'actividad', trimestre: '1', rubrica: rub('snA') },
+        { id: 'SN2', materiaId: 'sn-m', titulo: 'Segunda SN', tipo: 'actividad', trimestre: '1', rubrica: rub('snB') },
+        { id: 'SN3', materiaId: 'sn-m', titulo: 'De otro grupo', tipo: 'actividad', trimestre: '1', grupo: 'OTRO', rubrica: rub('snA') },
+        { id: 'SN4', materiaId: 'sn-m', titulo: 'Sin rúbrica', tipo: 'actividad', trimestre: '1', rubrica: [] });
+      appState.alumnos.push({ id: 'sn-a1', nombre: 'Uno', apellidos: 'SN', grupo: 'SNG', materiaId: 'sn-m' }, { id: 'sn-a2', nombre: 'Dos', apellidos: 'SN', grupo: 'SNG', materiaId: 'sn-m' });
+      const ev = (id, act, alu, nota) => ({ id, actividadId: act, alumnoId: alu, materiaId: 'sn-m', puntuaciones: { 'sn-i': nota }, notaFinal: nota, estadoEvaluacion: 'completa' });
+      appState.evaluaciones.push(ev('sn-e1', 'SN1', 'sn-a1', 8), ev('sn-e2', 'SN1', 'sn-a2', 7), ev('sn-e3', 'SN2', 'sn-a2', 6));
+      const cont = document.getElementById('informe-container');
+      cont.setAttribute('data-selected-mat', 'sn-m'); cont.setAttribute('data-selected-grp', ''); cont.setAttribute('data-selected-alu', 'sn-a1');
+      const trim = document.getElementById('filtro-informe-trimestre'); if (trim) trim.value = '';
+      switchReportTab('alumno');
+      const aviso = document.getElementById('aviso-sin-nota-ficha');
+      const o = { ficha: aviso ? aviso.textContent.replace(/\s+/g, ' ') : null, fichaNoPrint: !!aviso?.classList.contains('no-print'),
+        fichaSinNota: aviso?.querySelector('[data-sin-nota]')?.dataset.sinNota, fichaSinEvaluar: aviso?.querySelector('[data-sin-evaluar]')?.dataset.sinEvaluar };
+      cont.setAttribute('data-selected-alu', 'sn-a2'); renderInformeView();
+      o.ficha2 = document.getElementById('aviso-sin-nota-ficha')?.textContent.replace(/\s+/g, ' ') || null;
+      switchReportTab('grupo');
+      o.columna = [...cont.querySelectorAll('thead th')].some(th => th.textContent.trim() === 'Sin nota');
+      o.celdas = [...cont.querySelectorAll('td[data-sin-nota]')].map(td => td.dataset.sinNota);
+      o.grupo = document.getElementById('aviso-sin-nota-grupo')?.textContent.replace(/\s+/g, ' ') || null;
+      return o;
+    });
+    ok(sn.fichaSinNota === '1' && /Segunda SN/.test(sn.ficha || '') && !/De otro grupo|Sin rúbrica/.test(sn.ficha || '') && sn.fichaNoPrint,
+      'Avisos sin nota: la ficha avisa de la actividad sin nota del alumno (no de las de otro grupo ni sin rúbrica) y no se imprime', JSON.stringify(sn));
+    ok(sn.fichaSinEvaluar === '2' && /SN\.B · SN\.C/.test(sn.ficha || '') && /SN\.C/.test(sn.ficha2 || '') && !/actividad/.test(sn.ficha2 || ''),
+      'Avisos sin nota: la ficha avisa de los criterios sin evaluar, y sin actividades pendientes solo de eso', JSON.stringify(sn));
+    ok(sn.columna && JSON.stringify(sn.celdas) === '["0","1"]' && /1 alumno\/a tiene actividades sin nota/.test(sn.grupo || '') && /1 en total/.test(sn.grupo || ''),
+      'Avisos sin nota: la vista de grupo tiene la columna «Sin nota» y un aviso con el recuento', JSON.stringify(sn));
+    await pagina.evaluate(async () => { appState = normalizarEstado(window.__snGuardado); delete window.__snGuardado; await saveState(true); const c = document.getElementById('informe-container'); ['data-selected-mat', 'data-selected-grp', 'data-selected-alu'].forEach(a => c.removeAttribute(a)); currentReportTab = 'alumno'; updateAllViews(); });
+
     // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
     const vt = await pagina.evaluate(async () => {
       const o = {};
