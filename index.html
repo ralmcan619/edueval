@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-o+XFGRf2FnRg1NHw/2ZQUDx9FeOS4d2KEiu9vIDGFGI='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-7B/twqzs1KW5PdH0FpHrD1AGGadcdLhD9XzcZYcgPCY='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.42 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.44 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -699,6 +699,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
                             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Acciones rápidas</p>
                             <button type="button" id="btn-no-entregado" data-onclick="marcarNoEntregadoRapido()" disabled class="w-full bg-rose-50 hover:bg-rose-100 disabled:opacity-40 text-rose-700 border border-rose-200 font-semibold py-2.5 px-3 rounded-lg text-xs transition flex items-center justify-center">
                                 <i class="fa-solid fa-ban mr-2"></i> No Entregado (0) / Enlace roto
+                            </button>
+                            <button type="button" id="btn-no-entregadas-faltan" data-onclick="marcarNoEntregadasQueFaltan()" disabled title="Pone «No entregado» (la puntuación mínima, 0) a todo el alumnado de esta selección que aún no tiene nota en esta tarea" class="w-full bg-white hover:bg-rose-50 disabled:opacity-40 text-rose-700 border border-rose-200 font-semibold py-2.5 px-3 rounded-lg text-xs transition flex items-center justify-center">
+                                <i class="fa-solid fa-user-xmark mr-2"></i> <span id="txt-no-entregadas-faltan">Las que faltan → No entregado</span>
                             </button>
                             <button type="button" id="btn-reiniciar-entregas" data-onclick="reiniciarEntregasActividad()" disabled class="w-full bg-amber-50 hover:bg-amber-100 disabled:opacity-40 text-amber-800 border border-amber-200 font-semibold py-2.5 px-3 rounded-lg text-xs transition flex items-center justify-center">
                                 <i class="fa-solid fa-rotate-left mr-2"></i> Reiniciar todas las correcciones
@@ -1439,7 +1442,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li><strong>Hoja de notas:</strong> en el corrector, con un examen seleccionado, pulsa <strong>Hoja de notas (todo el alumnado)</strong>. Verás una tabla con un alumno por fila: escribe las notas seguidas, usa <strong>Tab</strong> para pasar a la siguiente celda y <strong>Enter</strong> o la flecha ↓ para bajar al siguiente alumno. Al terminar pulsa <strong>Guardar notas</strong> (se crea antes un punto de restauración).</li>
 <li><strong>Desde Excel o CSV:</strong> pulsa <strong>Importar notas desde Excel/CSV</strong>. En un examen de <strong>nota global</strong> basta un archivo con dos columnas: alumno (nombre o email) y nota. En uno por ejercicios, asigna cada columna a su ejercicio e indica si las notas están en puntos o sobre 10. Los nombres pueden ir como «Nombre Apellidos», «Apellidos Nombre» o «Apellidos, Nombre».</li>
 </ul></div></details>
-                        <details class="ay-item" id="ay-q-5-3" data-kw="actividad alumna alumnado alumno calificacion calificaciones discente estudiante estudiantes nota notas puntuacion tarea trabajo"><summary>¿Qué hago si un alumno no entrega o el enlace está roto?</summary><div class="ay-resp"><p>Pulsa <strong>No Entregado (0) / Enlace roto</strong>. Se asigna la puntuación mínima a cada ítem y la corrección queda marcada como «No entregada». Con <strong>Reiniciar todas las correcciones</strong> se borran las calificaciones y observaciones de la actividad seleccionada (pide confirmación y guarda antes una instantánea).</p></div></details>
+                        <details class="ay-item" id="ay-q-5-3" data-kw="actividad alumna alumnado alumno calificacion calificaciones discente estudiante estudiantes nota notas puntuacion tarea trabajo"><summary>¿Qué hago si un alumno no entrega o el enlace está roto?</summary><div class="ay-resp"><p>Pulsa <strong>No Entregado (0) / Enlace roto</strong>. Se asigna la puntuación mínima a cada ítem y la corrección queda marcada como «No entregada».</p>
+<p><strong>Importante:</strong> una tarea que no tiene nota no cuenta en la media del alumno, ni siquiera como 0. Cuando termines de corregir, pulsa <strong>Las que faltan → No entregado (N)</strong>: pone «No entregado» (0) a todo el alumnado de la selección que aún no tiene nota en esa tarea, sin tocar a quien ya la tiene, y guarda antes un punto de restauración.</p>
+<p>Con <strong>Reiniciar todas las correcciones</strong> se borran las calificaciones y observaciones de la actividad seleccionada (pide confirmación y guarda antes una instantánea).</p></div></details>
                         <details class="ay-item" id="ay-q-5-4" data-kw="calificacion calificaciones calificar corregir evaluar nota notas puntuacion puntuar"><summary>¿Qué significan los estados «completa», «parcial» y «pendiente»?</summary><div class="ay-resp"><p>La barra superior del corrector resume el avance: <strong>Completas</strong> (todos los ítems puntuados), <strong>Parciales</strong> (faltan ítems por puntuar), <strong>No entregadas</strong> y <strong>Pendientes</strong> (sin evaluar). Una nota importada desde Classroom cuenta como completa.</p></div></details>
                         <details class="ay-item" id="ay-q-5-5" data-kw="actividad alumna alumnado alumno calificar corregir discente estudiante estudiantes evaluar puntuar tarea trabajo"><summary>¿Puedo corregir sin perder el trabajo si cierro sin querer?</summary><div class="ay-resp"><p>Si cambias de actividad o alumno con una corrección sin guardar, EduEval te avisa antes de descartar los cambios. Aun así, guarda siempre con <strong>Guardar</strong> o <strong>Enter</strong>.</p></div></details>
                     </div>
@@ -1988,7 +1993,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.42 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.44 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -3589,6 +3594,87 @@ SOFTWARE.</pre></details>
                 const actividadActualId = document.getElementById('ocr-select-actividad')?.value;
                 const actividadActual = (appState.actividades || []).find(a => String(a.id) === String(actividadActualId));
                 if (boton) boton.disabled = !(actividadActual && (actividadActual.tipo === 'examen' ? Array.isArray(actividadActual.ejercicios) && actividadActual.ejercicios.length > 0 : Array.isArray(actividadActual.rubrica) && actividadActual.rubrica.length > 0));
+            }
+        }
+        // ===== EduEval 2.44: marcar en bloque como «no entregadas» las entregas que faltan =====
+        // Una entrega que falta no cuenta en la media (ni como 0): con esta acción queda registrada como «No entregado»
+        // con la puntuación mínima, igual que el botón de un alumno. Solo toca al alumnado de la selección sin nota en esta tarea.
+        let marcarFaltanEnCurso = false;
+        function actividadEvaluableCorrector(actividad) {
+            return !!actividad && (actividad.tipo === 'examen'
+                ? Array.isArray(actividad.ejercicios) && actividad.ejercicios.length > 0
+                : Array.isArray(actividad.rubrica) && actividad.rubrica.length > 0);
+        }
+        function alumnosSinNotaEnActividad(actividad, alumnos, evalMap) {
+            return (alumnos || []).filter(al => !evaluacionTieneNota(evalMap.get(String(al.id))));
+        }
+        function actualizarBotonNoEntregadasQueFaltan(actividad, alumnos, evalMap) {
+            const btn = document.getElementById('btn-no-entregadas-faltan');
+            const txt = document.getElementById('txt-no-entregadas-faltan');
+            if (!btn) return;
+            const n = actividadEvaluableCorrector(actividad) ? alumnosSinNotaEnActividad(actividad, alumnos, evalMap).length : 0;
+            btn.disabled = marcarFaltanEnCurso || n === 0;
+            if (txt) txt.textContent = n ? `Las que faltan → No entregado (${n})` : 'Las que faltan → No entregado';
+        }
+        async function marcarNoEntregadasQueFaltan() {
+            if (marcarFaltanEnCurso) return;
+            const actId = document.getElementById('ocr-select-actividad')?.value;
+            const matId = document.getElementById('ocr-select-materia')?.value;
+            const actividad = (appState.actividades || []).find(a => String(a.id) === String(actId));
+            if (!actividadEvaluableCorrector(actividad)) return;
+            if (correctorTieneCambiosSinGuardar) return showToast('Guarda o descarta antes los cambios del alumno que tienes abierto en el corrector.', 'error', 7000);
+            const grupoFiltro = String(actividad.grupo || '').trim() || (document.getElementById('ocr-select-grupo')?.value || '');
+            const alumnos = (appState.alumnos || []).filter(a => (!matId || String(a.materiaId) === String(matId)) && (!grupoFiltro || String(a.grupo || '') === String(grupoFiltro)));
+            const evalMap = new Map();
+            (appState.evaluaciones || []).forEach(ev => { if (String(ev.actividadId) === String(actId)) evalMap.set(String(ev.alumnoId), ev); });
+            const faltan = alumnosSinNotaEnActividad(actividad, alumnos, evalMap);
+            if (!faltan.length) return showToast('Todo el alumnado de esta selección ya tiene nota en esta tarea.', 'info');
+            const esExamen = actividad.tipo === 'examen';
+            marcarFaltanEnCurso = true;
+            const btn = document.getElementById('btn-no-entregadas-faltan');
+            if (btn) btn.disabled = true;
+            try {
+                const ok = await pedirConfirmacionApp(
+                    'Marcar las que faltan como no entregadas',
+                    `${faltan.length} ${faltan.length === 1 ? 'alumno/a' : 'alumnos'}${grupoFiltro ? ` del grupo ${grupoFiltro}` : ''} no ${faltan.length === 1 ? 'tiene' : 'tienen'} nota en «${actividad.titulo || 'esta tarea'}». Se guardarán como «No entregado», con la puntuación mínima de cada ${esExamen ? 'ejercicio' : 'ítem'} (0), y contarán así en sus medias. No se toca a quien ya tiene nota. Antes se guardará un punto de restauración. ¿Continuar?`,
+                    'Marcar como no entregadas', 'rose');
+                if (!ok) return;
+                if (!await registrarPuntoRestauracion('Antes de marcar no entregadas: ' + (actividad.titulo || 'tarea'), true)) {
+                    return showToast('No se pudo guardar el punto de restauración. No se ha marcado nada.', 'error');
+                }
+                if (!Array.isArray(appState.evaluaciones)) appState.evaluaciones = [];
+                const fecha = new Date().toISOString().split('T')[0];
+                const contexto = crearContextoAcademicoEvaluacion(actividad);
+                let registroBase;
+                if (esExamen) {
+                    const ejercicios = actividad.ejercicios;
+                    const ceros = Object.fromEntries(ejercicios.map(ej => [ej.id, 0]));
+                    registroBase = { puntuaciones: {}, puntuacionesEjercicios: ceros, examenSnapshot: JSON.parse(JSON.stringify(ejercicios)), escalaPuntuacionEjercicios: 10,
+                        notaFinal: calcularResultadoExamen(ejercicios, ceros).notaFinal, modo: 'examen-manual' };
+                } else {
+                    const minimos = Object.fromEntries(actividad.rubrica.map(item => { const pts = (item.niveles || []).map(n => parseFloat(n.puntos) || 0); return [item.id, pts.length ? Math.min(...pts) : 0]; }));
+                    registroBase = { puntuaciones: minimos, rubricaSnapshot: JSON.parse(JSON.stringify(actividad.rubrica)), notaFinal: calcularNotaActividad(actividad.rubrica, minimos), modo: 'manual' };
+                }
+                faltan.forEach(al => {
+                    const idx = appState.evaluaciones.findIndex(ev => String(ev.actividadId) === String(actId) && String(ev.alumnoId) === String(al.id));
+                    const previas = idx !== -1 ? String(appState.evaluaciones[idx].observaciones || '').trim() : '';
+                    const registro = {
+                        id: idx !== -1 ? appState.evaluaciones[idx].id : generarIdUnico('eval'),
+                        actividadId: actId, alumnoId: al.id, materiaId: actividad.materiaId, contextoAcademico: { ...contexto },
+                        ...JSON.parse(JSON.stringify(registroBase)),
+                        evaluacionIncompleta: false, evaluacionSinPuntuacion: false, estadoEvaluacion: 'no_entregada',
+                        observaciones: previas || 'No entregado.', fecha
+                    };
+                    if (idx !== -1) appState.evaluaciones[idx] = registro; else appState.evaluaciones.push(registro);
+                });
+                if (!await saveState(true)) return;
+                updateStatsDashboard();
+                updateOcrAlumnosList();
+                cargarRubricaCorrector();
+                showToast(`${faltan.length} ${faltan.length === 1 ? 'entrega marcada' : 'entregas marcadas'} como no entregada${faltan.length === 1 ? '' : 's'} (0). Hay un punto de restauración previo.`, 'success', 7000);
+            } finally {
+                marcarFaltanEnCurso = false;
+                updateOcrAlumnosList();
             }
         }
         // ===== Protección de cambios sin guardar en el corrector =====
@@ -6086,7 +6172,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.42', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.44', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -9654,6 +9740,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 progresoBadge.innerText = `Completas ${conteosEstado.completa} · Parciales ${conteosEstado.parcial} · No entregadas ${conteosEstado.no_entregada} · Pendientes ${conteosEstado.pendiente}`;
                 progresoBadge.title = `Total: ${alumnosMat.length} alumnos`;
             }
+            actualizarBotonNoEntregadasQueFaltan(actividad, alumnosMat, evalMap);
 
             if (alumnosMat.length === 0) {
                 selAlu.innerHTML = `<option value="">-- Sin alumnado en esta selección --</option>`;
@@ -12674,7 +12761,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.42', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.44', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
