@@ -1,6 +1,6 @@
 /* EduEval Local - service worker. Solo guarda los archivos de la aplicación; nunca datos de usuario
    (los datos viven cifrados en IndexedDB y este script no los toca). */
-const VERSION = '2.46-e074b6908f';
+const VERSION = '2.48-15d0b7a214';
 const CACHE = 'edueval-' + VERSION;
 const ARCHIVOS = [
   './index.html', './manifest.webmanifest',
