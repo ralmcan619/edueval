@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-P/G0pOWyUAP70gvevrSpbPXWJ2wtkNnYpiisyLDOZh8='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-CxPkZ2+TqUwBjn35HHrI9nv21pij0To1+g/gcJdH49o='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -3926,11 +3926,11 @@ SOFTWARE.</pre></details>
                 const estadoEvaluacion = obtenerEstadoEvaluacion(evalExistente, actividad.rubrica);
                 if (estadoAlu) {
                     const estadoVisual = estadoEvaluacion === 'no_entregada'
-                        ? `<span class="text-rose-700 font-semibold"><i class="fa-solid fa-ban mr-1"></i> ${etiquetaEstadoEvaluacion(estadoEvaluacion)}${textoNotaEvaluacion(evalExistente, '/10')}</span>`
+                        ? `<span class="text-rose-700 font-semibold"><i class="fa-solid fa-ban mr-1"></i> ${etiquetaEstadoEvaluacion(estadoEvaluacion)}${textoNotaEvaluacionHtml(evalExistente, '/10')}</span>`
                         : estadoEvaluacion === 'parcial'
-                            ? `<span class="text-amber-700 font-semibold"><i class="fa-solid fa-circle-half-stroke mr-1"></i> ${etiquetaEstadoEvaluacion(estadoEvaluacion)}${textoNotaEvaluacion(evalExistente, '/10')}</span>`
+                            ? `<span class="text-amber-700 font-semibold"><i class="fa-solid fa-circle-half-stroke mr-1"></i> ${etiquetaEstadoEvaluacion(estadoEvaluacion)}${textoNotaEvaluacionHtml(evalExistente, '/10')}</span>`
                             : estadoEvaluacion === 'completa'
-                                ? `<span class="text-emerald-700 font-semibold"><i class="fa-solid fa-check-circle mr-1"></i> ${etiquetaEstadoEvaluacion(estadoEvaluacion)}${textoNotaEvaluacion(evalExistente, '/10')}</span>`
+                                ? `<span class="text-emerald-700 font-semibold"><i class="fa-solid fa-check-circle mr-1"></i> ${etiquetaEstadoEvaluacion(estadoEvaluacion)}${textoNotaEvaluacionHtml(evalExistente, '/10')}</span>`
                                 : `<span class="text-amber-600 font-medium"><i class="fa-regular fa-clock mr-1"></i> ${etiquetaEstadoEvaluacion(estadoEvaluacion)}</span>`;
                     estadoAlu.innerHTML = estadoVisual;
                 }
@@ -4228,7 +4228,7 @@ SOFTWARE.</pre></details>
             const resultado=calcularResultadoExamen(examen.ejercicios,currentPuntuacionesCorrector);
             const totalEl=document.getElementById('ocr-calculated-total');
             const detalleEl=document.getElementById('corrector-puntos-detalle');
-            if(totalEl)totalEl.innerHTML=resultado.notaFinal===null?`— <span class="text-xs font-semibold text-slate-400">/ 10</span>`:`${resultado.notaFinal.toFixed(2)} <span class="text-xs font-semibold text-slate-400">/ 10${resultado.pendientes?' · Parcial':''}</span>`;
+            if(totalEl)totalEl.innerHTML=resultado.notaFinal===null?`— <span class="text-xs font-semibold text-slate-400">/ 10</span>`:`<span class="${resultado.notaFinal < 5 ? 'text-rose-600' : ''}" data-nota-total>${resultado.notaFinal.toFixed(2)}</span> <span class="text-xs font-semibold text-slate-400">/ 10${resultado.pendientes?' · Parcial':''}</span>`;
             if(detalleEl)detalleEl.innerText=`${resultado.evaluados.length}/${examen.ejercicios.length} ejercicios evaluados · ${resultado.sumaObtenida.toFixed(2)} / ${resultado.sumaPesos.toFixed(2)} puntos ponderados`;
         }
 
@@ -4352,7 +4352,7 @@ SOFTWARE.</pre></details>
             const itemsEvaluados = actividad.rubrica.filter(item => esPuntuacionEvaluada(currentPuntuacionesCorrector[item.id]));
             itemsEvaluados.forEach(item => { sumaActual += parseFloat(currentPuntuacionesCorrector[item.id]); });
             const rangoEvaluado = calcularRangoRubrica(itemsEvaluados);
-            if (totalEl) totalEl.innerHTML = notaFinal === null ? `— <span class="text-xs font-semibold text-slate-400">/ 10</span>` : `${notaFinal.toFixed(2)} <span class="text-xs font-semibold text-slate-400">/ 10${itemsEvaluados.length < actividad.rubrica.length ? ' · Parcial' : ''}</span>`;
+            if (totalEl) totalEl.innerHTML = notaFinal === null ? `— <span class="text-xs font-semibold text-slate-400">/ 10</span>` : `<span class="${notaFinal < 5 ? 'text-rose-600' : ''}" data-nota-total>${notaFinal.toFixed(2)}</span> <span class="text-xs font-semibold text-slate-400">/ 10${itemsEvaluados.length < actividad.rubrica.length ? ' · Parcial' : ''}</span>`;
             if (detalleEl) detalleEl.innerText = `${itemsEvaluados.length}/${actividad.rubrica.length} ítems evaluados · ${sumaActual} / ${rangoEvaluado.max} pts`;
         }
 
@@ -9302,6 +9302,12 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         }
 
         // Texto « · 7.50/10» solo si la evaluación tiene nota; evita errores con evaluaciones sin calificar.
+        // v2.53: igual que textoNotaEvaluacion, en HTML y con la nota en rojo si es menor que 5.
+        function textoNotaEvaluacionHtml(evaluacion, sufijo = ' / 10') {
+            if (!evaluacionTieneNota(evaluacion)) return '';
+            const n = Number(evaluacion.notaFinal);
+            return ` · <span class="${n < 5 ? 'text-rose-600 font-bold' : ''}">${n.toFixed(2)}${escaparHtmlSeguro(sufijo)}</span>`;
+        }
         function textoNotaEvaluacion(evaluacion, sufijo = ' / 10') {
             return evaluacionTieneNota(evaluacion) ? ` · ${Number(evaluacion.notaFinal).toFixed(2)}${sufijo}` : '';
         }
@@ -12905,7 +12911,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                                 <div class="font-mono text-[10px] text-slate-400">${escaparHtmlSeguro(al.email || 'Sin email')}</div>
                             </div>
                         </div>
-                        <span class="font-bold ${tieneNota ? 'text-emerald-700' : 'text-slate-400'}">${tieneNota ? ev.notaFinal.toFixed(2) : 'Sin calificar'}</span>
+                        <span class="font-bold ${tieneNota ? (ev.notaFinal >= 5 ? 'text-emerald-700' : 'text-rose-600') : 'text-slate-400'}">${tieneNota ? ev.notaFinal.toFixed(2) : 'Sin calificar'}</span>
                     </div>
                 `;
             }).join('');

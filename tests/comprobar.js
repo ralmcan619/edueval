@@ -1102,6 +1102,14 @@ async function comprobacionesNavegador() {
       'Rojo: en la ficha, la Media LOMLOE y la nota de acta salen en rojo solo si son menores que 5', JSON.stringify(rj));
     ok(JSON.stringify(rj.filas) === '[[false,false,false,false],[true,true,true,true]]',
       'Rojo: en la sábana del grupo, las medias y el acta menores que 5 salen en rojo', JSON.stringify(rj.filas));
+    const rjc = await pagina.evaluate(async () => {
+      await irACorregirActividad('RJ1');
+      const leer = alu => { document.getElementById('ocr-select-alumno').value = alu; cargarRubricaCorrector();
+        return { estado: !!document.querySelector('#corrector-alumno-estado .text-rose-600'), total: !!document.querySelector('#ocr-calculated-total [data-nota-total].text-rose-600') }; };
+      return { bajo: leer('rj-a1'), alto: leer('rj-a2') };
+    });
+    ok(rjc.bajo.estado && rjc.bajo.total && !rjc.alto.estado && !rjc.alto.total,
+      'Rojo: en el corrector, la nota del alumno y el total salen en rojo si son menores que 5', JSON.stringify(rjc));
     await pagina.evaluate(async () => { appState = normalizarEstado(window.__rjGuardado); delete window.__rjGuardado; await saveState(true); const c = document.getElementById('informe-container'); ['data-selected-mat', 'data-selected-grp', 'data-selected-alu'].forEach(a => c.removeAttribute(a)); currentReportTab = 'alumno'; updateAllViews(); });
     // ===== Peso de un criterio en cada actividad (v2.52). Datos inventados; se restaura el estado al final =====
     const pw = await pagina.evaluate(async () => {
