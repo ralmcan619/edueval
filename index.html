@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-ZpcHanzi4EYFRUWRyB6hvCvTnuEsFMbh6gaTD+4Fz+o='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-BIfyGy5jVEKL1GYCUYXCwlypsRP37DXtGseh2TdgkeY='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.50 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.51 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1501,6 +1501,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 </ol>
 <p><strong>Otra forma de calcular la nota final:</strong> en <strong>Materias y Criterios → Editar Materia</strong>, en «Cálculo de la nota final», puedes elegir <strong>Por criterios</strong>. Entonces la nota final es la media de todos los criterios evaluados, cada uno con el mismo peso (los pesos de los criterios se respetan dentro de su competencia). Con el cálculo por competencias, una competencia con un solo criterio pesa igual que otra con cinco; con el cálculo por criterios, la de cinco pesa cinco veces más. Al elegirlo verás cuántas notas suben o bajan antes de guardar. No cambia ninguna nota guardada y puedes volver atrás cuando quieras.</p>
 <p>La «nota de acta de Séneca» es esa media redondeada al entero más cercano, entre 1 y 10. En cada ficha verás el cálculo explicado.</p>
+<p>En los informes, las notas por debajo de 5 salen en <strong>rojo</strong> (en la ficha, los recuadros de Media LOMLOE y nota de acta se vuelven rojos).</p>
 <p><strong>Las tres medias:</strong> la ficha del alumno y la vista general del grupo muestran juntas la <strong>media por criterios</strong>, la <strong>media por competencias</strong> y la <strong>media por actividades</strong> (media simple de las actividades ordinarias calificadas; «No entregado» cuenta como 0 y las recuperaciones no cuentan). Así ves si una nota sale inflada. La que va al acta, al boletín y al CSV es la que eliges en Editar Materia, y aparece resaltada; la media por actividades es solo de referencia.</p>
 <p><strong>Ojo con lo que no tiene nota:</strong> una actividad sin calificar no cuenta en la media, ni siquiera como 0, y un criterio sin evaluar no entra en ella. La ficha del alumno avisa de sus actividades sin nota y criterios sin evaluar, y la vista general del grupo tiene la columna «Sin nota». Corrígelas o márcalas como no entregadas en Corrección.</p></div></details>
                         <details class="ay-item" id="ay-q-7-2" data-kw="actividad alumna alumnado alumno backup boletin calificacion calificaciones copia discente estudiante estudiantes evaluacion ficha informe nota notas plantilla puntuacion reporte respaldo rubrica seguridad tarea trabajo"><summary>¿Cómo genero el informe para tutorías o familias?</summary><div class="ay-resp"><ol>
@@ -2006,7 +2007,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.50 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.51 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -6209,7 +6210,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.50', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.51', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -11917,7 +11918,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 const desgloseCompetencias = calcularDesgloseCompetenciasLOMLOE(criteriosMat, notasCrit);
                 const mediaFinal = desgloseCompetencias.mediaFinal;
                 const desgloseCompetenciasHtml = desgloseCompetencias.competencias.length > 0
-                    ? `<div class="border rounded-xl overflow-hidden"><table class="w-full text-left text-xs"><thead class="bg-slate-100 border-b text-slate-600 font-semibold"><tr><th class="p-2.5">Competencia específica</th><th class="p-2.5">Criterios y evidencias</th><th class="p-2.5 text-right">Media competencia</th></tr></thead><tbody class="divide-y">${desgloseCompetencias.competencias.map(comp => `<tr><td class="p-2.5 align-top font-semibold text-slate-800">${escaparHtmlSeguro(comp.nombre)}<div class="text-[10px] font-normal text-slate-500 mt-1">${comp.ponderada ? `Solo criterios con peso positivo · suma ${comp.sumaPesos}%` : 'Criterios con el mismo peso'}</div></td><td class="p-2.5"><div class="space-y-2">${comp.criterios.map(({ criterio, info }) => `<div class="border-l-2 border-slate-200 pl-2"><div class="flex flex-wrap justify-between gap-x-3"><span><strong class="font-mono">${escaparHtmlSeguro(criterio.codigo)}</strong> · ${info.media.toFixed(2)}/10 · peso ${comp.ponderada ? (parseFloat(criterio.peso) > 0 ? criterio.peso + '%' : 'sin peso; no pondera') : 'igual'}</span><span class="text-slate-500">${info.evidencias} evid.</span></div>${info.detalleEvidencias?.length ? `<div class="text-[10px] text-slate-500">${info.detalleEvidencias.map(ev => `${escaparHtmlSeguro(ev.actividad)} / ${escaparHtmlSeguro(ev.item)}: ${ev.puntuacion}/${ev.maximo} puntos → ${ev.nota.toFixed(2)}/10${typeof ev.peso === 'number' ? ` (peso ${escaparHtmlSeguro(String(redondear2(ev.peso)).replace('.', ','))})` : ''}${ev.recuperacion ? ' (recuperación)' : ''}${ev.trimestre ? ` · ${ev.trimestre}ª Ev` : ''}${ev.grupo ? ` · Grupo ${escaparHtmlSeguro(ev.grupo)}` : ''}`).join(' · ')}</div>` : ''}${info.mediaOrdinaria !== null || info.mejorRecuperacion !== null ? `<div class="text-[10px] ${info.recuperacionAplicada ? 'text-emerald-700' : 'text-slate-500'}">Ordinaria: ${info.mediaOrdinaria !== null ? info.mediaOrdinaria.toFixed(2) : 'sin evidencias'} · Mejor recuperación: ${info.mejorRecuperacion !== null ? info.mejorRecuperacion.toFixed(2) : 'sin evidencia'} · ${info.recuperacionAplicada ? 'se aplica la recuperación' : 'se mantiene la nota ordinaria'}</div>` : ''}</div>`).join('')}</div></td><td class="p-2.5 text-right align-top font-extrabold">${comp.media.toFixed(2)}</td></tr>`).join('')}</tbody><tfoot class="bg-brand-50 border-t"><tr><td colspan="2" class="p-2.5 font-semibold">${desgloseCompetencias.modo === 'criterios' ? `Media final: media de ${desgloseCompetencias.nCriterios} criterio(s) evaluado(s), cada uno con el mismo peso (cálculo «por criterios» de esta materia)` : `Media final: promedio simple de ${desgloseCompetencias.competencias.length} competencia(s) evaluada(s)`}</td><td class="p-2.5 text-right font-extrabold text-brand-700">${desgloseCompetencias.mediaFinal.toFixed(2)} / 10</td></tr></tfoot></table></div>`
+                    ? `<div class="border rounded-xl overflow-hidden"><table class="w-full text-left text-xs"><thead class="bg-slate-100 border-b text-slate-600 font-semibold"><tr><th class="p-2.5">Competencia específica</th><th class="p-2.5">Criterios y evidencias</th><th class="p-2.5 text-right">Media competencia</th></tr></thead><tbody class="divide-y">${desgloseCompetencias.competencias.map(comp => `<tr><td class="p-2.5 align-top font-semibold text-slate-800">${escaparHtmlSeguro(comp.nombre)}<div class="text-[10px] font-normal text-slate-500 mt-1">${comp.ponderada ? `Solo criterios con peso positivo · suma ${comp.sumaPesos}%` : 'Criterios con el mismo peso'}</div></td><td class="p-2.5"><div class="space-y-2">${comp.criterios.map(({ criterio, info }) => `<div class="border-l-2 border-slate-200 pl-2"><div class="flex flex-wrap justify-between gap-x-3"><span><strong class="font-mono">${escaparHtmlSeguro(criterio.codigo)}</strong> · <span class="${info.media < 5 ? 'text-rose-600 font-bold' : ''}">${info.media.toFixed(2)}/10</span> · peso ${comp.ponderada ? (parseFloat(criterio.peso) > 0 ? criterio.peso + '%' : 'sin peso; no pondera') : 'igual'}</span><span class="text-slate-500">${info.evidencias} evid.</span></div>${info.detalleEvidencias?.length ? `<div class="text-[10px] text-slate-500">${info.detalleEvidencias.map(ev => `${escaparHtmlSeguro(ev.actividad)} / ${escaparHtmlSeguro(ev.item)}: ${ev.puntuacion}/${ev.maximo} puntos → <span class="${ev.nota < 5 ? 'text-rose-600' : ''}">${ev.nota.toFixed(2)}/10</span>${typeof ev.peso === 'number' ? ` (peso ${escaparHtmlSeguro(String(redondear2(ev.peso)).replace('.', ','))})` : ''}${ev.recuperacion ? ' (recuperación)' : ''}${ev.trimestre ? ` · ${ev.trimestre}ª Ev` : ''}${ev.grupo ? ` · Grupo ${escaparHtmlSeguro(ev.grupo)}` : ''}`).join(' · ')}</div>` : ''}${info.mediaOrdinaria !== null || info.mejorRecuperacion !== null ? `<div class="text-[10px] ${info.recuperacionAplicada ? 'text-emerald-700' : 'text-slate-500'}">Ordinaria: ${info.mediaOrdinaria !== null ? info.mediaOrdinaria.toFixed(2) : 'sin evidencias'} · Mejor recuperación: ${info.mejorRecuperacion !== null ? info.mejorRecuperacion.toFixed(2) : 'sin evidencia'} · ${info.recuperacionAplicada ? 'se aplica la recuperación' : 'se mantiene la nota ordinaria'}</div>` : ''}</div>`).join('')}</div></td><td class="p-2.5 text-right align-top font-extrabold ${comp.media < 5 ? 'text-rose-600' : ''}">${comp.media.toFixed(2)}</td></tr>`).join('')}</tbody><tfoot class="bg-brand-50 border-t"><tr><td colspan="2" class="p-2.5 font-semibold">${desgloseCompetencias.modo === 'criterios' ? `Media final: media de ${desgloseCompetencias.nCriterios} criterio(s) evaluado(s), cada uno con el mismo peso (cálculo «por criterios» de esta materia)` : `Media final: promedio simple de ${desgloseCompetencias.competencias.length} competencia(s) evaluada(s)`}</td><td class="p-2.5 text-right font-extrabold ${desgloseCompetencias.mediaFinal < 5 ? 'text-rose-600' : 'text-brand-700'}">${desgloseCompetencias.mediaFinal.toFixed(2)} / 10</td></tr></tfoot></table></div>`
                     : `<p class="text-xs text-slate-500 py-3">No hay competencias con criterios evaluados en este periodo.</p>`;
                 const notaActa = mediaFinal !== null ? Math.max(1, Math.min(10, Math.round(mediaFinal))) : null;
 
@@ -11979,13 +11980,13 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                         <div class="flex items-center gap-2.5">
                             <div class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-right" title="Promedio de las medias LOMLOE de los alumnos con criterios evaluados en esta selección.">
                                 <span class="block text-[10px] uppercase font-semibold text-slate-400">Media Clase</span>
-                                <span class="text-base font-bold text-slate-700">${mediaClase !== null ? mediaClase.toFixed(2) : '-'}</span>
+                                <span class="text-base font-bold ${mediaClase !== null && mediaClase < 5 ? 'text-rose-600' : 'text-slate-700'}">${mediaClase !== null ? mediaClase.toFixed(2) : '-'}</span>
                             </div>
-                            <div class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-right" title="Nota entera obtenida al redondear la media LOMLOE; se limita al rango de 1 a 10.">
+                            <div class="px-3.5 py-2 rounded-xl ${notaActa !== null && notaActa < 5 ? 'bg-rose-600' : 'bg-slate-800'} text-white text-right" data-nota-acta="${notaActa ?? ''}" title="Nota entera obtenida al redondear la media LOMLOE; se limita al rango de 1 a 10.">
                                 <span class="block text-[10px] uppercase font-semibold opacity-75">Acta Séneca</span>
                                 <span class="text-base font-extrabold">${notaActa !== null ? notaActa : '-'}</span>
                             </div>
-                            <div class="px-4 py-2 rounded-xl bg-brand-600 text-white text-right" title="${desgloseCompetencias.modo === 'criterios' ? 'Media de los criterios evaluados, cada uno con el mismo peso (dentro de una competencia con pesos, se reparten según esos pesos). La recuperación solo sustituye la media ordinaria si la mejora.' : 'Promedio de las competencias específicas evaluadas. Dentro de cada competencia, si hay criterios con peso positivo, solo se ponderan esos; si no, los criterios se promedian por igual. La recuperación solo sustituye la media ordinaria si la mejora.'}">
+                            <div class="px-4 py-2 rounded-xl ${mediaFinal !== null && mediaFinal < 5 ? 'bg-rose-600' : 'bg-brand-600'} text-white text-right" data-media-lomloe="1" title="${desgloseCompetencias.modo === 'criterios' ? 'Media de los criterios evaluados, cada uno con el mismo peso (dentro de una competencia con pesos, se reparten según esos pesos). La recuperación solo sustituye la media ordinaria si la mejora.' : 'Promedio de las competencias específicas evaluadas. Dentro de cada competencia, si hay criterios con peso positivo, solo se ponderan esos; si no, los criterios se promedian por igual. La recuperación solo sustituye la media ordinaria si la mejora.'}">
                                 <span class="block text-[10px] uppercase font-semibold opacity-80">Media LOMLOE</span>
                                 <span class="text-lg font-extrabold">${mediaFinal !== null ? mediaFinal.toFixed(2) : '-'} / 10</span>
                                 <span class="block text-[9px] opacity-80">${desgloseCompetencias.modo === 'criterios' ? 'Promedio por criterios' : 'Promedio por competencias'}</span>
@@ -12207,9 +12208,9 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                                     ${st.notas.length > 0 ? `
                                         <div class="pt-1 space-y-1">
                                             <div class="flex justify-between text-[10px] text-slate-400">
-                                                <span>Mín: ${st.min.toFixed(2)}</span>
+                                                <span class="${st.min < 5 ? 'text-rose-600 font-semibold' : ''}">Mín: ${st.min.toFixed(2)}</span>
                                                 <span>Distribución notas</span>
-                                                <span>Máx: ${st.max.toFixed(2)}</span>
+                                                <span class="${st.max < 5 ? 'text-rose-600 font-semibold' : ''}">Máx: ${st.max.toFixed(2)}</span>
                                             </div>
                                             <div class="w-full h-2 rounded-full overflow-hidden flex bg-slate-100" title="Rojo <5 | Ámbar 5-6.9 | Azul 7-8.9 | Verde 9-10">
                                                 <div class="bg-rose-500 h-full" style="width:${wSusp}%"></div>
@@ -12265,7 +12266,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                                         <td class="p-2.5">${escaparHtmlSeguro(al.grupo || '-')}</td>
                                         <td class="p-2.5 text-right font-bold ${ev && evaluacionTieneNota(ev) ? (ev.notaFinal >= 5 ? 'text-emerald-700' : 'text-rose-600') : 'text-slate-400'}">${ev && evaluacionTieneNota(ev) ? ev.notaFinal.toFixed(2) : '—'}</td>
                                         <td class="p-2.5">${etiquetaEstadoEvaluacion(obtenerEstadoEvaluacion(ev, actividadesMat.find(a => String(a.id) === String(actId))?.rubrica))}</td>
-                                        <td class="p-2.5 text-right font-mono text-slate-600">${mediaActs !== null ? mediaActs.toFixed(2) : '-'}</td>
+                                        <td class="p-2.5 text-right font-mono ${mediaActs !== null && mediaActs < 5 ? 'text-rose-600 font-bold' : 'text-slate-600'}">${mediaActs !== null ? mediaActs.toFixed(2) : '-'}</td>
                                         <td class="p-2.5 text-slate-500">${escaparHtmlSeguro(ev?.observaciones || '-')}</td>
                                     </tr>`;
                                 }).join('')}
@@ -12427,7 +12428,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                         </div>
                         <div class="bg-brand-50/70 p-3 rounded-xl border border-brand-200" title="Promedio simple de las medias LOMLOE individuales del alumnado con nota calculada.">
                             <span class="text-brand-800 block font-medium">Media del grupo · LOMLOE</span>
-                            <strong class="text-base text-brand-700">${mediaGlobalGrupo} / 10</strong>
+                            <strong id="media-grupo-lomloe" class="text-base ${mediaGlobalGrupo !== '-' && parseFloat(mediaGlobalGrupo) < 5 ? 'text-rose-600' : 'text-brand-700'}">${mediaGlobalGrupo} / 10</strong>
                         </div>
                     </div>
                     <p class="text-[11px] text-slate-500">La media individual LOMLOE promedia las competencias evaluadas; esta media de grupo es el promedio simple de esas medias individuales. No es la media aritmética de las actividades.</p>
@@ -12493,8 +12494,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                                             return `<td class="p-2.5 text-center font-mono ${typeof m === 'number' ? (m >= 5 ? 'text-emerald-700' : 'text-rose-600') : 'text-slate-300'}">${typeof m === 'number' ? m.toFixed(2) : '-'}</td>`;
                                         }).join('')}
                                         <td class="p-2.5 text-center font-bold ${sinNota ? 'text-amber-700 bg-amber-50' : 'text-slate-300'}" data-sin-nota="${sinNota}">${sinNota || '-'}</td>
-                                        ${TRES_MEDIAS.map(({ clave }) => { const v = tres[clave]; return `<td class="p-2.5 text-right ${clave === modoActa ? 'font-extrabold bg-brand-50' : 'font-semibold text-slate-600 bg-slate-50'}" data-media="${clave}">${typeof v === 'number' ? v.toFixed(2) : '-'}</td>`; }).join('')}
-                                        <td class="p-2.5 text-center font-extrabold bg-slate-50">${acta !== null ? acta : '-'}</td>
+                                        ${TRES_MEDIAS.map(({ clave }) => { const v = tres[clave]; return `<td class="p-2.5 text-right ${clave === modoActa ? 'font-extrabold bg-brand-50' : 'font-semibold bg-slate-50'} ${typeof v === 'number' && v < 5 ? 'text-rose-600' : (clave === modoActa ? '' : 'text-slate-600')}" data-media="${clave}">${typeof v === 'number' ? v.toFixed(2) : '-'}</td>`; }).join('')}
+                                        <td class="p-2.5 text-center font-extrabold bg-slate-50 ${acta !== null && acta < 5 ? 'text-rose-600' : ''}" data-acta="${acta ?? ''}">${acta !== null ? acta : '-'}</td>
                                     </tr>`).join('')}
                             </tbody>
                         </table>
@@ -12954,7 +12955,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.50', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.51', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });

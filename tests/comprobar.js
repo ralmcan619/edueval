@@ -1079,6 +1079,31 @@ async function comprobacionesNavegador() {
     ok(JSON.stringify(mi.itemQuitado) === '[8,null]' && JSON.stringify(mi.examen) === '[8,6]',
       'Criterios actuales: un ítem quitado de la rúbrica conserva los de su copia, y en exámenes cuentan los criterios actuales del ejercicio', JSON.stringify(mi));
 
+    // ===== Notas por debajo de 5 en rojo en los informes (v2.51). Datos inventados; se restaura el estado al final =====
+    const rj = await pagina.evaluate(() => {
+      window.__rjGuardado = JSON.parse(JSON.stringify(appState));
+      appState.materias.push({ id: 'rj-m', nombre: 'Materia RJ', curso: '4º' });
+      appState.criterios.push({ id: 'rjA', codigo: 'RJ.A', materiaId: 'rj-m', competencia: 'CE1', enunciado: 'A' });
+      appState.actividades.push({ id: 'RJ1', materiaId: 'rj-m', titulo: 'Tarea RJ', tipo: 'actividad', trimestre: '1', rubrica: [{ id: 'rj-i', nombre: 'Ítem', criteriosOficialesIds: ['rjA'], niveles: [{ puntos: 0, desc: 'a' }, { puntos: 10, desc: 'b' }] }] });
+      appState.alumnos.push({ id: 'rj-a1', nombre: 'Bajo', apellidos: 'RJ', grupo: 'RJG', materiaId: 'rj-m' }, { id: 'rj-a2', nombre: 'Alto', apellidos: 'RJ', grupo: 'RJG', materiaId: 'rj-m' });
+      appState.evaluaciones.push({ id: 'rj-e1', actividadId: 'RJ1', alumnoId: 'rj-a1', materiaId: 'rj-m', puntuaciones: { 'rj-i': 3 }, notaFinal: 3, estadoEvaluacion: 'completa' },
+        { id: 'rj-e2', actividadId: 'RJ1', alumnoId: 'rj-a2', materiaId: 'rj-m', puntuaciones: { 'rj-i': 8 }, notaFinal: 8, estadoEvaluacion: 'completa' });
+      const cont = document.getElementById('informe-container');
+      cont.setAttribute('data-selected-mat', 'rj-m'); cont.setAttribute('data-selected-grp', '');
+      const trim = document.getElementById('filtro-informe-trimestre'); if (trim) trim.value = '';
+      const ficha = alu => { cont.setAttribute('data-selected-alu', alu); switchReportTab('alumno');
+        return { media: cont.querySelector('[data-media-lomloe]').className.includes('bg-rose-600'), acta: cont.querySelector('[data-nota-acta]').className.includes('bg-rose-600') }; };
+      const o = { bajo: ficha('rj-a1'), alto: ficha('rj-a2') };
+      switchReportTab('grupo');
+      o.filas = [...cont.querySelectorAll('tbody tr')].map(tr => [...tr.querySelectorAll('td[data-media], td[data-acta]')].map(td => td.className.includes('text-rose-600')));
+      return o;
+    });
+    ok(rj.bajo.media && rj.bajo.acta && !rj.alto.media && !rj.alto.acta,
+      'Rojo: en la ficha, la Media LOMLOE y la nota de acta salen en rojo solo si son menores que 5', JSON.stringify(rj));
+    ok(JSON.stringify(rj.filas) === '[[false,false,false,false],[true,true,true,true]]',
+      'Rojo: en la sábana del grupo, las medias y el acta menores que 5 salen en rojo', JSON.stringify(rj.filas));
+    await pagina.evaluate(async () => { appState = normalizarEstado(window.__rjGuardado); delete window.__rjGuardado; await saveState(true); const c = document.getElementById('informe-container'); ['data-selected-mat', 'data-selected-grp', 'data-selected-alu'].forEach(a => c.removeAttribute(a)); currentReportTab = 'alumno'; updateAllViews(); });
+
     // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
     const vt = await pagina.evaluate(async () => {
       const o = {};
