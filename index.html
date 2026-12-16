@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-keRR8tVEoSvqup8xx0v5A31WoNmpqTAtcCTtB+9fwic='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-U2KQ+sQ1/impRpRucZx2oqKs+ob8db0TtetmH4sZHIM='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.52 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.54 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1493,7 +1493,15 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li><strong>Por Criterio Curricular:</strong> logro medio del grupo en cada criterio.</li>
 <li><strong>Vista General Grupo:</strong> alumnado evaluado, aprobados y suspensos y la tabla de todo el grupo.</li>
 </ul></div></details>
-                        <details class="ay-item" id="ay-q-7-1" data-kw="boletin calculo calificacion calificaciones criterio criterios csv evaluacion excel ficha hoja informe nota notas plantilla puntuacion reporte rubrica xlsx"><summary>¿Cómo se calcula la nota LOMLOE?</summary><div class="ay-resp"><ol>
+                        <details class="ay-item" id="ay-q-7-7" data-kw="boletin comentario comentarios suspenso suspensos suspende insuficiente observacion observaciones criterios no superados familias seneca"><summary>¿Cómo genero el comentario del boletín para un suspenso?</summary><div class="ay-resp">
+<p>Si la <strong>nota de acta</strong> (la media LOMLOE redondeada) de un alumno o alumna es menor que 5, EduEval redacta un comentario corto con el porqué: la nota, los <strong>criterios no superados</strong> (con su nota y un resumen del enunciado, de peor a mejor), las <strong>actividades no entregadas</strong>, las que tienen <strong>menos de un 5</strong> y qué tiene que hacer para superar la materia.</p>
+<ul>
+<li><strong>Ficha Alumno:</strong> aparece el recuadro «Comentario para el boletín». Puedes retocar el texto y copiarlo; «Copiar boletín» también lo incluye.</li>
+<li><strong>Vista General Grupo:</strong> el botón «Comentarios de suspensos» muestra el de cada alumno suspenso, con «Copiar» en cada uno y «Copiar todos».</li>
+</ul>
+<p>Se genera en tu equipo, sin IA, con las notas del momento y para el periodo elegido. <strong>No se guarda</strong>: si cambias una nota, el comentario cambia. El texto no lleva el nombre del alumno. Si avisa de actividades sin nota, revísalas antes: no cuentan en la media. Antes de pegarlo en Séneca, comprueba en la versión actual qué casilla usar (comentario u observación compartida con las familias) y si tiene límite de caracteres.</p>
+</div></details>
+<details class="ay-item" id="ay-q-7-1" data-kw="boletin calculo calificacion calificaciones criterio criterios csv evaluacion excel ficha hoja informe nota notas plantilla puntuacion reporte rubrica xlsx"><summary>¿Cómo se calcula la nota LOMLOE?</summary><div class="ay-resp"><ol>
 <li>Cada ítem de rúbrica o ejercicio de examen vinculado a un criterio cuenta como una <strong>evidencia</strong> de ese criterio.</li>
 <li>Se promedian las evidencias de cada criterio. Si hay una recuperación mejor que la media, la sustituye.</li>
 <li>Dentro de cada competencia se usan los criterios con peso positivo si los hay; si ninguno tiene peso, se promedian por igual.</li>
@@ -2007,7 +2015,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.52 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.54 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -2630,6 +2638,23 @@ SOFTWARE.</pre></details>
                     <button type="button" data-onclick="closeModals()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
                     <button type="button" id="btn-guardar-seneca" disabled data-onclick="guardarImportacionSeneca()" class="px-4 py-2 text-xs font-semibold bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white rounded-lg">Guardar</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-comentarios-suspensos" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-3xl p-6 space-y-4 max-h-[92vh] flex flex-col">
+            <div class="flex justify-between items-start border-b pb-3">
+                <div>
+                    <h3 id="titulo-comentarios-suspensos" class="text-lg font-bold text-slate-900">Comentarios para el boletín · suspensos</h3>
+                    <p class="text-xs text-slate-500">Un comentario por cada alumno o alumna con nota de acta menor que 5: criterios no superados, actividades no entregadas y actividades por debajo de 5. Se genera en este equipo, sin IA, con las notas actuales, y no se guarda. Puedes retocar cada texto antes de copiarlo. El comentario no incluye el nombre.</p>
+                </div>
+                <button type="button" data-onclick="closeModals()" aria-label="Cerrar" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div id="lista-comentarios-suspensos" class="overflow-y-auto space-y-3 pr-1"></div>
+            <div class="flex flex-wrap justify-end gap-2 pt-1">
+                <button type="button" data-onclick="copiarTodosComentariosSuspensos()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition"><i class="fa-regular fa-copy mr-1.5"></i>Copiar todos (con nombre)</button>
+                <button type="button" data-onclick="closeModals()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition">Cerrar</button>
             </div>
         </div>
     </div>
@@ -6236,7 +6261,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.52', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.54', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -9357,6 +9382,109 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             }).join('')}</div>`;
         }
 
+        // ===== EduEval 2.54: comentario para el boletín del alumnado suspenso =====
+        // Se genera en el equipo, sin IA, con los datos del momento (no se guarda). Suspenso = nota de acta (1-10) menor que 5.
+        // El texto no incluye el nombre del alumno.
+        function resumirEnunciadoCriterio(texto, max = 70) {
+            let t = String(texto || '').replace(/\s+/g, ' ').trim().replace(/[.;:]+$/, '');
+            if (!t) return '';
+            if (t.length > max) { t = t.slice(0, max); const corte = t.lastIndexOf(' '); t = (corte > 30 ? t.slice(0, corte) : t).replace(/[,;:]+$/, '') + '…'; }
+            return t.charAt(0).toLocaleLowerCase('es') + t.slice(1);
+        }
+        function generarComentarioSuspenso(alumno, matId, trimestre = '') {
+            const fmt = n => Number(n).toFixed(2).replace('.', ',');
+            const lista = (arr, max) => arr.slice(0, max).join(', ') + (arr.length > max ? ` y ${arr.length - max} más` : '');
+            const criteriosMat = (appState.criterios || []).filter(c => String(c.materiaId) === String(matId) && c.estado !== 'inactivo');
+            const notasCrit = calcularNotasCriteriosAlumno(alumno?.id, matId, trimestre, alumno?.grupo || '');
+            const media = calcularMediaPonderadaLOMLOE(criteriosMat, notasCrit);
+            const acta = media !== null ? Math.max(1, Math.min(10, Math.round(media))) : null;
+            const res = { suspenso: acta !== null && acta < 5, media, acta, texto: '', criteriosNoSuperados: [], noEntregadas: [], suspensas: [], sinNota: [] };
+            if (!res.suspenso) return res;
+            res.criteriosNoSuperados = criteriosMat
+                .filter(c => typeof notasCrit[c.id]?.media === 'number' && notasCrit[c.id].media < 5)
+                .sort((a, b) => notasCrit[a.id].media - notasCrit[b.id].media)
+                .map(c => ({ c, info: notasCrit[c.id] }));
+            const actividades = (appState.actividades || []).filter(act => act && !act._contextoHistorico && !act.esRecuperacion &&
+                String(act.materiaId) === String(matId) && (!trimestre || String(act.trimestre || '1') === String(trimestre)) &&
+                (!act.grupo || String(act.grupo) === String(alumno?.grupo || '')) &&
+                (act.tipo === 'examen' ? (act.ejercicios || []).length > 0 : (act.rubrica || []).length > 0));
+            actividades.forEach(act => {
+                const ev = (appState.evaluaciones || []).find(e => String(e.actividadId) === String(act.id) && String(e.alumnoId) === String(alumno?.id));
+                const titulo = act.titulo || 'Actividad';
+                if (ev && obtenerEstadoEvaluacion(ev) === 'no_entregada') res.noEntregadas.push(titulo);
+                else if (!evaluacionTieneNota(ev)) res.sinNota.push(titulo);
+                else if (Number(ev.notaFinal) < 5) res.suspensas.push(`${titulo} (${fmt(ev.notaFinal)})`);
+            });
+            const partes = [`Calificación: ${acta} (insuficiente).`];
+            if (res.criteriosNoSuperados.length) {
+                const items = res.criteriosNoSuperados.map(({ c, info }) => {
+                    const resumen = resumirEnunciadoCriterio(c.enunciado);
+                    const rec = info.mejorRecuperacion !== null && info.mejorRecuperacion !== undefined ? '; tampoco en la recuperación' : '';
+                    return `${c.codigo || 'criterio'} (${fmt(info.media)}${resumen ? `: ${resumen}` : ''}${rec})`;
+                });
+                partes.push(`No ha superado ${items.length === 1 ? 'el criterio' : `${items.length} criterios`}: ${lista(items, 6)}.`);
+            }
+            const act = [];
+            if (res.noEntregadas.length) act.push(`no ha entregado ${res.noEntregadas.length === 1 ? 'una actividad' : `${res.noEntregadas.length} actividades`} (${lista(res.noEntregadas, 4)})`);
+            if (res.suspensas.length) act.push(`no llega al 5 en ${res.suspensas.length === 1 ? 'una actividad' : `${res.suspensas.length} actividades`} (${lista(res.suspensas, 4)})`);
+            if (act.length) { const frase = act.join(' y '); partes.push(frase.charAt(0).toLocaleUpperCase('es') + frase.slice(1) + '.'); }
+            const tareas = [];
+            if (res.criteriosNoSuperados.length) tareas.push(`reforzar ${res.criteriosNoSuperados.length === 1 ? 'ese criterio' : 'esos criterios'}`);
+            if (res.noEntregadas.length) tareas.push('entregar las actividades pendientes');
+            if (tareas.length) partes.push(`Deberá ${tareas.join(' y ')} para superar la materia.`);
+            res.texto = partes.join(' ');
+            return res;
+        }
+        function comentarioSuspensoFichaHtml(alumno, matId, trimestre) {
+            const r = generarComentarioSuspenso(alumno, matId, trimestre);
+            if (!r.suspenso) return '';
+            return `<section id="comentario-suspenso-ficha" class="no-print bg-white p-4 rounded-xl border border-rose-200 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="font-bold text-rose-700 text-sm"><i class="fa-solid fa-comment-dots mr-1.5"></i>Comentario para el boletín (suspenso)</h4>
+                    <button type="button" data-onclick="copiarComentarioSuspensoFicha()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition"><i class="fa-regular fa-copy mr-1.5"></i>Copiar comentario</button>
+                </div>
+                <textarea id="comentario-suspenso-texto" data-alu="${escaparHtmlSeguro(alumno.id)}" rows="5" aria-label="Comentario para el boletín" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs text-slate-800">${escaparHtmlSeguro(r.texto)}</textarea>
+                <p class="text-[11px] text-slate-500">Generado con sus notas actuales, en este equipo y sin IA. Puedes retocarlo antes de copiarlo; no se guarda (se vuelve a generar al abrir la ficha). «Copiar boletín» lo incluye.${r.sinNota.length ? ` <strong class="text-amber-700">Ojo: ${r.sinNota.length} ${r.sinNota.length === 1 ? 'actividad está' : 'actividades están'} sin nota (${escaparHtmlSeguro(r.sinNota.slice(0, 4).join(', '))}${r.sinNota.length > 4 ? '…' : ''}); revísalas antes de usar el comentario.</strong>` : ''}</p>
+            </section>`;
+        }
+        function copiarComentarioSuspensoFicha() {
+            const ta = document.getElementById('comentario-suspenso-texto');
+            if (ta) copiarTextoAlPortapapeles(ta.value);
+        }
+
+        function abrirComentariosSuspensos(matId, trimestre = '', grupoFiltro = '') {
+            const alumnos = (appState.alumnos || [])
+                .filter(a => String(a.materiaId) === String(matId) && (!grupoFiltro || a.grupo === grupoFiltro))
+                .sort((a, b) => `${a.apellidos}, ${a.nombre}`.localeCompare(`${b.apellidos}, ${b.nombre}`, 'es', { sensitivity: 'base' }));
+            const filas = alumnos.map(al => ({ al, r: generarComentarioSuspenso(al, matId, trimestre) })).filter(x => x.r.suspenso);
+            const materia = (appState.materias || []).find(m => String(m.id) === String(matId));
+            document.getElementById('titulo-comentarios-suspensos').textContent = `Comentarios para el boletín · ${materia?.nombre || 'Materia'} · ${trimestre ? `${trimestre}ª Evaluación` : 'Evaluación final'}${grupoFiltro ? ` · ${grupoFiltro}` : ''}`;
+            const lista = document.getElementById('lista-comentarios-suspensos');
+            lista.innerHTML = filas.length === 0
+                ? `<p class="text-xs text-slate-500 py-4">No hay alumnado con nota de acta menor que 5 en esta selección.</p>`
+                : filas.map(({ al, r }) => `<div class="border border-rose-200 rounded-xl p-3 space-y-2" data-comentario-suspenso="${escaparHtmlSeguro(al.id)}">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-800">${escaparHtmlSeguro(al.apellidos)}, ${escaparHtmlSeguro(al.nombre)} <span class="ml-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-mono">${r.acta}</span></span>
+                        <button type="button" data-onclick="copiarComentarioSuspensoLista(${argJs(String(al.id))})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition"><i class="fa-regular fa-copy mr-1"></i>Copiar</button>
+                    </div>
+                    <textarea rows="5" aria-label="Comentario para el boletín" data-nombre="${escaparHtmlSeguro(`${al.apellidos}, ${al.nombre}`)}" class="w-full border border-slate-300 rounded-lg p-2 text-xs text-slate-800">${escaparHtmlSeguro(r.texto)}</textarea>
+                    ${r.sinNota.length ? `<p class="text-[11px] text-amber-700 font-semibold">Ojo: ${r.sinNota.length} ${r.sinNota.length === 1 ? 'actividad sin nota' : 'actividades sin nota'}; revísalas antes de usar el comentario.</p>` : ''}
+                </div>`).join('');
+            closeModals();
+            document.getElementById('modal-comentarios-suspensos').classList.remove('hidden');
+            return filas.length;
+        }
+        function copiarComentarioSuspensoLista(aluId) {
+            const ta = [...document.querySelectorAll('#lista-comentarios-suspensos [data-comentario-suspenso]')]
+                .find(d => d.dataset.comentarioSuspenso === String(aluId))?.querySelector('textarea');
+            if (ta) copiarTextoAlPortapapeles(ta.value);
+        }
+        function copiarTodosComentariosSuspensos() {
+            const tas = [...document.querySelectorAll('#lista-comentarios-suspensos textarea')];
+            if (!tas.length) return showToast('No hay comentarios que copiar', 'info');
+            copiarTextoAlPortapapeles(tas.map(ta => `${ta.dataset.nombre}\n${ta.value}`).join('\n\n'));
+        }
+
         function avisoSinNotaFichaHtml(alumno, actividades, criteriosMat, notasCrit) {
             const sinNota = actividadesSinNotaAlumno(alumno, actividades);
             const sinEvaluar = (criteriosMat || []).filter(c => typeof notasCrit?.[c.id]?.media !== 'number');
@@ -12162,6 +12290,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     </div>
                     <p class="text-[11px] text-slate-500 bg-white border border-slate-200 rounded-lg px-3 py-2">Estados de actividades: completas ${estadosActividadesAlumno.completa} · parciales ${estadosActividadesAlumno.parcial} · no entregadas ${estadosActividadesAlumno.no_entregada} · sin evaluar ${estadosActividadesAlumno.no_evaluada} · guardadas sin calificar ${estadosActividadesAlumno.sin_calificar}.</p>
                     ${avisoSinNotaFichaHtml(alumno, actividadesInformeAlumno, criteriosMat, notasCrit)}
+                    ${comentarioSuspensoFichaHtml(alumno, matId, trimestre)}
 
                     ${tablaTrimestresHtml}
 
@@ -12576,6 +12705,10 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                         </div>
                     </div>
                     <p class="text-[11px] text-slate-500">La media individual LOMLOE promedia las competencias evaluadas; esta media de grupo es el promedio simple de esas medias individuales. No es la media aritmética de las actividades.</p>
+                    ${filasGrupo.some(f => f.acta !== null && f.acta < 5) ? `<div class="no-print flex flex-wrap items-center justify-between gap-2 bg-rose-50/70 p-3 rounded-xl border border-rose-200">
+                        <span class="text-xs text-rose-800"><i class="fa-solid fa-comment-dots mr-1.5"></i><strong>${filasGrupo.filter(f => f.acta !== null && f.acta < 5).length}</strong> con nota de acta menor que 5: genera el comentario para el boletín de cada uno (criterios no superados y actividades pendientes).</span>
+                        <button type="button" id="btn-comentarios-suspensos" data-onclick="abrirComentariosSuspensos(${argJs(matId)}, ${argJs(trimestre)}, ${argJs(grupoFiltro)})" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">Comentarios de suspensos</button>
+                    </div>` : ''}
 
                     <!-- PANEL DE ESTADÍSTICAS VISUALES DEL GRUPO -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-slate-50/70 p-4 rounded-xl border border-slate-200">
@@ -12671,6 +12804,13 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 const info = notasCrit[c.id];
                 lineas.push(`- ${c.codigo}: ${info ? info.media.toFixed(2) + '/10' : 'Sin evidencias'}`);
             });
+
+            const comentario = generarComentarioSuspenso(alumno, matId, trimestre);
+            if (comentario.suspenso) {
+                const editado = document.getElementById('comentario-suspenso-texto');
+                const texto = editado && String(editado.dataset.alu) === String(alumno.id) ? editado.value : comentario.texto;
+                lineas.push('', 'Comentario:', texto);
+            }
 
             copiarTextoAlPortapapeles(lineas.join('\n'));
         }
@@ -13099,7 +13239,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.52', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.54', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
