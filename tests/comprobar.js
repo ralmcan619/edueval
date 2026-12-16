@@ -1185,6 +1185,58 @@ async function comprobacionesNavegador() {
     ok(JSON.stringify(pw2.automatico) === '[null,null,null]' && JSON.stringify(pw2.trasAuto) === '[7,7]',
       'Pesos por actividad: «Volver al cálculo automático» quita los pesos y la media vuelve a ser la de antes', JSON.stringify(pw2));
 
+    // ===== Comentario para el boletín del alumnado suspenso (v2.54). Datos inventados; se restaura el estado al final =====
+    const cs = await pagina.evaluate(() => {
+      window.__csGuardado = JSON.parse(JSON.stringify(appState));
+      const copiarOriginal = copiarTextoAlPortapapeles; let copiado = null;
+      copiarTextoAlPortapapeles = t => { copiado = t; };
+      appState.materias.push({ id: 'cs-m', nombre: 'Materia CS', curso: '4º' });
+      appState.criterios.push({ id: 'cs1', codigo: 'CS.1', materiaId: 'cs-m', competencia: 'CE1', enunciado: 'Crear contenidos digitales sencillos aplicando licencias de uso y respetando la autoría de otras personas.' },
+        { id: 'cs2', codigo: 'CS.2', materiaId: 'cs-m', competencia: 'CE1', enunciado: 'Organizar archivos.' },
+        { id: 'cs3', codigo: 'CS.3', materiaId: 'cs-m', competencia: 'CE1', enunciado: 'Otro criterio' });
+      const rub = cid => [{ id: 'cs-i', nombre: 'Ítem', criteriosOficialesIds: [cid], niveles: [{ puntos: 0, desc: 'a' }, { puntos: 10, desc: 'b' }] }];
+      const act = (id, cid) => ({ id, materiaId: 'cs-m', titulo: 'Tarea ' + id, tipo: 'actividad', trimestre: '1', rubrica: rub(cid) });
+      appState.actividades.push(act('CS1', 'cs1'), act('CS2', 'cs2'), act('CS3', 'cs3'), act('CS4', 'cs1'));
+      appState.alumnos.push({ id: 'cs-a1', nombre: 'Zeta', apellidos: 'Prueba', grupo: 'CSG', materiaId: 'cs-m' }, { id: 'cs-a2', nombre: 'Dos', apellidos: 'Prueba', grupo: 'CSG', materiaId: 'cs-m' });
+      const ev = (id, a, alu, n, estado = 'completa') => ({ id, actividadId: a, alumnoId: alu, materiaId: 'cs-m', puntuaciones: { 'cs-i': n }, notaFinal: n, estadoEvaluacion: estado });
+      // cs-a1: CS.1 = 2, CS.2 = 0 (no entregada), CS.3 = 9 -> media 3,67 -> acta 4; Tarea CS4 sin nota. cs-a2: todo 8.
+      appState.evaluaciones.push(ev('cs-e1', 'CS1', 'cs-a1', 2), ev('cs-e2', 'CS2', 'cs-a1', 0, 'no_entregada'), ev('cs-e3', 'CS3', 'cs-a1', 9),
+        ...['CS1', 'CS2', 'CS3', 'CS4'].map((a, i) => ev('cs-f' + i, a, 'cs-a2', 8)));
+      const al = id => appState.alumnos.find(a => a.id === id);
+      const r1 = generarComentarioSuspenso(al('cs-a1'), 'cs-m', ''), r2 = generarComentarioSuspenso(al('cs-a2'), 'cs-m', '');
+      const o = { suspenso: r1.suspenso, acta: r1.acta, texto: r1.texto, sinNota: r1.sinNota, aprobado: !r2.suspenso && r2.texto === '' };
+      // Ficha del alumno
+      const cont = document.getElementById('informe-container');
+      cont.setAttribute('data-selected-mat', 'cs-m'); cont.setAttribute('data-selected-grp', ''); cont.setAttribute('data-selected-alu', 'cs-a1');
+      const trim = document.getElementById('filtro-informe-trimestre'); if (trim) trim.value = '';
+      switchReportTab('alumno');
+      const ta = document.getElementById('comentario-suspenso-texto');
+      o.fichaTexto = ta?.value; o.fichaAvisoSinNota = /1 actividad está sin nota/.test(document.getElementById('comentario-suspenso-ficha')?.textContent || '');
+      ta.value = 'Texto retocado por el docente.';
+      document.querySelector('#comentario-suspenso-ficha button').click(); o.copiaFicha = copiado;
+      copiarBoletinIndividualAlumno('cs-a1', 'cs-m', ''); o.boletin = copiado;
+      cont.setAttribute('data-selected-alu', 'cs-a2'); renderInformeView();
+      o.fichaAprobado = !document.getElementById('comentario-suspenso-ficha');
+      copiarBoletinIndividualAlumno('cs-a2', 'cs-m', ''); o.boletinAprobado = copiado;
+      // Vista de grupo
+      switchReportTab('grupo');
+      document.getElementById('btn-comentarios-suspensos').click();
+      o.modal = !document.getElementById('modal-comentarios-suspensos').classList.contains('hidden');
+      o.items = [...document.querySelectorAll('#lista-comentarios-suspensos [data-comentario-suspenso]')].map(d => [d.dataset.comentarioSuspenso, d.querySelector('textarea').value]);
+      document.querySelector('#lista-comentarios-suspensos [data-comentario-suspenso="cs-a1"] button').click(); o.copiaUno = copiado;
+      copiarTodosComentariosSuspensos(); o.copiaTodos = copiado;
+      copiarTextoAlPortapapeles = copiarOriginal;
+      return o;
+    });
+    await pagina.evaluate(async () => { appState = normalizarEstado(window.__csGuardado); delete window.__csGuardado; await saveState(true); closeModals(); const c = document.getElementById('informe-container'); ['data-selected-mat', 'data-selected-grp', 'data-selected-alu'].forEach(a => c.removeAttribute(a)); currentReportTab = 'alumno'; updateAllViews(); switchTab('dashboard'); });
+    const textoCs = 'Calificación: 4 (insuficiente). No ha superado 2 criterios: CS.2 (0,00: organizar archivos), CS.1 (2,00: crear contenidos digitales sencillos aplicando licencias de uso y…). No ha entregado una actividad (Tarea CS2) y no llega al 5 en una actividad (Tarea CS1 (2,00)). Deberá reforzar esos criterios y entregar las actividades pendientes para superar la materia.';
+    ok(cs.suspenso && cs.acta === 4 && cs.texto === textoCs && JSON.stringify(cs.sinNota) === '["Tarea CS4"]' && !/Zeta|Prueba/.test(cs.texto) && cs.aprobado,
+      'Comentario de suspenso: explica criterios no superados, no entregadas y suspensas, sin el nombre; nada para quien aprueba', JSON.stringify(cs));
+    ok(cs.fichaTexto === textoCs && cs.fichaAvisoSinNota && cs.copiaFicha === 'Texto retocado por el docente.' && /\nComentario:\nTexto retocado por el docente\.$/.test(cs.boletin || '') && cs.fichaAprobado && !/Comentario:/.test(cs.boletinAprobado || ''),
+      'Comentario de suspenso: la ficha lo muestra editable y «Copiar boletín» incluye el texto retocado', JSON.stringify(cs));
+    ok(cs.modal && JSON.stringify(cs.items) === JSON.stringify([['cs-a1', textoCs]]) && cs.copiaUno === textoCs && cs.copiaTodos === 'Prueba, Zeta\n' + textoCs,
+      'Comentario de suspenso: la vista de grupo lista solo a los suspensos con su comentario y permite copiarlos', JSON.stringify(cs));
+
     // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
     const vt = await pagina.evaluate(async () => {
       const o = {};
