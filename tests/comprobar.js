@@ -1029,6 +1029,56 @@ async function comprobacionesNavegador() {
       'Tres medias: con la materia «por criterios» se resalta esa media y el acta pasa a salir de ella', JSON.stringify(tm));
     await pagina.evaluate(async () => { appState = normalizarEstado(window.__tmGuardado); delete window.__tmGuardado; await saveState(true); const c = document.getElementById('informe-container'); ['data-selected-mat', 'data-selected-grp', 'data-selected-alu'].forEach(a => c.removeAttribute(a)); currentReportTab = 'alumno'; updateAllViews(); });
 
+    // ===== Notas importadas de Moodle antes de vincular criterios (v2.50). Datos inventados; se restaura el estado al final =====
+    await pagina.evaluate(() => {
+      window.__miGuardado = JSON.parse(JSON.stringify(appState));
+      appState.materias.push({ id: 'mi-m', nombre: 'Materia MI', curso: '4º' });
+      appState.criterios.push({ id: 'miC1', codigo: 'MI.1', materiaId: 'mi-m', competencia: 'CE1', enunciado: 'C1' }, { id: 'miC2', codigo: 'MI.2', materiaId: 'mi-m', competencia: 'CE1', enunciado: 'C2' });
+      appState.actividades.push({ id: 'MI1', materiaId: 'mi-m', titulo: 'Tarea Moodle', tipo: 'actividad', trimestre: '1', rubrica: [] });
+      appState.alumnos.push(...[1, 2].map(n => ({ id: 'mi-a' + n, nombre: 'Alumno', apellidos: 'MI ' + n, email: `mi${n}@ejemplo.invalid`, grupo: 'MIG', materiaId: 'mi-m' })));
+      const matriz = [['Nombre', 'Apellido(s)', 'Dirección de correo', 'Diseño', 'Contenido'], ['Alumno', 'MI 1', 'mi1@ejemplo.invalid', '3', '2'], ['Alumno', 'MI 2', 'mi2@ejemplo.invalid', '1', '0']];
+      abrirModalMoodleMapper(appState.actividades.find(a => a.id === 'MI1'), analizarMatrizExcelMoodle(matriz));
+      window.__mi = ejecutarImportacionMoodleDesdeMapper();
+    });
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    await pagina.click('#btn-confirm-app-aceptar');
+    await pagina.waitForFunction(() => /Falta vincular criterios/.test(document.getElementById('confirm-app-titulo')?.textContent || '') && !document.getElementById('modal-confirmacion-app').classList.contains('hidden'), null, { timeout: 5000 });
+    const miAviso = await pagina.textContent('#confirm-app-mensaje');
+    await pagina.click('#btn-confirm-app-aceptar');
+    const mi = await pagina.evaluate(async () => {
+      await window.__mi; delete window.__mi;
+      const o = { panel: !document.getElementById('panel-asignar-criterios-rubrica').classList.contains('hidden'),
+        notas: appState.evaluaciones.filter(e => e.actividadId === 'MI1').map(e => e.notaFinal),
+        antes: JSON.stringify(calcularNotasCriteriosAlumno('mi-a1', 'mi-m')) };
+      closeModals();
+      // Se vinculan después los criterios (lo que hace «Asignar Criterios a Rúbrica» al guardar la rúbrica).
+      const act = appState.actividades.find(a => a.id === 'MI1');
+      act.rubrica[0].criteriosOficialesIds = ['miC1']; act.rubrica[1].criteriosOficialesIds = ['miC2'];
+      const n1 = calcularNotasCriteriosAlumno('mi-a1', 'mi-m'), n2 = calcularNotasCriteriosAlumno('mi-a2', 'mi-m');
+      o.despues = [n1.miC1?.media, n1.miC2?.media, n2.miC1?.media, n2.miC2?.media];
+      o.copiaIntacta = appState.evaluaciones.filter(e => e.actividadId === 'MI1').every(e => e.rubricaSnapshot.every(i => i.criteriosOficialesIds.length === 0));
+      // Un ítem que ya no está en la rúbrica actual conserva los criterios de su copia.
+      appState.actividades.push({ id: 'MI2', materiaId: 'mi-m', titulo: 'Rúbrica cambiada', tipo: 'actividad', trimestre: '1', rubrica: [{ id: 'nuevo', nombre: 'Nuevo', criteriosOficialesIds: ['miC2'], niveles: [{ puntos: 0, desc: 'a' }, { puntos: 10, desc: 'b' }] }] });
+      appState.evaluaciones.push({ id: 'mi-e9', actividadId: 'MI2', alumnoId: 'mi-a3', materiaId: 'mi-m', puntuaciones: { viejo: 8 }, notaFinal: 8, estadoEvaluacion: 'completa',
+        rubricaSnapshot: [{ id: 'viejo', nombre: 'Viejo', criteriosOficialesIds: ['miC1'], niveles: [{ puntos: 0, desc: 'a' }, { puntos: 10, desc: 'b' }] }] });
+      const n3 = calcularNotasCriteriosAlumno('mi-a3', 'mi-m');
+      o.itemQuitado = [n3.miC1?.media, n3.miC2?.media];
+      // Examen: ejercicio sin criterio al corregir y vinculado después.
+      appState.actividades.push({ id: 'MIX', materiaId: 'mi-m', titulo: 'Examen', tipo: 'examen', trimestre: '1', ejercicios: [{ id: 'x1', enunciado: 'Ejercicio', maxPuntos: 10, criteriosIds: ['miC2'] }] });
+      appState.evaluaciones.push({ id: 'mi-ex', actividadId: 'MIX', alumnoId: 'mi-a3', materiaId: 'mi-m', puntuaciones: {}, puntuacionesEjercicios: { x1: 6 }, escalaPuntuacionEjercicios: 10, notaFinal: 6,
+        estadoEvaluacion: 'completa', examenSnapshot: [{ id: 'x1', enunciado: 'Ejercicio', maxPuntos: 10, criteriosIds: [] }], modo: 'moodle-exam-import' });
+      const n4 = calcularNotasCriteriosAlumno('mi-a3', 'mi-m');
+      o.examen = [n4.miC1?.media, n4.miC2?.media];
+      appState = normalizarEstado(window.__miGuardado); delete window.__miGuardado; await saveState(true); updateAllViews();
+      return o;
+    });
+    ok(/Las notas se han guardado/.test(miAviso) && /ningún ítem/.test(miAviso) && mi.panel && JSON.stringify(mi.notas) === '[10,2]',
+      'Moodle sin criterios: guarda las notas, avisa de que no cuentan y abre «Asignar Criterios a Rúbrica»', miAviso.slice(0, 160) + ' ' + JSON.stringify(mi));
+    ok(mi.antes === '{}' && JSON.stringify(mi.despues) === '[10,10,3.33,0]' && mi.copiaIntacta,
+      'Moodle sin criterios: al vincular después los criterios, las notas ya importadas cuentan (sin tocar la copia guardada)', JSON.stringify(mi));
+    ok(JSON.stringify(mi.itemQuitado) === '[8,null]' && JSON.stringify(mi.examen) === '[8,6]',
+      'Criterios actuales: un ítem quitado de la rúbrica conserva los de su copia, y en exámenes cuentan los criterios actuales del ejercicio', JSON.stringify(mi));
+
     // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
     const vt = await pagina.evaluate(async () => {
       const o = {};
