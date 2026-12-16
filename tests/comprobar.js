@@ -1079,6 +1079,80 @@ async function comprobacionesNavegador() {
     ok(JSON.stringify(mi.itemQuitado) === '[8,null]' && JSON.stringify(mi.examen) === '[8,6]',
       'Criterios actuales: un ítem quitado de la rúbrica conserva los de su copia, y en exámenes cuentan los criterios actuales del ejercicio', JSON.stringify(mi));
 
+    // ===== Peso de un criterio en cada actividad (v2.52). Datos inventados; se restaura el estado al final =====
+    const pw = await pagina.evaluate(async () => {
+      window.__pwGuardado = JSON.parse(JSON.stringify(appState));
+      appState.materias.push({ id: 'pw-m', nombre: 'Materia PW', curso: '4º' });
+      appState.criterios.push({ id: 'pwC', codigo: 'PW.1', materiaId: 'pw-m', competencia: 'CE1', enunciado: 'Criterio PW' }, { id: 'pwD', codigo: 'PW.2', materiaId: 'pw-m', competencia: 'CE1', enunciado: 'Otro' });
+      const rub = cids => [{ id: 'pw-i', nombre: 'Ítem', criteriosOficialesIds: cids, niveles: [{ puntos: 0, desc: 'a' }, { puntos: 10, desc: 'b' }] }];
+      appState.actividades.push({ id: 'PW1', materiaId: 'pw-m', titulo: 'Primera', tipo: 'actividad', trimestre: '1', rubrica: rub(['pwC', 'pwD']) },
+        { id: 'PW2', materiaId: 'pw-m', titulo: 'Segunda', tipo: 'actividad', trimestre: '1', rubrica: rub(['pwC', 'pwD']) },
+        { id: 'PW3', materiaId: 'pw-m', titulo: 'Recuperación', tipo: 'actividad', trimestre: '1', esRecuperacion: true, rubrica: rub(['pwC']) });
+      appState.alumnos.push({ id: 'pw-a', nombre: 'Uno', apellidos: 'PW', grupo: 'PWG', materiaId: 'pw-m' });
+      const ev = (id, act, n) => ({ id, actividadId: act, alumnoId: 'pw-a', materiaId: 'pw-m', puntuaciones: { 'pw-i': n }, notaFinal: n, estadoEvaluacion: 'completa' });
+      appState.evaluaciones.push(ev('pw-e1', 'PW1', 10), ev('pw-e2', 'PW2', 4));
+      const n = () => { const r = calcularNotasCriteriosAlumno('pw-a', 'pw-m'); return [r.pwC?.media, r.pwD?.media]; };
+      const o = { auto: n() };
+      appState.actividades.find(a => a.id === 'PW2').pesoCriterioActividad = { pwC: 3 };
+      o.peso3 = n();                       // PW1 sin peso indicado: cuenta 1 -> (10 + 4*3) / 4 = 5,5; PW.2 sigue automático
+      appState.actividades.find(a => a.id === 'PW2').pesoCriterioActividad = { pwC: 0 };
+      o.peso0 = n();
+      appState.actividades.find(a => a.id === 'PW2').pesoCriterioActividad = { pwC: 3 };
+      appState.evaluaciones.push(ev('pw-e3', 'PW3', 9));
+      o.recuperacion = n();                // la recuperación (9) supera la media ponderada (5,5) y la sustituye
+      appState.evaluaciones = appState.evaluaciones.filter(e => e.id !== 'pw-e3');
+      delete appState.actividades.find(a => a.id === 'PW2').pesoCriterioActividad;
+      await saveState(true);
+      // Ventana «Pesos por actividad» desde Materias y Criterios
+      switchTab('asignaturas'); populateSelectOptions();
+      const filtro = document.getElementById('filtro-materia-criterios'); filtro.value = 'pw-m'; renderCriterios();
+      document.querySelector('#tabla-criterios-body [data-action="pesos-criterio"][data-id="pwC"]').click();
+      o.abierta = !document.getElementById('modal-pesos-criterio').classList.contains('hidden');
+      o.filas = [...document.querySelectorAll('#tabla-pesos-criterio tr')].map(tr => tr.querySelector('td').textContent.trim());
+      o.inputsDesactivados = [...document.querySelectorAll('#tabla-pesos-criterio input')].every(i => i.disabled);
+      document.getElementById('btn-pesos-criterio-modo').click();
+      const inp = document.querySelector('#tabla-pesos-criterio input[data-act-peso="PW2"]');
+      inp.value = '3'; inp.dispatchEvent(new Event('change', { bubbles: true }));
+      o.pct = [...document.querySelectorAll('#tabla-pesos-criterio [data-pct]')].map(td => td.textContent.trim());
+      await guardarPesosCriterio();
+      o.guardado = appState.actividades.filter(a => a.id.startsWith('PW')).map(a => a.pesoCriterioActividad || null);
+      o.persistido = (ultimoEstadoPersistido?.actividades || []).find(a => a.id === 'PW2')?.pesoCriterioActividad?.pwC;
+      o.media = n();
+      o.botonAzul = document.querySelector('#tabla-criterios-body [data-action="pesos-criterio"][data-id="pwC"]').className.includes('bg-indigo-600');
+      o.punto = obtenerPuntosRestauracion()[0]?.motivo;
+      // Copia de seguridad: exportar (cifrada) y volver a importar conserva los pesos
+      window.__pwCopia = await generarTextoBackupCifrado();
+      appState.actividades.forEach(a => { delete a.pesoCriterioActividad; });
+      await saveState(true);
+      o.sinPesos = n();
+      return o;
+    });
+    await pagina.setInputFiles('#file-backup-import', { name: 'copia.json', mimeType: 'application/json', buffer: Buffer.from(await pagina.evaluate(() => window.__pwCopia), 'utf8') });
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 10000 });
+    await pagina.click('#btn-confirm-app-aceptar');
+    await pagina.waitForFunction(() => (appState.actividades || []).some(a => a.id === 'PW2' && a.pesoCriterioActividad), null, { timeout: 15000 });
+    const pw2 = await pagina.evaluate(async () => {
+      const r = calcularNotasCriteriosAlumno('pw-a', 'pw-m');
+      const o = { tras: [r.pwC?.media, r.pwD?.media], pesos: appState.actividades.filter(a => a.id.startsWith('PW')).map(a => a.pesoCriterioActividad || null) };
+      // Volver al cálculo automático quita los pesos de ese criterio
+      abrirPesosCriterio('pwC'); document.getElementById('btn-pesos-criterio-modo').click(); await guardarPesosCriterio();
+      o.automatico = appState.actividades.filter(a => a.id.startsWith('PW')).map(a => a.pesoCriterioActividad || null);
+      const r2 = calcularNotasCriteriosAlumno('pw-a', 'pw-m'); o.trasAuto = [r2.pwC?.media, r2.pwD?.media];
+      delete window.__pwCopia;
+      appState = normalizarEstado(window.__pwGuardado); delete window.__pwGuardado; await saveState(true); closeModals(); updateAllViews(); switchTab('dashboard');
+      return o;
+    });
+    ok(JSON.stringify(pw.auto) === '[7,7]' && JSON.stringify(pw.peso3) === '[5.5,7]' && JSON.stringify(pw.peso0) === '[10,7]' && JSON.stringify(pw.recuperacion) === '[9,7]',
+      'Pesos por actividad: media ponderada del criterio (peso 3 -> 5,5; peso 0 no cuenta); los demás criterios y las recuperaciones no cambian', JSON.stringify(pw));
+    ok(pw.abierta && JSON.stringify(pw.filas) === '["Primera","Segunda"]' && pw.inputsDesactivados && JSON.stringify(pw.pct) === '["25 %","75 %"]',
+      'Pesos por actividad: la ventana lista las actividades que evalúan el criterio (no la recuperación) y muestra el reparto', JSON.stringify(pw));
+    ok(JSON.stringify(pw.guardado) === '[{"pwC":1},{"pwC":3},null]' && pw.persistido === 3 && JSON.stringify(pw.media) === '[5.5,7]' && pw.botonAzul && /pesos por actividad/.test(pw.punto || ''),
+      'Pesos por actividad: guarda los pesos con punto de restauración y el criterio queda marcado', JSON.stringify(pw));
+    ok(JSON.stringify(pw.sinPesos) === '[7,7]' && JSON.stringify(pw2.tras) === '[5.5,7]' && JSON.stringify(pw2.pesos) === '[{"pwC":1},{"pwC":3},null]',
+      'Pesos por actividad: exportar e importar una copia de seguridad conserva los pesos', JSON.stringify(pw2));
+    ok(JSON.stringify(pw2.automatico) === '[null,null,null]' && JSON.stringify(pw2.trasAuto) === '[7,7]',
+      'Pesos por actividad: «Volver al cálculo automático» quita los pesos y la media vuelve a ser la de antes', JSON.stringify(pw2));
+
     // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
     const vt = await pagina.evaluate(async () => {
       const o = {};
