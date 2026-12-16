@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-x4y7zlyS1QKvc1TucDXjGA25StA0V9ukGbHuSAaf1KI='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-ZpcHanzi4EYFRUWRyB6hvCvTnuEsFMbh6gaTD+4Fz+o='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.49 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.50 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1458,11 +1458,12 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li>En EduEval abre <strong>Corrector de Tareas</strong>, elige la actividad y pulsa <strong>Importar corrección Moodle (.xlsx/.csv)</strong>.</li>
 <li>En el asistente indica la <strong>columna de email</strong> (clave principal), la columna de estudiante (respaldo) y, si quieres, la de comentarios.</li>
 <li>Elige el destino:
- <ul><li><strong>Crear / Actualizar rúbrica con las columnas marcadas:</strong> crea o reemplaza los ítems de la rúbrica con las columnas del Excel y asigna criterios LOMLOE con IA.</li>
+ <ul><li><strong>Crear / Actualizar rúbrica con las columnas marcadas:</strong> crea o reemplaza los ítems de la rúbrica con las columnas del Excel. Los ítems se crean <strong>sin criterios</strong>: al terminar, EduEval te ofrece abrir <strong>Asignar Criterios a Rúbrica</strong> para vincularlos.</li>
  <li><strong>Mantener rúbrica actual y emparejar ítems:</strong> conserva tu rúbrica y eliges a qué ítem corresponde cada columna.</li></ul></li>
 <li>Revisa la previsualización y las coincidencias, y confirma. Antes de aplicar se guarda un punto de restauración.</li>
 </ol>
-<p>En un examen, asigna cada columna a un ejercicio. Las notas del alumnado coincidente se actualizan; las filas que no coinciden o son ambiguas se omiten y se te indica cuántas son.</p></div></details>
+<p>En un examen, asigna cada columna a un ejercicio. Las notas del alumnado coincidente se actualizan; las filas que no coinciden o son ambiguas se omiten y se te indica cuántas son.</p>
+<p><strong>Importante:</strong> las notas se guardan siempre, pero solo cuentan en las notas por criterio, los informes y la exportación a Séneca si los ítems de la rúbrica (o los ejercicios del examen) tienen criterios vinculados. Puedes vincularlos después: las notas ya importadas empezarán a contar sin volver a importar.</p></div></details>
                         <details class="ay-item" id="ay-q-6-1" data-kw="actividad alumna alumnado alumno backup calculo calificacion calificaciones calificar copia corregir criterio criterios csv discente estudiante estudiantes evaluacion evaluar excel hoja nota notas plantilla puntuacion puntuar respaldo rubrica seguridad tarea trabajo xlsx"><summary>¿Cómo importo las calificaciones desde Google Classroom?</summary><div class="ay-resp"><ol>
 <li>En Classroom abre la clase, ve a la pestaña <strong>Calificaciones</strong> y exporta las notas: descárgalas como CSV, o cópialas a una hoja de cálculo de Google y descárgala como Excel (.xlsx). Los nombres exactos de las opciones pueden variar.</li>
 <li>En EduEval entra en <strong>Corrector de Tareas</strong>, elige la actividad y pulsa <strong>Importar calificaciones Classroom (.xlsx/.csv)</strong>.</li>
@@ -2005,7 +2006,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.49 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.50 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -5204,6 +5205,7 @@ SOFTWARE.</pre></details>
                 updateAllViews();
                 cargarRubricaCorrector();
                 showToast(`Importación completada: ${coincidentes.length} exámenes actualizados${analisis.noEncontrados ? `; ${analisis.noEncontrados} filas no encontradas` : ''}.`, 'success');
+                avisarRubricaSinCriteriosTrasImportar(actividad);
             } catch (err) {
                 if (!persistida) { appState = estadoAnterior; updateAllViews(); cargarRubricaCorrector(); }
                 console.error('Error al importar notas de examen desde Moodle', err);
@@ -5479,6 +5481,7 @@ SOFTWARE.</pre></details>
                     `Importación Moodle completada: ${calificadosCount} calificados${noEncontradosCount > 0 ? ` (${noEncontradosCount} no encontrados)` : ''}.`,
                     "success"
                 );
+                avisarRubricaSinCriteriosTrasImportar(actividad);
             } catch (err) {
                 if (!importacionPersistida) {
                     appState = estadoAnteriorEnMemoria;
@@ -5493,6 +5496,28 @@ SOFTWARE.</pre></details>
                     btn.innerHTML = origHtml;
                 }
             }
+        }
+
+        // v2.50: tras importar notas, si hay ítems de la rúbrica sin criterios, se avisa de que esas notas no cuentan en criterios,
+        // informes ni Séneca hasta vincularlos, y se ofrece abrir «Asignar Criterios a Rúbrica».
+        async function avisarRubricaSinCriteriosTrasImportar(actividad) {
+            if (actividad?.tipo === 'examen') {
+                const ejercicios = Array.isArray(actividad.ejercicios) ? actividad.ejercicios : [];
+                const sinCriterioEj = ejercicios.filter(ej => !(ej.criteriosIds || []).filter(Boolean).length).length;
+                if (sinCriterioEj) showToast(`Notas guardadas, pero ${sinCriterioEj} de ${ejercicios.length} ejercicios del examen no tienen criterios: no cuentan en criterios, informes ni Séneca hasta que los vincules al editar el examen (las notas ya importadas contarán entonces).`, 'info', 12000);
+                return;
+            }
+            const rubrica = Array.isArray(actividad?.rubrica) ? actividad.rubrica : [];
+            const sinCriterio = rubrica.filter(item => obtenerCriteriosVinculadosRubrica(item).length === 0);
+            if (!sinCriterio.length) return;
+            const todos = sinCriterio.length === rubrica.length;
+            const ok = await pedirConfirmacionApp(
+                'Falta vincular criterios',
+                `Las notas se han guardado, pero ${todos ? 'ningún ítem de la rúbrica tiene' : `${sinCriterio.length} de ${rubrica.length} ítems de la rúbrica no tienen`} criterios de evaluación vinculados. Hasta que los vincules, ${todos ? 'estas notas no cuentan' : 'esos ítems no cuentan'} en las notas por criterio, los informes ni la exportación a Séneca. Al vincularlos, las notas ya importadas empezarán a contar sin volver a importar. ¿Quieres asignarlos ahora?`,
+                'Asignar criterios ahora', 'amber');
+            if (!ok) return;
+            abrirEditorRubrica(actividad.id);
+            abrirPanelAsignarCriteriosRubrica();
         }
 
         async function asignarCriteriosLOMLOEItemsMoodle(actividad, items) {
@@ -6184,7 +6209,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.49', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.50', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -9428,11 +9453,34 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         }
         // Rúbrica con la que se calcula una evaluación: niveles y vínculos de su copia guardada y pesos de la rúbrica actual de la actividad.
         // Los pesos actuales solo se aplican si todos los ítems de la copia siguen existiendo (por id); si no, se usa la copia tal cual.
+        // v2.50: igual que en las rúbricas, los criterios de cada ejercicio son los que tiene ahora en el examen (si sigue en él).
+        function ejerciciosParaCalculo(ev, act) {
+            const actuales = act?.tipo === 'examen' && Array.isArray(act.ejercicios) ? act.ejercicios : null;
+            if (!Array.isArray(ev?.examenSnapshot)) return actuales;
+            if (!actuales) return ev.examenSnapshot;
+            const porId = new Map(actuales.map(ej => [String(ej.id), ej]));
+            return ev.examenSnapshot.map(ej => {
+                const a = porId.get(String(ej.id));
+                return a ? { ...ej, criteriosIds: [...(a.criteriosIds || [])] } : ej;
+            });
+        }
+
         function rubricaParaCalculo(ev, act) {
             const actual = Array.isArray(act?.rubrica) ? act.rubrica : [];
-            const base = Array.isArray(ev?.rubricaSnapshot) ? ev.rubricaSnapshot : actual;
-            if (base === actual || !rubricaTienePesos(actual)) return base;
+            const snapshot = Array.isArray(ev?.rubricaSnapshot) ? ev.rubricaSnapshot : actual;
+            if (snapshot === actual) return snapshot;
             const porId = new Map(actual.map(item => [String(item.id), item]));
+            // v2.50: los criterios de cada ítem son los que tiene ahora en la rúbrica (si el ítem sigue en ella). Así cuentan las
+            // notas guardadas antes de vincular criterios (p. ej., importadas de Moodle). Niveles y puntuaciones salen de la copia.
+            const base = !snapshot.some(item => porId.has(String(item.id))) ? snapshot : snapshot.map(item => {
+                const a = porId.get(String(item.id));
+                if (!a) return item;
+                const copia = { ...item, criteriosOficialesIds: obtenerCriteriosVinculadosRubrica(a) };
+                delete copia.criterioOficialId;
+                if (a.pesosCriterios && typeof a.pesosCriterios === 'object') copia.pesosCriterios = a.pesosCriterios; else delete copia.pesosCriterios;
+                return copia;
+            });
+            if (!rubricaTienePesos(actual)) return base;
             if (!base.every(item => porId.has(String(item.id)))) return base;
             return base.map(item => {
                 const a = porId.get(String(item.id));
@@ -9523,7 +9571,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const destino = aportes;
             const fin = () => ({ aportes: Object.fromEntries(Object.entries(aportes).filter(([, l]) => l.length).map(([cid, l]) => [cid, l[0]])), evidencias: detalleEvidencias });
             {
-                const ejerciciosExamen = Array.isArray(ev.examenSnapshot) ? ev.examenSnapshot : (act?.tipo === 'examen' ? act.ejercicios : null);
+                const ejerciciosExamen = ejerciciosParaCalculo(ev, act);
                 if (Array.isArray(ejerciciosExamen) && ejerciciosExamen.length > 0) {
                     const puntuacionesExamen = ev.notaSoloFinal
                         ? Object.fromEntries(ejerciciosExamen.map(ej => [ej.id, Number(ev.notaFinal) || 0]))
@@ -12906,7 +12954,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.49', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.50', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
