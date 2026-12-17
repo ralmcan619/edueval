@@ -577,7 +577,7 @@ async function comprobacionesNavegador() {
       appState.evaluaciones.push(
         { id: 'ns-v1', actividadId: 'ns-r1', alumnoId: 'ns-a1', puntuaciones: { i1: 8, i2: 6 }, notaFinal: 7 },
         { id: 'ns-v2', actividadId: 'ns-r1', alumnoId: 'ns-a2', puntuaciones: { i1: 0.5, i2: 7 }, notaFinal: 3.75 },
-        { id: 'ns-v3', actividadId: 'ns-r1', alumnoId: 'ns-a3', puntuaciones: { i1: 9, i2: 9 }, notaFinal: 9, estadoEvaluacion: 'no_entregada' },
+        { id: 'ns-v3', actividadId: 'ns-r1', alumnoId: 'ns-a3', puntuaciones: { i1: 0, i2: 0 }, notaFinal: 0, estadoEvaluacion: 'no_entregada' },   // v2.57: como la deja «No entregado» (mínimos)
         { id: 'ns-v4', actividadId: 'ns-r1', alumnoId: 'ns-a4', puntuaciones: { i1: 9, i2: 9 }, notaFinal: 9 },
         { id: 'ns-v5', actividadId: 'ns-e1', alumnoId: 'ns-a1', puntuacionesEjercicios: { e1: 3, e2: 6 }, notaFinal: 9 },
         { id: 'ns-v6', actividadId: 'ns-t2', alumnoId: 'ns-a1', puntuaciones: { i1: 5 }, notaFinal: 5 });
@@ -601,17 +601,27 @@ async function comprobacionesNavegador() {
       document.getElementById('notsen-minimo1').checked = true;
       analizarNotasSeneca(false);
       o.contadorOtraVez = document.getElementById('notsen-contador').textContent;
+      // v2.57: «Enviar también las No entregada» viene marcada; desmarcada, como antes (no se envían y se avisa en rojo)
+      o.noEntMarcada = document.getElementById('notsen-noentregadas').checked;
+      document.getElementById('notsen-noentregadas').checked = false;
+      analizarNotasSeneca(false);
+      o.sinNoEnt = { contador: document.getElementById('notsen-contador').textContent, avisos: document.getElementById('notsen-avisos').textContent.replace(/\s+/g, ' '),
+        rojo: !!document.querySelector('#notsen-avisos details.bg-rose-50'), notas: JSON.stringify(estadoNotasSeneca.filas.find(f => f.act.id === 'ns-r1').an.notas.map(n => n.alumnoId)) };
+      document.getElementById('notsen-noentregadas').checked = true;
+      analizarNotasSeneca(false);
       // Informes: la refactorización no cambia la nota por criterio
       const inf = calcularNotasCriteriosAlumno('ns-a1', m, '1');
       o.informe = { k1: inf.k1 && inf.k1.media, k2: inf.k2 && inf.k2.media, k3: inf.k3 && inf.k3.media };
       return o;
     });
-    ok(notas.abierto && notas.filas.filter(f => /Práctica redes|Examen tema 1/.test(f)).length === 2 && !notas.filas.some(f => /Otra evaluación/.test(f)) && notas.marcadas === 2 && /Notas por criterio que se enviarán: 6/.test(notas.contador) && !notas.boton && /alumnos \(pruebas\)/.test(notas.grupo),
+    ok(notas.abierto && notas.filas.filter(f => /Práctica redes|Examen tema 1/.test(f)).length === 2 && !notas.filas.some(f => /Otra evaluación/.test(f)) && notas.marcadas === 2 && /Notas por criterio que se enviarán: 8/.test(notas.contador) && !notas.boton && /alumnos \(pruebas\)/.test(notas.grupo),
       'Notas Séneca: el asistente lista las actividades de la evaluación y cuenta las notas que se enviarán', JSON.stringify(notas));
-    ok(/sin vincular con Séneca: 1/.test(notas.avisos) && /DIG\.9\.9\.9/.test(notas.avisos) && /menores que 1 que se enviarán como 1: 1/.test(notas.avisos) && /No entregadas: 1/.test(notas.avisos),
+    ok(/sin vincular con Séneca: 1/.test(notas.avisos) && /DIG\.9\.9\.9/.test(notas.avisos) && /menores que 1 que se enviarán como 1: 1/.test(notas.avisos) && /No entregadas que se enviarán: 1/.test(notas.avisos) && /Prueba Tres/.test(notas.avisos),
       'Notas Séneca: avisa de criterios sin vincular, notas menores que 1 (se envían como 1) y no entregadas', notas.avisos);
-    ok(notas.minimo1 && /que se enviarán: 5/.test(notas.sinMinimo.contador) && /menores que 1 que no se envían: 1/.test(notas.sinMinimo.avisos) && notas.sinMinimo.notas === JSON.stringify([{ alumnoId: '1000001', criterios: { 15562: 8, 15568: 6 } }, { alumnoId: '1000002', criterios: { 15568: 7 } }]) && notas.sinMinimo.marcadas === 2 && /que se enviarán: 6/.test(notas.contadorOtraVez),
+    ok(notas.minimo1 && /que se enviarán: 7/.test(notas.sinMinimo.contador) && /menores que 1 que no se envían: 1/.test(notas.sinMinimo.avisos) && notas.sinMinimo.notas === JSON.stringify([{ alumnoId: '1000001', criterios: { 15562: 8, 15568: 6 } }, { alumnoId: '1000002', criterios: { 15568: 7 } }, { alumnoId: '1000003', criterios: { 15562: 1, 15568: 1 } }]) && notas.sinMinimo.marcadas === 2 && /que se enviarán: 8/.test(notas.contadorOtraVez),
       'Notas Séneca: «Enviar como 1» viene marcada; desmarcada, la nota menor que 1 no se envía y se avisa', JSON.stringify([notas.minimo1, notas.sinMinimo, notas.contadorOtraVez]));
+    ok(notas.noEntMarcada && /que se enviarán: 6/.test(notas.sinNoEnt.contador) && /No entregadas que no se envían: 1/.test(notas.sinNoEnt.avisos) && /media de Séneca saldrá más alta/.test(notas.sinNoEnt.avisos) && notas.sinNoEnt.rojo
+      && notas.sinNoEnt.notas === '["1000001","1000002"]', 'Notas Séneca: las no entregadas se envían de serie; desmarcando la casilla no se envían y se avisa', JSON.stringify(notas.sinNoEnt));
     ok(notas.informe.k1 === 7.75 && notas.informe.k2 === 10 && notas.informe.k3 === 6, 'Notas Séneca: los informes calculan igual que antes', JSON.stringify(notas.informe));
     const pedir = () => pagina.evaluate(() => new Promise(res => {
       const id = 'pedir-' + Math.random();
@@ -627,10 +637,10 @@ async function comprobacionesNavegador() {
     const porRef = ref => paq && paq.actividades.find(a => a.ref === ref);
     ok(sinPreparar?.ok === false && /Preparar para la extensión/.test(sinPreparar.error) && paquete?.ok === true && paq.formato === 'edueval-seneca-notas' && paq.grupoId === '30000001' && paq.trimestre === '1' && paq.entorno === 'formacion' && paq.actividades.length === 2,
       'Notas Séneca: la extensión solo recibe notas después de «Preparar»', JSON.stringify(sinPreparar));
-    ok(JSON.stringify(porRef('ns-r1')?.notas) === JSON.stringify([{ alumnoId: '1000001', criterios: { 15562: 8, 15568: 6 } }, { alumnoId: '1000002', criterios: { 15562: 1, 15568: 7 } }])
+    ok(JSON.stringify(porRef('ns-r1')?.notas) === JSON.stringify([{ alumnoId: '1000001', criterios: { 15562: 8, 15568: 6 } }, { alumnoId: '1000002', criterios: { 15562: 1, 15568: 7 } }, { alumnoId: '1000003', criterios: { 15562: 1, 15568: 1 } }])
       && JSON.stringify(porRef('ns-e1')?.notas) === JSON.stringify([{ alumnoId: '1000001', criterios: { 15562: 7.5, 15563: 10 } }])
       && porRef('ns-r1').descripcion === 'Práctica redes' && porRef('ns-r1').descripcionCorta === 'Práctica redes' && porRef('ns-e1').tipo === 'examen' && porRef('ns-e1').criterios.map(c => c.codigo).join() === 'DIG.4.1.1,DIG.4.1.2',
-      'Notas Séneca: nota de cada criterio por actividad con identificadores de Séneca; la nota < 1 va como 1 y sin no entregadas', JSON.stringify(paq && paq.actividades));
+      'Notas Séneca: nota de cada criterio por actividad con identificadores de Séneca; la nota < 1 y la no entregada van como 1', JSON.stringify(paq && paq.actividades));
     ok(paq && !/Prueba (Uno|Dos|Tres)|"Ana"|Luis|Vínculo/.test(JSON.stringify(paq)), 'Notas Séneca: el paquete no lleva nombres del alumnado');
     const informe = datos => enviar({ tipo: 'edueval-seneca/resultado-notas', id: 'res-' + JSON.stringify(datos).length + Math.random(), datos });
     const malo = await informe({ paqueteId: 'otro', actividades: [] });
