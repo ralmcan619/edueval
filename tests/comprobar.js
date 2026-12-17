@@ -212,7 +212,21 @@ async function comprobacionesNavegador() {
     ok(/\.xlsx$/.test(pl.nombre) && JSON.stringify(hojas) === '["Rúbrica","Instrucciones","Criterios"]' && !p.bloqueado, 'Plantilla Excel: hojas Rúbrica, Instrucciones y Criterios, y se importa sin errores', JSON.stringify(hojas) + ' ' + p.texto.slice(0, 200));
     await pagina.evaluate(() => cargarImportacionRubricaEnEditor());
     const antes = await pagina.evaluate(() => JSON.stringify(tempRubricaEditorState.map(({ id, ...x }) => x)));
-    const ex = await bajar(() => exportarRubricaFormatoImportacion('xlsx'));
+    // v2.59: «Exportar rúbrica» abre un panel con Excel, CSV, JSON y Classroom (el de importar ya no lleva estas opciones)
+    await pagina.click('#btn-exportar-rubrica');
+    const pe = await pagina.evaluate(() => ({ visible: !document.getElementById('panel-exportar-rubrica').classList.contains('hidden'), importar: document.getElementById('panel-importar-rubrica').classList.contains('hidden'),
+      opciones: [...document.querySelectorAll('#panel-exportar-rubrica [data-exportar-rubrica]')].map(b => b.dataset.exportarRubrica + (b.disabled ? ':off' : '')),
+      aviso: !document.getElementById('exportar-rubrica-aviso').classList.contains('hidden'), enImportar: document.querySelectorAll('#panel-importar-rubrica [data-onclick*="exportarRubrica"]').length }));
+    const [descarga] = await Promise.all([pagina.waitForEvent('download', { timeout: 10000 }), pagina.click('#panel-exportar-rubrica [data-exportar-rubrica="xlsx"]')]);
+    const ex = { nombre: descarga.suggestedFilename(), buffer: fs.readFileSync(await descarga.path()) };
+    const peVacia = await pagina.evaluate(() => {
+      const guardada = tempRubricaEditorState; cerrarPanelExportarRubrica(); tempRubricaEditorState = []; abrirPanelExportarRubrica();
+      const o = { aviso: !document.getElementById('exportar-rubrica-aviso').classList.contains('hidden'), todasOff: [...document.querySelectorAll('#panel-exportar-rubrica [data-exportar-rubrica]')].every(b => b.disabled) };
+      tempRubricaEditorState = guardada; abrirPanelImportarRubrica(); o.cierraAlImportar = document.getElementById('panel-exportar-rubrica').classList.contains('hidden'); cancelarImportarRubrica();
+      return o;
+    });
+    ok(pe.visible && pe.importar && JSON.stringify(pe.opciones) === '["xlsx","csv","json","classroom"]' && !pe.aviso && pe.enImportar === 0 && /\.xlsx$/.test(ex.nombre) && peVacia.aviso && peVacia.todasOff && peVacia.cierraAlImportar,
+      'Exportar rúbrica: un botón abre las opciones (Excel, CSV, JSON y Classroom); sin ítems avisa y no deja exportar', JSON.stringify({ pe, peVacia, nombre: ex.nombre }));
     await pagina.evaluate(() => abrirPanelImportarRubrica());
     p = await subir(ex.nombre, ex.buffer);
     await pagina.evaluate(() => cargarImportacionRubricaEnEditor());

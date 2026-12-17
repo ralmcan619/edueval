@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-GsXUxbrQ2kWvTs0fIYHdcrW9o4mCZw4dsmlpU6CH6DA='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-QnaMIf0UmC9+0zP8ssflRvosuK66xow3mM3/J4VyGPk='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.58 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.59 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1394,6 +1394,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li><strong>Copiar rúbrica desde…:</strong> en el diseñador, el desplegable copia la rúbrica de otra actividad.</li>
 <li><strong>Crear Rúbrica con IA:</strong> Gemini propone ítems, niveles y criterios a partir del enunciado. Revísala siempre antes de guardar. Necesita la clave API (véase «Inteligencia artificial»).</li>
 <li><strong>Desde Moodle:</strong> al importar un informe de Moodle puedes crear la rúbrica con sus columnas (véase «Importar correcciones»).</li>
+<li><strong>Editarla fuera de EduEval:</strong> pulsa <strong>Exportar rúbrica</strong> y elige <strong>Excel</strong> (o CSV o JSON). Se descarga con el mismo formato que la plantilla: ítems, pesos, criterios con su reparto y niveles. Cámbiala en Excel, LibreOffice o Google Sheets, guárdala y cárgala con <strong>Importar rúbrica</strong> («Reemplazar la rúbrica actual»). No se guarda nada hasta que pulses <strong>Guardar Rúbrica</strong>.</li>
 </ul></div></details>
                         <details class="ay-item" id="ay-q-4-6" data-kw="asignar vincular enlazar criterio criterios rubrica item items tabla evaluacion lomloe gemini ia inteligencia artificial sugerir"><summary>¿Cómo asigno los criterios a los ítems de una rúbrica de una vez?</summary><div class="ay-resp"><p>Cuando la rúbrica ya está cargada (hecha a mano, importada, copiada o creada con IA), en el <strong>Diseñador de Rúbrica</strong> pulsa <strong>Asignar Criterios a Rúbrica</strong>:</p>
 <ol>
@@ -1474,7 +1475,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <div class="ay-aviso"><strong>Solo se importa la nota final.</strong> Classroom no exporta las puntuaciones de cada ítem de la rúbrica, así que los ítems quedan sin puntuar y esa nota se aplica por igual a todos los criterios LOMLOE vinculados a la actividad. La nota se convierte a base 10 con la puntuación máxima de la tarea que indica el archivo.</div>
 <p>Por defecto <strong>no se sobrescriben</strong> las correcciones que ya tienes hechas con rúbrica; hay una casilla para forzarlo (se perdería su detalle). Si después abres a un alumno y lo corriges con la rúbrica, esa corrección detallada sustituye a la importada.</p></div></details>
                         <details class="ay-item" id="ay-q-6-2" data-kw="actividad calculo calificacion calificaciones criterio criterios csv evaluacion excel hoja nota notas plantilla puntuacion rubrica tarea trabajo xlsx"><summary>¿Cómo llevo una rúbrica de EduEval a Classroom?</summary><div class="ay-resp"><ol>
-<li>Abre la rúbrica de la actividad (<strong>Rúbrica</strong>) y pulsa <strong>Exportar para Classroom</strong>. Se descarga un archivo Excel con el formato de importación de Classroom.</li>
+<li>Abre la rúbrica de la actividad (<strong>Rúbrica</strong>), pulsa <strong>Exportar rúbrica</strong> y elige <strong>Google Classroom</strong>. Se descarga un archivo Excel con el formato de importación de Classroom.</li>
 <li><strong>Súbelo a Google Drive</strong> y ábrelo; elige <strong>Archivo → Guardar como hoja de cálculo de Google</strong>. Classroom solo importa hojas de cálculo de Google, no archivos Excel.</li>
 <li>En Classroom, en la tarea, abre la rúbrica y elige <strong>Importar desde hoja de cálculo</strong>, seleccionando esa hoja.</li>
 </ol>
@@ -2017,7 +2018,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.58 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.59 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -2479,8 +2480,8 @@ SOFTWARE.</pre></details>
                         <button type="button" id="btn-asignar-criterios-rubrica" data-onclick="abrirPanelAsignarCriteriosRubrica()" title="Marca en una tabla qué criterios de evaluación evalúa cada ítem de la rúbrica" class="bg-slate-700 hover:bg-slate-800 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
                             <i class="fa-solid fa-link mr-1.5"></i> Asignar Criterios a Rúbrica
                         </button>
-                        <button type="button" id="btn-exportar-rubrica-classroom" data-onclick="exportarRubricaClassroom()" title="Descarga la rúbrica en el formato de hoja de cálculo que Google Classroom permite importar" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
-                            <i class="fa-solid fa-file-export mr-1.5"></i> Exportar para Classroom
+                        <button type="button" id="btn-exportar-rubrica" data-onclick="abrirPanelExportarRubrica()" title="Descarga la rúbrica para editarla y volver a importarla, o para Google Classroom" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
+                            <i class="fa-solid fa-file-export mr-1.5"></i> Exportar rúbrica
                         </button>
                         <button type="button" id="btn-editor-rubrica-ia" data-onclick="generarRubricaDesdeEditorIA()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center shadow-sm">
                             <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Crear Rúbrica con IA
@@ -2488,6 +2489,35 @@ SOFTWARE.</pre></details>
                         <button type="button" data-onclick="addCriterioRubrica()" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition flex items-center">
                             <i class="fa-solid fa-plus mr-1.5"></i> Añadir Criterio a la Rúbrica
                         </button>
+                    </div>
+                </div>
+
+                <div id="panel-exportar-rubrica" class="hidden p-4 rounded-xl border border-emerald-200 bg-emerald-50 space-y-3">
+                    <div class="flex flex-wrap justify-between items-start gap-2">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800"><i class="fa-solid fa-file-export text-emerald-600 mr-1.5"></i>Exportar rúbrica</p>
+                            <p class="text-[11px] text-slate-600">Descarga la rúbrica que ves en el editor (también los cambios aún sin guardar).</p>
+                        </div>
+                        <button type="button" data-onclick="cerrarPanelExportarRubrica()" class="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cerrar</button>
+                    </div>
+                    <div id="exportar-rubrica-aviso" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2 text-xs">La rúbrica no tiene ítems con niveles: añade alguno antes de exportar.</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="bg-white border border-slate-200 rounded-lg p-3 space-y-2">
+                            <p class="font-bold text-slate-800">Para editarla y volver a importarla</p>
+                            <p class="text-[11px] text-slate-600">Mismo formato que la plantilla: ítems, pesos, criterios con su reparto y niveles. Cámbiala fuera y cárgala con «Importar rúbrica».</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" data-exportar-rubrica="xlsx" data-onclick="exportarRubricaFormatoImportacion('xlsx')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold disabled:opacity-40"><i class="fa-solid fa-file-excel mr-1"></i>Excel (recomendado)</button>
+                                <button type="button" data-exportar-rubrica="csv" data-onclick="exportarRubricaFormatoImportacion('csv')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40">CSV</button>
+                                <button type="button" data-exportar-rubrica="json" data-onclick="exportarRubricaFormatoImportacion('json')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40">JSON</button>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-lg p-3 space-y-2">
+                            <p class="font-bold text-slate-800">Para otras aplicaciones</p>
+                            <p class="text-[11px] text-slate-600">Hoja de cálculo que Google Classroom permite importar. No sirve para volver a cargarla en EduEval.</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" id="btn-exportar-rubrica-classroom" data-exportar-rubrica="classroom" data-onclick="exportarRubricaClassroom()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"><i class="fa-solid fa-graduation-cap mr-1"></i>Google Classroom</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -2501,9 +2531,6 @@ SOFTWARE.</pre></details>
                             <button type="button" data-onclick="descargarPlantillaRubrica('xlsx')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-download mr-1"></i>Plantilla Excel</button>
                             <button type="button" data-onclick="descargarPlantillaRubrica('csv')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-download mr-1"></i>Plantilla CSV</button>
                             <button type="button" data-onclick="descargarPlantillaRubrica('json')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-download mr-1"></i>Plantilla JSON</button>
-                            <button type="button" data-onclick="exportarRubricaFormatoImportacion('xlsx')" title="Descarga esta rúbrica en el formato de la plantilla para editarla fuera y volver a importarla" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-file-export mr-1"></i>Esta rúbrica (Excel)</button>
-                            <button type="button" data-onclick="exportarRubricaFormatoImportacion('csv')" title="Descarga esta rúbrica en el formato de la plantilla para editarla fuera y volver a importarla" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-file-export mr-1"></i>Esta rúbrica (CSV)</button>
-                            <button type="button" data-onclick="exportarRubricaFormatoImportacion('json')" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-file-export mr-1"></i>Esta rúbrica (JSON)</button>
                         </div>
                     </div>
                     <input type="file" id="file-importar-rubrica" accept=".xlsx,.xls,.ods,.csv,.json,.txt,.tsv" aria-label="Archivo de rúbrica" class="w-full border border-slate-300 bg-white rounded-lg p-2 text-xs" data-onchange="procesarArchivoImportarRubrica(event)">
@@ -2536,7 +2563,7 @@ SOFTWARE.</pre></details>
                         <button type="button" id="btn-aplicar-asignar-criterios" data-onclick="aplicarAsignarCriteriosRubrica()" class="px-3 py-1.5 text-xs font-semibold bg-brand-600 text-white rounded-lg hover:bg-brand-700">Aplicar a la rúbrica</button>
                     </div>
                 </div>
-                <p class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info mr-1"></i> «Exportar para Classroom» descarga un archivo Excel. Para importarlo, súbelo antes a Google Drive y conviértelo en hoja de cálculo de Google (Archivo → Guardar como hoja de cálculo de Google).</p>
+                <p class="text-[11px] text-slate-500"><i class="fa-solid fa-circle-info mr-1"></i> En «Exportar rúbrica», la opción «Google Classroom» descarga un archivo Excel. Para importarlo, súbelo antes a Google Drive y conviértelo en hoja de cálculo de Google (Archivo → Guardar como hoja de cálculo de Google).</p>
                 <div id="lista-criterios-rubrica-editor" class="space-y-4">
                     <!-- JS Injected Criteria Rows -->
                 </div>
@@ -6264,7 +6291,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.58', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.59', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -9002,7 +9029,21 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             cancelarImportarRubrica();
             if (!visible) panel.classList.remove('hidden');
         }
+        // v2.59: «Exportar rúbrica» reúne las exportaciones: formato de la plantilla (para editarla y volver a importarla) y Classroom.
+        function abrirPanelExportarRubrica() {
+            const panel = document.getElementById('panel-exportar-rubrica');
+            if (!panel) return;
+            const visible = !panel.classList.contains('hidden');
+            cancelarImportarRubrica();   // cierra también este panel
+            if (visible) return;
+            const vacia = !(tempRubricaEditorState || []).some(it => Array.isArray(it.niveles) && it.niveles.length);
+            document.getElementById('exportar-rubrica-aviso')?.classList.toggle('hidden', !vacia);
+            panel.querySelectorAll('[data-exportar-rubrica]').forEach(b => { b.disabled = vacia; });
+            panel.classList.remove('hidden');
+        }
+        function cerrarPanelExportarRubrica() { document.getElementById('panel-exportar-rubrica')?.classList.add('hidden'); }
         function cancelarImportarRubrica() {
+            cerrarPanelExportarRubrica();
             estadoImportRubrica = null;
             const panel = document.getElementById('panel-importar-rubrica');
             if (panel) panel.classList.add('hidden');
@@ -13382,7 +13423,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.58', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.59', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
