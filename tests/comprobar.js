@@ -1237,6 +1237,70 @@ async function comprobacionesNavegador() {
     ok(cs.modal && JSON.stringify(cs.items) === JSON.stringify([['cs-a1', textoCs]]) && cs.copiaUno === textoCs && cs.copiaTodos === 'Prueba, Zeta\n' + textoCs,
       'Comentario de suspenso: la vista de grupo lista solo a los suspensos con su comentario y permite copiarlos', JSON.stringify(cs));
 
+    // ===== Criterios de Séneca por grupo (v2.56): Bachillerato con modalidades (CyT y HCS). Datos inventados; se restaura el estado =====
+    const GA = '40000001', GH = '40000002';   // grupo de Séneca de CyT y de HCS
+    const leerBt = (grupo, ids) => ({ formato: 'edueval-seneca-criterios', version: 1, entorno: 'produccion', cursoAcademico: '2026-2027', grupo: { id: grupo, texto: '1º Bach / TICO / ' + grupo }, materia: 'TICO',
+      configuracion: { sistemaCriterial: true, categorias: ['EDUEVAL'] }, competencias: [], criterios: [{ id: ids[0], codigo: 'TICO.1.1', texto: 'Reconocer el proceso.' }, { id: ids[1], codigo: 'TICO.1.2', texto: 'Otro.' }] });
+    const bt = await pagina.evaluate(({ GA, GH, hcs }) => {
+      window.__btGuardado = JSON.parse(JSON.stringify(appState));
+      closeModals();
+      appState.materias.push({ id: 'bt-m', nombre: 'TIC I', curso: '1º Bach' });
+      const viejo = id => ({ criterioId: id, codigo: '', entorno: 'produccion', curso: '2026-2027', vinculado: '2026-12-01' });   // vínculo anterior a v2.56 (sin grupos)
+      appState.criterios.push({ id: 'bt1', codigo: 'TICO.1.1', materiaId: 'bt-m', competencia: 'CE1', enunciado: 'Uno', peso: null, estado: 'activo', seneca: { ...viejo('501'), codigo: 'TICO.1.1' } },
+        { id: 'bt2', codigo: 'TICO.1.2', materiaId: 'bt-m', competencia: 'CE1', enunciado: 'Dos', peso: null, estado: 'activo', seneca: { ...viejo('502'), codigo: 'TICO.1.2' } });
+      const deMat = () => appState.criterios.filter(c => c.materiaId === 'bt-m');
+      const d = validarCriteriosSeneca(hcs).datos;
+      const o = {};
+      o.antes = emparejarCriteriosSeneca(d.criterios, deMat(), 'produccion').map(f => f.tipo);                 // sin grupo: como antes (no se podía)
+      o.hcs = emparejarCriteriosSeneca(d.criterios, deMat(), 'produccion', GH).map(f => `${f.tipo}:${f.destino}:${/otro grupo/.test(f.aviso)}`);
+      openModalCriteriosSeneca();
+      document.getElementById('critsen-materia').value = 'bt-m';
+      _cargarCriteriosSeneca(d, 'archivo');
+      document.getElementById('critsen-materia').value = 'bt-m'; analizarCriteriosSeneca();
+      o.contador = document.getElementById('critsen-contador').textContent;
+      window.__btGuardar = guardarCriteriosSeneca();
+      return o;
+    }, { GA, GH, hcs: leerBt(GH, ['601', '602']) });
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    await pagina.click('#btn-confirm-app-aceptar');
+    const bt2 = await pagina.evaluate(async ({ GA, GH, hcs, cyt }) => {
+      await window.__btGuardar; delete window.__btGuardar;
+      const c = id => appState.criterios.find(x => x.id === id);
+      const deMat = () => appState.criterios.filter(x => x.materiaId === 'bt-m');
+      const o = { bt1: { seneca: c('bt1').seneca.criterioId, otros: (c('bt1').senecaOtros || []).map(v => `${v.criterioId}:${(v.grupos || []).join('+')}`) } };
+      o.relecturaHcs = emparejarCriteriosSeneca(validarCriteriosSeneca(hcs).datos.criterios, deMat(), 'produccion', GH).map(f => f.tipo + (f.ampliar ? '+' : ''));
+      o.relecturaCyt = emparejarCriteriosSeneca(validarCriteriosSeneca(cyt).datos.criterios, deMat(), 'produccion', GA).map(f => f.tipo + (f.ampliar ? '+' : ''));
+      o.paraGrupo = [GA, GH, '40000009'].map(g => vinculoCriterioParaGrupo(c('bt1'), 'produccion', g)?.criterioId || null);
+      // Vínculos nuevos (con grupos) en dos modalidades: otro grupo no sabe cuál usar hasta leerlo allí
+      const nuevo = { id: 'bt9', codigo: 'TICO.9.9', seneca: { criterioId: '701', entorno: 'produccion', grupos: [GA] }, senecaOtros: [{ criterioId: '801', entorno: 'produccion', grupos: [GH] }] };
+      o.ambiguo = vinculoCriterioParaGrupo(nuevo, 'produccion', '40000003');
+      o.ampliar = emparejarCriteriosSeneca([{ id: '701', codigo: 'TICO.9.9', texto: '' }], [nuevo], 'produccion', '40000003').map(f => f.tipo + (f.ampliar ? '+' : ''));
+      // Enviar notas: cada grupo de Séneca recibe el identificador de su modalidad
+      const sen = (id, g) => ({ alumnoId: id, matricula: '2' + id, grupoId: g, unidad: '1º Bach B', curso: '2026-2027', entorno: 'produccion', vinculado: '2026-12-01' });
+      appState.alumnos.push({ id: 'bt-a1', nombre: 'Uno', apellidos: 'BT', grupo: '1B', materiaId: 'bt-m', seneca: sen('3000001', GA) }, { id: 'bt-a2', nombre: 'Dos', apellidos: 'BT', grupo: '1B', materiaId: 'bt-m', seneca: sen('3000002', GH) });
+      const act = { id: 'bt-r1', titulo: 'Práctica', tipo: 'rubrica', materiaId: 'bt-m', trimestre: '1', rubrica: [{ id: 'i1', nombre: 'X', niveles: [{ puntos: 0 }, { puntos: 10 }], criteriosOficialesIds: ['bt1'] }] };
+      appState.actividades.push(act);
+      appState.evaluaciones.push({ id: 'bt-v1', actividadId: 'bt-r1', alumnoId: 'bt-a1', puntuaciones: { i1: 8 }, notaFinal: 8 }, { id: 'bt-v2', actividadId: 'bt-r1', alumnoId: 'bt-a2', puntuaciones: { i1: 6 }, notaFinal: 6 });
+      const grupos = gruposSenecaMateria('bt-m');
+      o.envio = Object.fromEntries(grupos.map(g => { const an = analizarActividadNotasSeneca(act, g, true); return [g.grupoId, { criterios: [...an.criterios.keys()], notas: an.notas, sinVinculo: [...an.sinVinculo] }]; }));
+      // Copia de seguridad: conserva los vínculos de las dos modalidades
+      const copia = JSON.parse(JSON.stringify(appState));
+      o.copiaValida = validarDatosBackup(copia).valido;
+      o.copiaConserva = (normalizarEstado(copia).criterios.find(x => x.id === 'bt1').senecaOtros || []).map(v => v.criterioId);
+      appState = normalizarEstado(window.__btGuardado); delete window.__btGuardado; await saveState(true); closeModals(); updateAllViews();
+      return o;
+    }, { GA, GH, hcs: leerBt(GH, ['601', '602']), cyt: leerBt(GA, ['501', '502']) });
+    ok(JSON.stringify(bt.antes) === '["nuevo","nuevo"]' && JSON.stringify(bt.hcs) === '["codigo:bt1:true","codigo:bt2:true"]' && /Se vincularán: 2/.test(bt.contador),
+      'Criterios Séneca por grupo: el criterio ya vinculado en CyT queda libre para HCS y se avisa', JSON.stringify(bt));
+    ok(bt2.bt1.seneca === '501' && JSON.stringify(bt2.bt1.otros) === `["601:${GH}"]` && JSON.stringify(bt2.relecturaHcs) === '["vinculado","vinculado"]' && JSON.stringify(bt2.relecturaCyt) === '["vinculado","vinculado"]',
+      'Criterios Séneca por grupo: guarda el segundo vínculo sin tocar el primero y las dos lecturas lo reconocen', JSON.stringify(bt2));
+    ok(JSON.stringify(bt2.paraGrupo) === '["501","601","501"]' && bt2.ambiguo === null && JSON.stringify(bt2.ampliar) === '["vinculado+"]',
+      'Criterios Séneca por grupo: al enviar se usa el vínculo del grupo; si hay dudas se pide leerlo en ese grupo', JSON.stringify(bt2));
+    ok(JSON.stringify(bt2.envio[GA]) === '{"criterios":["501"],"notas":[{"alumnoId":"3000001","criterios":{"501":8}}],"sinVinculo":[]}'
+      && JSON.stringify(bt2.envio[GH]) === '{"criterios":["601"],"notas":[{"alumnoId":"3000002","criterios":{"601":6}}],"sinVinculo":[]}',
+      'Criterios Séneca por grupo: cada grupo de Séneca recibe las notas con el criterio de su modalidad', JSON.stringify(bt2.envio));
+    ok(bt2.copiaValida && JSON.stringify(bt2.copiaConserva) === '["601"]', 'Criterios Séneca por grupo: la copia de seguridad conserva los vínculos', JSON.stringify(bt2));
+
     // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
     const vt = await pagina.evaluate(async () => {
       const o = {};

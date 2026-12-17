@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-qre6Sh72hB7cDJLeCKH8Z5reOvH7yqFPPkjuvJ7ODKA='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-EHAEVvKScAd52vR30iHl5lV/LkO8SkxQY2MzggB3FJw='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.55 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.56 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1351,6 +1351,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li>Pulsa <strong>Guardar</strong>. Los criterios vinculados muestran un icono de enlace junto a su código.</li>
 </ol>
 <p>No se borra ni se cambia el texto de ningún criterio. Los criterios activos que queden sin pareja se listan aparte: sus notas no se podrán enviar a Séneca hasta emparejarlos.</p>
+<p><strong>Bachillerato con varias modalidades</strong> (por ejemplo, CyT y HCS, aunque estén en el mismo grupo): Séneca tiene un criterio distinto para cada modalidad, aunque el código y el texto coincidan. Repite los pasos en cada grupo de Séneca («Alumnado de:»): el mismo criterio de EduEval queda vinculado con los de todas las modalidades, y al enviar notas se usa el del grupo elegido. Si al enviar un criterio sale «sin vincular», lee los criterios de Séneca en ese grupo.</p>
 <p class="ay-aviso">El vínculo es lo que permite enviar notas por criterio a Séneca. Los criterios del entorno de pruebas tienen otros identificadores: vuelve a vincular con el Séneca real.</p></div></details>
                         <details class="ay-item solo-seneca" id="ay-q-3-7" data-kw="seneca enviar exportar notas calificaciones calificar actividades criterio criterios extension grabar cuaderno"><summary>¿Cómo envío mis notas a Séneca?</summary><div class="ay-resp"><ol>
 <li>Antes, una vez: vincula el alumnado (<strong>Importar de Séneca</strong>) y los criterios (<strong>Criterios de Séneca</strong>).</li>
@@ -2016,7 +2017,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.55 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.56 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -6262,7 +6263,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.55', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.56', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -6981,7 +6982,7 @@ SOFTWARE.</pre></details>
                         <td class="py-3 px-4 text-center">
                             <input type="checkbox" value="${escaparHtmlSeguro(safeId)}" aria-label="Seleccionar criterio ${escaparHtmlSeguro(c.codigo)}" data-onchange="updateSelectedCriteriosUI()" class="chk-criterio-item rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
                         </td>
-                        <td class="py-3 px-4 font-mono text-xs font-bold text-brand-700 whitespace-nowrap">${escaparHtmlSeguro(c.codigo || '-')}${c.seneca && c.seneca.criterioId ? ` <i class="fa-solid fa-link text-sky-600" title="${escaparHtmlSeguro(textoVinculoCriterioSeneca(c.seneca))}" aria-label="${escaparHtmlSeguro(textoVinculoCriterioSeneca(c.seneca))}"></i>` : ''}</td>
+                        <td class="py-3 px-4 font-mono text-xs font-bold text-brand-700 whitespace-nowrap">${escaparHtmlSeguro(c.codigo || '-')}${c.seneca && c.seneca.criterioId ? ` <i class="fa-solid fa-link text-sky-600" title="${escaparHtmlSeguro(textoVinculosCriterioSeneca(c))}" aria-label="${escaparHtmlSeguro(textoVinculosCriterioSeneca(c))}"></i>` : ''}</td>
                         <td class="py-3 px-4 text-xs font-semibold text-slate-700">${escaparHtmlSeguro(c.competencia || '-')}</td>
                         <td class="py-3 px-4 text-xs text-slate-800">${escaparHtmlSeguro(c.enunciado || '-')}</td>
                         <td class="py-3 px-4 text-center whitespace-nowrap">${pesoBadge}</td>
@@ -11579,31 +11580,72 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             } };
         }
 
-        function _criterioVinculadoEnEntorno(c, entorno) { return !!(c && c.seneca && c.seneca.criterioId && c.seneca.entorno === entorno); }
+        // v2.56: un criterio de EduEval puede tener un vínculo por grupo de Séneca. En Bachillerato, Séneca da a cada modalidad
+        // (CyT, HCS…) su propio criterio (otro identificador) aunque el código y el texto sean iguales. El primer vínculo sigue en
+        // criterio.seneca; los demás van en criterio.senecaOtros = [{ criterioId, codigo, entorno, curso, vinculado, grupos }]
+        // (campo nuevo y opcional: sin él todo funciona como antes). «grupos» = grupos de Séneca (X_GRUALUPROMAT) donde se leyó;
+        // los vínculos anteriores a v2.56 no lo tienen y valen para cualquier grupo.
+        function vinculosSenecaCriterio(c) {
+            if (!c) return [];
+            return [c.seneca, ...(Array.isArray(c.senecaOtros) ? c.senecaOtros : [])].filter(v => v && typeof v === 'object' && v.criterioId);
+        }
+        function _vinculosEnEntorno(c, entorno) { return vinculosSenecaCriterio(c).filter(v => v.entorno === entorno); }
+        function _criterioVinculadoEnEntorno(c, entorno) { return _vinculosEnEntorno(c, entorno).length > 0; }
+        function _vinculoTieneGrupo(v, grupoId) { return Array.isArray(v.grupos) && v.grupos.map(String).includes(String(grupoId)); }
+        // Vínculo que ya ocupa este criterio para una lectura de Séneca (grupo y lista de identificadores leídos).
+        // Sin grupo (archivos antiguos), cualquier vínculo del entorno, como antes de v2.56.
+        function vinculoCriterioEnLectura(c, entorno, ctx) {
+            const vs = _vinculosEnEntorno(c, entorno);
+            if (!ctx || !ctx.grupoId) return vs[0] || null;
+            return vs.find(v => _vinculoTieneGrupo(v, ctx.grupoId))
+                || vs.find(v => !Array.isArray(v.grupos) && ctx.ids && ctx.ids.has(String(v.criterioId)))
+                || null;
+        }
+        // Vínculo que se usa al enviar notas a un grupo de Séneca: el leído en ese grupo; si no, el único sin grupo (anterior a
+        // v2.56); si no, el único identificador que tenga. Si hay varios y ninguno es de ese grupo, no se sabe cuál: null.
+        function vinculoCriterioParaGrupo(c, entorno, grupoId) {
+            const vs = _vinculosEnEntorno(c, entorno);
+            const delGrupo = vs.find(v => _vinculoTieneGrupo(v, grupoId));
+            if (delGrupo) return delGrupo;
+            const unico = lista => { const ids = new Set(lista.map(v => String(v.criterioId))); return ids.size === 1 ? lista[0] : null; };
+            return unico(vs.filter(v => !Array.isArray(v.grupos))) || unico(vs);
+        }
         function criteriosDeMateriaSeneca(materiaId) { return (appState.criterios || []).filter(c => String(c.materiaId) === String(materiaId)); }
 
         function textoVinculoCriterioSeneca(s) {
             if (!s || !s.criterioId) return '';
             return `Vinculado con Séneca: ${s.codigo || ''}${s.entorno === 'produccion' ? '' : ' (entorno de pruebas)'}` + (s.vinculado ? ` · desde ${s.vinculado}` : '');
         }
+        function textoVinculosCriterioSeneca(c) {
+            const n = vinculosSenecaCriterio(c).length;
+            return textoVinculoCriterioSeneca(c && c.seneca) + (n > 1 ? ` · ${n} grupos de Séneca (p. ej., modalidades de Bachillerato)` : '');
+        }
 
         // Empareja los criterios de Séneca con los de una materia. No modifica nada.
         // tipo: vinculado (mismo identificador) | codigo (mismo código) | ambiguo (varios con ese código) | nuevo
-        function emparejarCriteriosSeneca(criteriosSeneca, criteriosMateria, entorno) {
+        // grupoId (v2.56): grupo de Séneca donde se leyeron. Con él, un criterio ya vinculado en otro grupo (otra modalidad de
+        // Bachillerato) sigue libre para este y se le añade un segundo vínculo.
+        function contextoLecturaSeneca(criteriosSeneca, grupoId) { return { grupoId: grupoId ? String(grupoId) : '', ids: new Set((criteriosSeneca || []).map(s => String(s.id))) }; }
+        function emparejarCriteriosSeneca(criteriosSeneca, criteriosMateria, entorno, grupoId) {
+            const ctx = contextoLecturaSeneca(criteriosSeneca, grupoId);
             const porIdSeneca = new Map();
-            criteriosMateria.forEach(c => { if (_criterioVinculadoEnEntorno(c, entorno) && !porIdSeneca.has(String(c.seneca.criterioId))) porIdSeneca.set(String(c.seneca.criterioId), c); });
-            const libres = criteriosMateria.filter(c => !_criterioVinculadoEnEntorno(c, entorno));
+            criteriosMateria.forEach(c => _vinculosEnEntorno(c, entorno).forEach(v => { if (!porIdSeneca.has(String(v.criterioId))) porIdSeneca.set(String(v.criterioId), { c, v }); }));
+            const libres = criteriosMateria.filter(c => !vinculoCriterioEnLectura(c, entorno, ctx));
             return criteriosSeneca.map(s => {
-                const ya = porIdSeneca.get(String(s.id));
-                if (ya) {
+                const yaV = porIdSeneca.get(String(s.id));
+                if (yaV) {
+                    const ya = yaV.c;
                     const distinto = normalizarCodigoCriterio(ya.codigo) !== normalizarCodigoCriterio(s.codigo);
-                    return { s, tipo: 'vinculado', candidatos: [ya.id], destino: ya.id, ok: true, aviso: distinto ? `En EduEval tiene el código ${ya.codigo}. No se cambia.` : '' };
+                    const ampliar = !!(ctx.grupoId && Array.isArray(yaV.v.grupos) && !_vinculoTieneGrupo(yaV.v, ctx.grupoId));
+                    return { s, tipo: 'vinculado', candidatos: [ya.id], destino: ya.id, ok: true, ampliar,
+                        aviso: [distinto ? `En EduEval tiene el código ${ya.codigo}. No se cambia.` : '', ampliar ? 'Se anotará que también vale para este grupo de Séneca.' : ''].filter(Boolean).join(' ') };
                 }
                 const mismos = libres.filter(c => normalizarCodigoCriterio(c.codigo) === normalizarCodigoCriterio(s.codigo));
                 const activos = mismos.filter(c => c.estado !== 'inactivo');
                 const elegidos = activos.length === 1 ? activos : mismos;
+                const otroGrupo = c => _criterioVinculadoEnEntorno(c, entorno) ? 'Ya está vinculado con Séneca en otro grupo (otra modalidad): se le añadirá el de este grupo.' : '';
                 if (elegidos.length === 1) return { s, tipo: 'codigo', candidatos: [elegidos[0].id], destino: elegidos[0].id, ok: true,
-                    aviso: elegidos[0].estado === 'inactivo' ? 'Este criterio está inactivo en EduEval.' : '' };
+                    aviso: [elegidos[0].estado === 'inactivo' ? 'Este criterio está inactivo en EduEval.' : '', otroGrupo(elegidos[0])].filter(Boolean).join(' ') };
                 if (elegidos.length > 1) return { s, tipo: 'ambiguo', candidatos: elegidos.map(c => c.id), destino: '', ok: false, aviso: 'Hay varios criterios con este código en EduEval: elige cuál es.' };
                 return { s, tipo: 'nuevo', candidatos: [], destino: '__nuevo', ok: false, aviso: '' };
             });
@@ -11679,7 +11721,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             }
             const d = e.datos;
             e.materiaId = document.getElementById('critsen-materia').value;
-            e.filas = emparejarCriteriosSeneca(d.criterios, criteriosDeMateriaSeneca(e.materiaId), d.entorno);
+            e.filas = emparejarCriteriosSeneca(d.criterios, criteriosDeMateriaSeneca(e.materiaId), d.entorno, d.grupo.id);
             const partes = [`<div class="bg-slate-50 border border-slate-200 rounded-lg p-2">${e.origen === 'extension' ? '<i class="fa-solid fa-link mr-1"></i>Recibido de la extensión EduEval-Séneca. ' : ''}<strong>Séneca:</strong> ${escaparHtmlSeguro(d.grupo.texto || 'sin grupo')}${d.cursoAcademico ? ' · Curso ' + escaparHtmlSeguro(d.cursoAcademico) : ''} · ${d.criterios.length} criterios</div>`];
             if (d.entorno !== 'produccion') partes.push('<div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-lg p-2"><i class="fa-solid fa-triangle-exclamation mr-1"></i><strong>Criterios del entorno de pruebas de Séneca.</strong> Sus identificadores no sirven para el Séneca real: úsalos solo para probar.</div>');
             const conf = d.configuracion;
@@ -11705,7 +11747,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const tabla = document.getElementById('critsen-tabla');
             const criterios = criteriosDeMateriaSeneca(e.materiaId);
             const porId = new Map(criterios.map(c => [String(c.id), c]));
-            const libres = criterios.filter(c => !_criterioVinculadoEnEntorno(c, e.datos.entorno))
+            const ctxLectura = contextoLecturaSeneca(e.datos.criterios, e.datos.grupo.id);
+            const libres = criterios.filter(c => !vinculoCriterioEnLectura(c, e.datos.entorno, ctxLectura))
                 .sort((a, b) => String(a.codigo || '').localeCompare(String(b.codigo || ''), 'es', { numeric: true }));
             const nombreCrit = c => c ? `${c.codigo || '-'} · ${String(c.enunciado || '').slice(0, 70)}${c.estado === 'inactivo' ? ' (inactivo)' : ''}` : '';
             const filasHtml = e.filas.map((f, i) => {
@@ -11747,7 +11790,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const e = estadoCriteriosSeneca;
             if (!e || !e.materiaId) { caja.innerHTML = ''; return; }
             const elegidos = new Set(e.filas.filter(f => f.tipo === 'vinculado' || f.ok).map(f => String(f.destino)));
-            const sinPareja = criteriosDeMateriaSeneca(e.materiaId).filter(c => c.estado !== 'inactivo' && !elegidos.has(String(c.id)) && !_criterioVinculadoEnEntorno(c, e.datos.entorno))
+            const ctxLectura = contextoLecturaSeneca(e.datos.criterios, e.datos.grupo.id);
+            const sinPareja = criteriosDeMateriaSeneca(e.materiaId).filter(c => c.estado !== 'inactivo' && !elegidos.has(String(c.id)) && !vinculoCriterioEnLectura(c, e.datos.entorno, ctxLectura))
                 .sort((a, b) => String(a.codigo || '').localeCompare(String(b.codigo || ''), 'es', { numeric: true }));
             caja.innerHTML = sinPareja.length ? `<details class="bg-amber-50 border border-amber-200 rounded-lg p-2"><summary class="cursor-pointer font-semibold text-amber-900">Sin pareja en Séneca: ${sinPareja.length} criterios activos de esta materia</summary><p class="text-[11px] text-slate-600 mt-1">No se borra nada. Sus notas no se podrán enviar a Séneca hasta emparejarlos (quizá en Séneca tienen otro código o no están en la programación del departamento).</p><p class="mt-1 text-slate-700">${sinPareja.map(c => escaparHtmlSeguro(c.codigo || c.id)).join(' · ')}</p></details>` : '';
         }
@@ -11757,15 +11801,15 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const btn = document.getElementById('btn-guardar-critsen');
             const e = estadoCriteriosSeneca;
             if (!e || !e.materiaId) { p.textContent = ''; btn.disabled = true; return; }
-            const c = { vinculados: 0, vincular: 0, crear: 0, pendientes: 0 };
+            const c = { vinculados: 0, vincular: 0, crear: 0, pendientes: 0, ampliar: 0 };
             e.filas.forEach(f => {
-                if (f.tipo === 'vinculado') c.vinculados++;
+                if (f.tipo === 'vinculado') { c.vinculados++; if (f.ampliar) c.ampliar++; }
                 else if (!f.ok || f.destino === '__ninguno') c.pendientes++;
                 else if (f.destino === '__nuevo') c.crear++;
                 else c.vincular++;
             });
-            p.textContent = `Ya vinculados: ${c.vinculados} · Se vincularán: ${c.vincular} · Se crearán: ${c.crear} · Sin usar o sin confirmar: ${c.pendientes}`;
-            btn.disabled = c.vincular + c.crear === 0;
+            p.textContent = `Ya vinculados: ${c.vinculados}${c.ampliar ? ` (${c.ampliar} se anotarán también para este grupo)` : ''} · Se vincularán: ${c.vincular} · Se crearán: ${c.crear} · Sin usar o sin confirmar: ${c.pendientes}`;
+            btn.disabled = c.vincular + c.crear + c.ampliar === 0;
         }
 
         function _filaCriterioSeneca(el) {
@@ -11794,19 +11838,20 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
         }
 
         // Comprueba las filas confirmadas. Devuelve un mensaje de error o '' si se pueden guardar.
-        function comprobarCriteriosSeneca(filas, criteriosMateria, entorno) {
+        function comprobarCriteriosSeneca(filas, criteriosMateria, entorno, ctx) {
             const porId = new Map(criteriosMateria.map(c => [String(c.id), c]));
             const usados = new Set();
             for (const f of filas) {
                 if (f.tipo === 'vinculado' || !f.ok || f.destino === '__ninguno') continue;
                 if (!f.destino) return `Elige a qué criterio de EduEval corresponde ${f.s.codigo}.`;
-                const otro = criteriosMateria.find(c => _criterioVinculadoEnEntorno(c, entorno) && String(c.seneca.criterioId) === String(f.s.id) && String(c.id) !== String(f.destino));
+                const otro = criteriosMateria.find(c => String(c.id) !== String(f.destino) && _vinculosEnEntorno(c, entorno).some(v => String(v.criterioId) === String(f.s.id)));
                 if (otro) return `El criterio ${f.s.codigo} de Séneca ya está vinculado con ${otro.codigo} de EduEval.`;
                 if (f.destino === '__nuevo') continue;
                 const c = porId.get(String(f.destino));
                 if (!c) return 'Uno de los criterios elegidos ya no existe. Vuelve a abrir el asistente.';
                 if (usados.has(String(f.destino))) return `El criterio ${c.codigo} de EduEval está elegido para dos criterios de Séneca. Corrige uno de ellos.`;
-                if (_criterioVinculadoEnEntorno(c, entorno) && String(c.seneca.criterioId) !== String(f.s.id)) return `El criterio ${c.codigo} de EduEval ya está vinculado con otro de Séneca.`;
+                const yaVinculo = vinculoCriterioEnLectura(c, entorno, ctx);
+                if (yaVinculo && String(yaVinculo.criterioId) !== String(f.s.id)) return `El criterio ${c.codigo} de EduEval ya está vinculado con otro de Séneca.`;
                 usados.add(String(f.destino));
             }
             return '';
@@ -11817,13 +11862,15 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             if (!e || !e.materiaId) return;
             const d = e.datos;
             const criterios = criteriosDeMateriaSeneca(e.materiaId);
-            const error = comprobarCriteriosSeneca(e.filas, criterios, d.entorno);
+            const ctx = contextoLecturaSeneca(d.criterios, d.grupo.id);
+            const error = comprobarCriteriosSeneca(e.filas, criterios, d.entorno, ctx);
             if (error) return showToast(error, 'error', 8000);
             const confirmadas = e.filas.filter(f => f.tipo !== 'vinculado' && f.ok && f.destino !== '__ninguno');
+            const ampliar = e.filas.filter(f => f.tipo === 'vinculado' && f.ampliar);
             const nCrear = confirmadas.filter(f => f.destino === '__nuevo').length, nVincular = confirmadas.length - nCrear;
             const materia = (appState.materias || []).find(m => String(m.id) === String(e.materiaId));
             const ok = await pedirConfirmacionApp('Guardar criterios de Séneca',
-                `Materia: ${materia ? materia.nombre : ''}\nSe vincularán ${nVincular} criterios y se crearán ${nCrear} nuevos.`
+                `Materia: ${materia ? materia.nombre : ''}\nSe vincularán ${nVincular} criterios y se crearán ${nCrear} nuevos.${ampliar.length ? `\n${ampliar.length} ya vinculados se anotarán también para este grupo de Séneca.` : ''}`
                 + (d.entorno !== 'produccion' ? '\n\nAtención: los criterios son del entorno de pruebas de Séneca.' : '')
                 + '\n\nAntes se guardará un punto de restauración. No se borra ni se cambia el texto de ningún criterio.', 'Guardar', 'amber');
             if (!ok) return;
@@ -11834,7 +11881,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const hoy = new Date().toISOString().split('T')[0];
             const datosSeneca = (f, previo) => ({
                 criterioId: f.s.id, codigo: f.s.codigo, entorno: d.entorno, curso: d.cursoAcademico,
-                vinculado: previo && previo.vinculado && String(previo.criterioId) === String(f.s.id) && previo.entorno === d.entorno ? previo.vinculado : hoy
+                vinculado: previo && previo.vinculado && String(previo.criterioId) === String(f.s.id) && previo.entorno === d.entorno ? previo.vinculado : hoy,
+                ...(d.grupo.id ? { grupos: [String(d.grupo.id)] } : {})
             });
             const textoCompetencia = cod => {
                 const comp = d.competencias.find(c => c.codigo === cod);
@@ -11848,15 +11896,29 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                     creados++;
                 } else {
                     const c = porId.get(String(f.destino));
-                    c.seneca = datosSeneca(f, c.seneca);
+                    const ocupado = vinculoCriterioEnLectura(c, d.entorno, ctx);
+                    if (!d.grupo.id || !_criterioVinculadoEnEntorno(c, d.entorno) || c.seneca === ocupado) {
+                        // Sin grupo, sin vínculo en este entorno o cambiando el principal: el vínculo principal, como antes de v2.56.
+                        c.seneca = datosSeneca(f, c.seneca);
+                    } else {
+                        // Ya vinculado en otro grupo de Séneca (otra modalidad): se añade el de este grupo (o se sustituye el que tenía).
+                        const otros = Array.isArray(c.senecaOtros) ? c.senecaOtros.filter(v => v !== ocupado) : [];
+                        otros.push(datosSeneca(f, ocupado));
+                        c.senecaOtros = otros;
+                    }
                     vinculados++;
                 }
+            });
+            ampliar.forEach(f => {
+                const c = porId.get(String(f.destino));
+                const v = c && _vinculosEnEntorno(c, d.entorno).find(x => String(x.criterioId) === String(f.s.id));
+                if (v && Array.isArray(v.grupos) && !_vinculoTieneGrupo(v, d.grupo.id)) v.grupos = [...v.grupos.map(String), String(d.grupo.id)];
             });
             if (!await saveState()) return;
             estadoCriteriosSeneca = null;
             closeModals();
             updateAllViews();
-            showToast(`Séneca: ${vinculados} criterios vinculados, ${creados} creados`, 'success', 6000);
+            showToast(`Séneca: ${vinculados} criterios vinculados, ${creados} creados${ampliar.length ? `, ${ampliar.length} anotados para este grupo` : ''}`, 'success', 6000);
         }
 
         // ===== ENVIAR NOTAS A SÉNECA (v2.35) =====
@@ -11902,7 +11964,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const r = { criterios: new Map(), notas: [], sinVinculo: new Set(), bajo1: [], noEntregada: [], sinNota: 0, alumnosConNota: 0 };
             criteriosDefinidosActividad(act).forEach(cid => {
                 const c = criteriosPorId.get(cid);
-                if (c && _criterioVinculadoEnEntorno(c, grupo.entorno)) r.criterios.set(String(c.seneca.criterioId), { criterioId: String(c.seneca.criterioId), codigo: c.seneca.codigo || c.codigo || '' });
+                const v = c && vinculoCriterioParaGrupo(c, grupo.entorno, grupo.grupoId);
+                if (v) r.criterios.set(String(v.criterioId), { criterioId: String(v.criterioId), codigo: v.codigo || c.codigo || '' });
                 else r.sinVinculo.add(c ? (c.codigo || c.id) : cid);
             });
             const nombre = al => `${al.apellidos || ''}, ${al.nombre || ''}`.replace(/^, |, $/g, '');
@@ -11914,11 +11977,12 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 const notas = {};
                 Object.entries(aportes).forEach(([cid, a]) => {
                     const c = criteriosPorId.get(String(cid));
-                    if (!c || !_criterioVinculadoEnEntorno(c, grupo.entorno)) { r.sinVinculo.add(c ? (c.codigo || c.id) : cid); return; }
+                    const v = c && vinculoCriterioParaGrupo(c, grupo.entorno, grupo.grupoId);
+                    if (!v) { r.sinVinculo.add(c ? (c.codigo || c.id) : cid); return; }
                     const n = Math.max(0, Math.min(10, redondear2(Number(a.nota))));
                     if (!Number.isFinite(n)) return;
-                    const sid = String(c.seneca.criterioId);
-                    if (!r.criterios.has(sid)) r.criterios.set(sid, { criterioId: sid, codigo: c.seneca.codigo || c.codigo || '' });
+                    const sid = String(v.criterioId);
+                    if (!r.criterios.has(sid)) r.criterios.set(sid, { criterioId: sid, codigo: v.codigo || c.codigo || '' });
                     if (n < 1) { r.bajo1.push(`${nombre(al)} (${c.codigo || ''}: ${n.toLocaleString('es-ES')})`); if (minimo1) notas[sid] = 1; }
                     else notas[sid] = n;
                 });
@@ -12012,7 +12076,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 f.an.noEntregada.forEach(t => noEnt.push(`${f.act.titulo}: ${t}`));
             });
             const lista = (titulo, explicacion, items, color) => `<details class="${color} rounded-lg p-2"><summary class="cursor-pointer font-semibold">${titulo}</summary><p class="text-[11px] mt-1">${explicacion}</p><p class="mt-1">${items.map(escaparHtmlSeguro).join(' · ')}</p></details>`;
-            if (sinVinculo.size) avisos.push(lista(`Criterios sin vincular con Séneca: ${sinVinculo.size}`, 'Sus notas no se envían. Vincúlalos en Materias y Criterios → Criterios de Séneca.', [...sinVinculo], 'bg-amber-50 border border-amber-200 text-amber-900'));
+            if (sinVinculo.size) avisos.push(lista(`Criterios sin vincular con Séneca: ${sinVinculo.size}`, 'Sus notas no se envían. Vincúlalos en Materias y Criterios → Criterios de Séneca. Si un criterio está vinculado en varios grupos de Séneca (modalidades de Bachillerato) y ninguno es este, lee los criterios de Séneca en este grupo.', [...sinVinculo], 'bg-amber-50 border border-amber-200 text-amber-900'));
             if (bajo1.length) avisos.push(e.minimo1
                 ? lista(`Notas menores que 1 que se enviarán como 1: ${bajo1.length}`, 'Séneca no admite notas por debajo de 1 en la evaluación criterial: se envían con su nota mínima, 1 (Insuficiente). En EduEval no cambian.', bajo1, 'bg-amber-50 border border-amber-200 text-amber-900')
                 : lista(`Notas menores que 1 que no se envían: ${bajo1.length}`, 'Séneca no admite notas por debajo de 1 en la evaluación criterial. Marca «Enviar como 1 las notas menores que 1» o grábalas tú en Séneca.', bajo1, 'bg-rose-50 border border-rose-200 text-rose-900'));
@@ -13246,7 +13310,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.55', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.56', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
@@ -13349,7 +13413,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             appState.evaluaciones = [];
             if (op.borrarActividades) appState.actividades = [];
             else if (op.quitarSenecaActividades) appState.actividades.forEach(a => { if (a && a.seneca) delete a.seneca; });
-            if (!op.conservarSenecaCriterios) appState.criterios.forEach(c => { if (c && c.seneca) delete c.seneca; });
+            if (!op.conservarSenecaCriterios) appState.criterios.forEach(c => { if (c && c.seneca) delete c.seneca; if (c && c.senecaOtros) delete c.senecaOtros; });
             _senecaPendiente = null; _paqueteNotasSeneca = null; estadoNotasSeneca = null;
             if (!await saveState(true)) return;
             _cursoNuevoCopiaHecha = false;
