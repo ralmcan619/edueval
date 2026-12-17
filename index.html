@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-EHAEVvKScAd52vR30iHl5lV/LkO8SkxQY2MzggB3FJw='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hzZMwrKnamaEkp59a4Cxiol3lNs4QAyv8fzxeRxpJdI=' 'sha256-zAFRMKqFIefwiPiImOupSczcv7ON8L0Sm0S3Jzw6b0E=' 'sha256-v5YRtUSBNNe6DT5ZbZTGzNIyCYEvLLhCJYRpWE8QLeI='; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://generativelanguage.googleapis.com; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'">
     <title>EduEval Local - Sistema de Evaluación Docente Offline</title>
     <meta name="theme-color" content="#0f172a">
     <meta name="application-name" content="EduEval Local">
@@ -324,7 +324,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
             <!-- FOOTER SIDEBAR -->
             <div class="p-3 border-t border-slate-800 text-[11px] text-slate-400 text-center">
-                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.56 LOMLOE · Acerca de</button>
+                <button type="button" data-onclick="abrirAcercaDe()" class="hover:text-white hover:underline transition" title="Acerca de EduEval Local y créditos">Versión Local 2.57 LOMLOE · Acerca de</button>
             </div>
         </aside>
 
@@ -1360,7 +1360,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <li>La extensión crea en Séneca las actividades que falten (con su nombre de EduEval, la categoría del cuaderno y sus criterios; sin publicar en PASEN) y graba la nota de cada criterio alumno a alumno. Al final te da un informe y EduEval anota qué actividades se enviaron.</li>
 </ol>
 <p>Se envía la nota de cada criterio en cada actividad, calculada igual que en los informes. No se envían nombres. Una nota que ya está en Séneca y es distinta no se toca: aparece en el informe.</p>
-<p class="ay-aviso">Séneca no admite notas menores que 1 en la evaluación criterial (su nota mínima es 1, Insuficiente). Con la casilla <strong>Enviar como 1 las notas menores que 1</strong>, marcada de serie, esas notas se envían como 1; las demás van tal cual y en EduEval no cambia nada. Si la desmarcas, no se envían. Las «no entregadas» nunca se envían. Séneca calcula la nota de cada criterio con la media aritmética de sus actividades, así que puede no coincidir con la de EduEval si usas pesos distintos. Prueba primero en Séneca Formación.</p></div></details>
+<p class="ay-aviso">Séneca no admite notas menores que 1 en la evaluación criterial (su nota mínima es 1, Insuficiente). Con la casilla <strong>Enviar como 1 las notas menores que 1</strong>, marcada de serie, esas notas se envían como 1; las demás van tal cual y en EduEval no cambia nada. Si la desmarcas, no se envían. Las «No entregada / Enlace roto» se envían con la nota con la que cuentan en EduEval (normalmente la mínima de la rúbrica, como 1 si es menor), con la casilla <strong>Enviar también las No entregada / Enlace roto</strong>, marcada de serie; si la desmarcas no se envían y la media de Séneca saldrá más alta. Séneca calcula la nota de cada criterio con la media aritmética de sus actividades, así que puede no coincidir con la de EduEval si usas pesos distintos. Prueba primero en Séneca Formación.</p></div></details>
                         <details class="ay-item" id="ay-q-3-2" data-kw="alumna alumnado alumno backup borrar calificacion calificaciones copia discente eliminar estudiante estudiantes nota notas puntuacion quitar respaldo seguridad suprimir"><summary>¿Puedo filtrar y ordenar el alumnado?</summary><div class="ay-resp"><p>Sí. Usa los filtros de materia y de grupo, y pulsa las cabeceras «Apellidos, Nombre» o «Grupo» para ordenar. Desde cada fila puedes <strong>Editar</strong> o <strong>Borrar</strong> al alumno.</p>
 <p class="ay-aviso">Al borrar un alumno se pierden también sus calificaciones. Haz una copia de seguridad antes si tienes dudas.</p></div></details>
                         <details class="ay-item" id="ay-q-3-3" data-kw="alumna alumnado alumno discente estudiante estudiantes"><summary>¿Es importante el correo del alumno?</summary><div class="ay-resp"><p>Es opcional, pero muy útil: las importaciones de Moodle y de Classroom identifican al alumnado primero por correo y, si no coincide, por nombre y apellidos. Si los correos de tu archivo coinciden con los de EduEval, la importación es más fiable.</p></div></details>
@@ -2017,7 +2017,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     <div id="modal-acerca" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo">
         <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
-                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.56 LOMLOE</p></div></div>
+                <div class="flex items-center gap-3"><span class="ac-logo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3 id="acerca-titulo" class="text-lg font-bold text-slate-900">EduEval Local</h3><p class="text-xs text-slate-500">Versión 2.57 LOMLOE</p></div></div>
                 <button type="button" data-onclick="closeModals()" class="text-slate-400 hover:text-slate-600" aria-label="Cerrar"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
             </div>
             <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
@@ -2790,6 +2790,7 @@ SOFTWARE.</pre></details>
             <div id="notsen-resumen" class="space-y-2 text-xs"></div>
             <div id="notsen-tabla" class="overflow-y-auto flex-1 border border-slate-200 rounded-lg hidden"></div>
             <label for="notsen-minimo1" class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="notsen-minimo1" checked data-onchange="analizarNotasSeneca(false)" class="mt-0.5 rounded border-slate-300 text-sky-600 focus:ring-sky-500"><span><strong>Enviar como 1 las notas menores que 1.</strong> Séneca no admite notas por debajo de 1 en la evaluación criterial; 1 es su nota mínima (Insuficiente). Las demás notas se envían tal cual.</span></label>
+            <label for="notsen-noentregadas" class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer"><input type="checkbox" id="notsen-noentregadas" checked data-onchange="analizarNotasSeneca(false)" class="mt-0.5 rounded border-slate-300 text-sky-600 focus:ring-sky-500"><span><strong>Enviar también las «No entregada / Enlace roto».</strong> Se envía la nota con la que cuentan en EduEval (normalmente la mínima de la rúbrica), como 1 si es menor que 1. Así la media de Séneca coincide con la de EduEval.</span></label>
             <div id="notsen-avisos" class="space-y-2 text-xs"></div>
             <div id="notsen-listo" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg p-3 text-xs"></div>
             <div class="flex justify-between items-center gap-2 pt-3 border-t">
@@ -6263,7 +6264,7 @@ SOFTWARE.</pre></details>
         async function generarTextoBackupCifrado(extraMeta) {
             const est = JSON.parse(JSON.stringify(appState));
             est.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
-            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.56', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
+            const payload = { ...est, _meta: { app: 'EduEval Local', version: '2.57', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true, ...(extraMeta || {}) } };
             return JSON.stringify(await cifrarObjetoLocal(payload, 'backup'));
         }
 
@@ -11959,9 +11960,12 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
 
         // Analiza una actividad para un grupo: nota de cada criterio vinculado para cada alumno vinculado.
         // minimo1 (v2.37): las notas menores que 1 se envían como 1, la nota mínima de Séneca; sin él, no se envían.
-        function analizarActividadNotasSeneca(act, grupo, minimo1) {
+        // noEntregadas (v2.57): las «No entregada / Enlace roto» también se envían, con la nota que cuentan en EduEval (sus
+        // puntuaciones, normalmente las mínimas de la rúbrica) y como 1 si es menor que 1; así la media de Séneca coincide con la
+        // de EduEval. Sin él, como antes: no se envían y se avisa.
+        function analizarActividadNotasSeneca(act, grupo, minimo1, noEntregadas) {
             const criteriosPorId = new Map((appState.criterios || []).map(c => [String(c.id), c]));
-            const r = { criterios: new Map(), notas: [], sinVinculo: new Set(), bajo1: [], noEntregada: [], sinNota: 0, alumnosConNota: 0 };
+            const r = { criterios: new Map(), notas: [], sinVinculo: new Set(), bajo1: [], noEntregada: [], noEntregadaEnviada: [], sinNota: 0, alumnosConNota: 0 };
             criteriosDefinidosActividad(act).forEach(cid => {
                 const c = criteriosPorId.get(cid);
                 const v = c && vinculoCriterioParaGrupo(c, grupo.entorno, grupo.grupoId);
@@ -11972,8 +11976,25 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             grupo.alumnos.forEach(al => {
                 const ev = (appState.evaluaciones || []).find(e => String(e.actividadId) === String(act.id) && String(e.alumnoId) === String(al.id));
                 if (!ev) { r.sinNota++; return; }
-                if (obtenerEstadoEvaluacion(ev) === 'no_entregada') { r.noEntregada.push(nombre(al)); return; }
+                const noEntregada = obtenerEstadoEvaluacion(ev) === 'no_entregada';
+                if (noEntregada && !noEntregadas) { r.noEntregada.push(nombre(al)); return; }
                 const { aportes } = aportesCriteriosEvaluacion(ev, act, obtenerContextoAcademicoEvaluacion(ev, act));
+                if (noEntregada) {
+                    const notasNE = {};
+                    Object.entries(aportes).forEach(([cid, a]) => {
+                        const c = criteriosPorId.get(String(cid));
+                        const v = c && vinculoCriterioParaGrupo(c, grupo.entorno, grupo.grupoId);
+                        if (!v) { r.sinVinculo.add(c ? (c.codigo || c.id) : cid); return; }
+                        const n = Math.max(0, Math.min(10, redondear2(Number(a.nota))));
+                        if (!Number.isFinite(n)) return;
+                        const sid = String(v.criterioId);
+                        if (!r.criterios.has(sid)) r.criterios.set(sid, { criterioId: sid, codigo: v.codigo || c.codigo || '' });
+                        notasNE[sid] = Math.max(1, n);
+                    });
+                    if (Object.keys(notasNE).length) { r.notas.push({ alumnoId: String(al.seneca.alumnoId), criterios: notasNE }); r.alumnosConNota++; r.noEntregadaEnviada.push(nombre(al)); }
+                    else r.noEntregada.push(nombre(al));   // sin puntuaciones: tampoco cuenta en EduEval
+                    return;
+                }
                 const notas = {};
                 Object.entries(aportes).forEach(([cid, a]) => {
                     const c = criteriosPorId.get(String(cid));
@@ -12018,7 +12039,8 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const anterior = estadoNotasSeneca;
             const marcadas = anterior && anterior.materiaId === materiaId && anterior.trimestre === trimestre ? new Set(anterior.filas.filter(f => f.sel).map(f => String(f.act.id))) : null;
             const minimo1 = !!document.getElementById('notsen-minimo1')?.checked;
-            estadoNotasSeneca = { materiaId, trimestre, grupo, filas: [], minimo1 };
+            const noEntregadas = !!document.getElementById('notsen-noentregadas')?.checked;
+            estadoNotasSeneca = { materiaId, trimestre, grupo, filas: [], minimo1, noEntregadas };
             document.getElementById('notsen-listo').classList.add('hidden');
             const resumen = document.getElementById('notsen-resumen');
             const partes = [];
@@ -12027,7 +12049,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             if (grupo) {
                 const acts = (appState.actividades || []).filter(a => String(a.materiaId) === String(materiaId) && String(a.trimestre || '1') === String(trimestre));
                 estadoNotasSeneca.filas = acts.map(act => {
-                    const an = analizarActividadNotasSeneca(act, grupo, minimo1);
+                    const an = analizarActividadNotasSeneca(act, grupo, minimo1, noEntregadas);
                     const enviada = act.seneca && act.seneca.entorno === grupo.entorno && String(act.seneca.grupoId) === grupo.grupoId ? act.seneca : null;
                     return { act, an, enviada, sel: marcadas ? marcadas.has(String(act.id)) : an.notas.length > 0 && an.criterios.size > 0 };
                 });
@@ -12069,18 +12091,20 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
             const e = estadoNotasSeneca;
             const sel = e ? e.filas.filter(f => f.sel) : [];
             const avisos = [];
-            const sinVinculo = new Set(), bajo1 = [], noEnt = [];
+            const sinVinculo = new Set(), bajo1 = [], noEnt = [], noEntEnv = [];
             sel.forEach(f => {
                 f.an.sinVinculo.forEach(c => sinVinculo.add(c));
                 f.an.bajo1.forEach(t => bajo1.push(`${f.act.titulo}: ${t}`));
                 f.an.noEntregada.forEach(t => noEnt.push(`${f.act.titulo}: ${t}`));
+                (f.an.noEntregadaEnviada || []).forEach(t => noEntEnv.push(`${f.act.titulo}: ${t}`));
             });
             const lista = (titulo, explicacion, items, color) => `<details class="${color} rounded-lg p-2"><summary class="cursor-pointer font-semibold">${titulo}</summary><p class="text-[11px] mt-1">${explicacion}</p><p class="mt-1">${items.map(escaparHtmlSeguro).join(' · ')}</p></details>`;
             if (sinVinculo.size) avisos.push(lista(`Criterios sin vincular con Séneca: ${sinVinculo.size}`, 'Sus notas no se envían. Vincúlalos en Materias y Criterios → Criterios de Séneca. Si un criterio está vinculado en varios grupos de Séneca (modalidades de Bachillerato) y ninguno es este, lee los criterios de Séneca en este grupo.', [...sinVinculo], 'bg-amber-50 border border-amber-200 text-amber-900'));
             if (bajo1.length) avisos.push(e.minimo1
                 ? lista(`Notas menores que 1 que se enviarán como 1: ${bajo1.length}`, 'Séneca no admite notas por debajo de 1 en la evaluación criterial: se envían con su nota mínima, 1 (Insuficiente). En EduEval no cambian.', bajo1, 'bg-amber-50 border border-amber-200 text-amber-900')
                 : lista(`Notas menores que 1 que no se envían: ${bajo1.length}`, 'Séneca no admite notas por debajo de 1 en la evaluación criterial. Marca «Enviar como 1 las notas menores que 1» o grábalas tú en Séneca.', bajo1, 'bg-rose-50 border border-rose-200 text-rose-900'));
-            if (noEnt.length) avisos.push(lista(`No entregadas: ${noEnt.length}`, 'No se envía nada para estos casos.', noEnt, 'bg-slate-50 border border-slate-200 text-slate-700'));
+            if (noEntEnv.length) avisos.push(lista(`No entregadas que se enviarán: ${noEntEnv.length}`, 'Se envían con la nota con la que cuentan en EduEval (normalmente la mínima de la rúbrica), como 1 si es menor que 1, para que la media de Séneca coincida con la de EduEval.', noEntEnv, 'bg-amber-50 border border-amber-200 text-amber-900'));
+            if (noEnt.length) avisos.push(lista(`No entregadas que no se envían: ${noEnt.length}`, e.noEntregadas ? 'No tienen puntuaciones en EduEval (tampoco cuentan en su media).' : 'En EduEval cuentan en la media con su nota (normalmente la mínima): sin enviarlas, la media de Séneca saldrá más alta. Marca «Enviar también las No entregada / Enlace roto» o grábalas tú en Séneca.', noEnt, e.noEntregadas ? 'bg-slate-50 border border-slate-200 text-slate-700' : 'bg-rose-50 border border-rose-200 text-rose-900'));
             const descripciones = new Map();
             sel.forEach(f => { const d = abreviarDescripcionSeneca(f.act.titulo, 50).toLocaleLowerCase('es'); descripciones.set(d, (descripciones.get(d) || 0) + 1); });
             const repetidas = [...descripciones.entries()].filter(([, n]) => n > 1).map(([d]) => d);
@@ -13310,7 +13334,7 @@ Devuelve EXCLUSIVAMENTE un JSON válido con esta estructura exacta:
                 estadoExportado.apiConfig = { provider: appState.apiConfig?.provider || 'gemini', model: appState.apiConfig?.model || '' };
                 const payload = {
                     ...estadoExportado,
-                    _meta: { app: 'EduEval Local', version: '2.56', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
+                    _meta: { app: 'EduEval Local', version: '2.57', exportedAt: new Date().toISOString(), externalCredentialsOmitted: true }
                 };
                 const cifrado = await cifrarObjetoLocal(payload, 'backup');
                 const blob = new Blob([JSON.stringify(cifrado, null, 2)], { type: 'application/json' });
