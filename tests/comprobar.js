@@ -1311,6 +1311,77 @@ async function comprobacionesNavegador() {
       'Criterios Séneca por grupo: cada grupo de Séneca recibe las notas con el criterio de su modalidad', JSON.stringify(bt2.envio));
     ok(bt2.copiaValida && JSON.stringify(bt2.copiaConserva) === '["601"]', 'Criterios Séneca por grupo: la copia de seguridad conserva los vínculos', JSON.stringify(bt2));
 
+    // ===== Grupo mixto de Bachillerato (v2.58): un grupo de Séneca con dos modalidades; cada criterio sale dos veces. Datos inventados =====
+    const GM = '50000001';
+    const crs = (id, codigo, modalidad) => ({ id, codigo, texto: 'Texto ' + codigo, competencia: codigo.split('.').slice(0, 3).join('.'), modalidad });
+    const leerMx = { formato: 'edueval-seneca-criterios', version: 1, entorno: 'produccion', cursoAcademico: '2026-2027', grupo: { id: GM, texto: '1º Bach (HCS) 1º Bach (CyT) / TICO / 1º BACH A B' }, materia: 'TICO',
+      configuracion: { sistemaCriterial: true, categorias: ['UD 01'] }, competencias: [],
+      criterios: [crs('23950', 'TICO.1.1.1', '1º Bto HCS'), crs('23382', 'TICO.1.1.1', '1ºBto CyT'), crs('23951', 'TICO.1.1.2', '1º Bto HCS'), crs('23383', 'TICO.1.1.2', '1ºBto CyT'),
+        crs('23999', 'TICO.1.9.9', '1º Bto HCS'), crs('23398', 'TICO.1.9.9', '1ºBto CyT')] };
+    const mx = await pagina.evaluate(({ GM, leerMx }) => {
+      window.__mxGuardado = JSON.parse(JSON.stringify(appState));
+      closeModals();
+      const o = {};
+      o.claves = [claveCodigoCriterioSeneca('TICO1_1.1') === claveCodigoCriterioSeneca('TICO.1.1.1'), claveCodigoCriterioSeneca('TICO.11.1') !== claveCodigoCriterioSeneca('TICO.1.11'), claveCodigoCriterioSeneca('dig.4.1.2 ') === claveCodigoCriterioSeneca('DIG.4.1.2')];
+      const v = validarCriteriosSeneca(leerMx);
+      o.valido = v.errores.length === 0 && v.datos.criterios.filter(c => c.modalidad).length === 6;
+      o.repetidaMisma = validarCriteriosSeneca({ ...leerMx, criterios: [leerMx.criterios[0], { ...leerMx.criterios[0], id: '1' }] }).errores.join();
+      appState.materias.push({ id: 'mx-m', nombre: 'TIC I mixto', curso: '1º Bach' });
+      // Como en un centro real: el 1.1.1 ya vinculado (antes de v2.58) con el de CyT; el 1.1.2 sin vincular. Códigos de EduEval «TICO1_1.x».
+      appState.criterios.push({ id: 'mx1', codigo: 'TICO1_1.1', materiaId: 'mx-m', competencia: 'CE1', enunciado: 'Uno', peso: null, estado: 'activo', seneca: { criterioId: '23382', codigo: 'TICO.1.1.1', entorno: 'produccion', curso: '2026-2027', vinculado: '2026-12-01' } },
+        { id: 'mx2', codigo: 'TICO1_1.2', materiaId: 'mx-m', competencia: 'CE1', enunciado: 'Dos', peso: null, estado: 'activo' });
+      const deMat = () => appState.criterios.filter(c => c.materiaId === 'mx-m');
+      o.filas = emparejarCriteriosSeneca(v.datos.criterios, deMat(), 'produccion', GM).map(f => `${f.s.id}:${f.tipo}${f.ampliar ? '+' : ''}:${f.destino}`);
+      openModalCriteriosSeneca();
+      document.getElementById('critsen-materia').value = 'mx-m';
+      _cargarCriteriosSeneca(v.datos, 'archivo');
+      document.getElementById('critsen-materia').value = 'mx-m'; analizarCriteriosSeneca();
+      confirmarCriteriosSeneca('nuevo');   // el TICO.1.9.9 de las dos modalidades: se crea un solo criterio
+      o.etiquetas = document.querySelectorAll('#critsen-tabla [data-modalidad]').length;
+      o.contador = document.getElementById('critsen-contador').textContent;
+      o.error = comprobarCriteriosSeneca(estadoCriteriosSeneca.filas, deMat(), 'produccion', contextoLecturaSeneca(v.datos.criterios, GM));
+      window.__mxGuardar = guardarCriteriosSeneca();
+      return o;
+    }, { GM, leerMx });
+    await pagina.waitForSelector('#modal-confirmacion-app:not(.hidden)', { timeout: 5000 });
+    await pagina.click('#btn-confirm-app-aceptar');
+    const mx2 = await pagina.evaluate(async ({ GM, leerMx }) => {
+      await window.__mxGuardar; delete window.__mxGuardar;
+      const deMat = () => appState.criterios.filter(c => c.materiaId === 'mx-m');
+      const vinc = c => vinculosSenecaCriterio(c).map(v => `${v.criterioId}:${(v.grupos || []).join('+')}:${v.modalidad || ''}`);
+      const o = { criterios: deMat().map(c => ({ codigo: c.codigo, v: vinc(c) })) };
+      o.relectura = emparejarCriteriosSeneca(validarCriteriosSeneca(leerMx).datos.criterios, deMat(), 'produccion', GM).map(f => f.tipo + (f.ampliar ? '+' : ''));
+      const c1 = deMat().find(c => c.id === 'mx1');
+      o.paraGrupo = vinculosCriterioParaGrupo(c1, 'produccion', GM).map(v => v.criterioId);
+      // Enviar: los dos identificadores de cada criterio, como equivalentes; el contador cuenta una nota por criterio
+      const sen = id => ({ alumnoId: id, matricula: '2' + id, grupoId: GM, unidad: '1º BACH A', curso: '2026-2027', entorno: 'produccion', vinculado: '2026-12-01' });
+      appState.alumnos.push({ id: 'mx-a1', nombre: 'Uno', apellidos: 'MX', grupo: '1A', materiaId: 'mx-m', seneca: sen('6000001') });
+      const act = { id: 'mx-r1', titulo: 'Práctica', tipo: 'rubrica', materiaId: 'mx-m', trimestre: '1', rubrica: [{ id: 'i1', nombre: 'X', niveles: [{ puntos: 0 }, { puntos: 10 }], criteriosOficialesIds: ['mx1', 'mx2'] }] };
+      appState.actividades.push(act);
+      appState.evaluaciones.push({ id: 'mx-v1', actividadId: 'mx-r1', alumnoId: 'mx-a1', puntuaciones: { i1: 7 }, notaFinal: 7 });
+      const an = analizarActividadNotasSeneca(act, gruposSenecaMateria('mx-m')[0], true, true);
+      o.envio = { criterios: [...an.criterios.keys()].sort(), notas: an.notas, equivalentes: an.equivalentes, cuenta: contarNotasSeneca(an), sinVinculo: [...an.sinVinculo] };
+      const copia = JSON.parse(JSON.stringify(appState));
+      o.copia = validarDatosBackup(copia).valido && vinc(normalizarEstado(copia).criterios.find(c => c.id === 'mx1')).join() === vinc(c1).join();
+      appState = normalizarEstado(window.__mxGuardado); delete window.__mxGuardado; await saveState(true); closeModals(); updateAllViews();
+      return o;
+    }, { GM, leerMx });
+    ok(mx.claves.every(Boolean) && mx.valido && /repetido/.test(mx.repetidaMisma),
+      'Grupo mixto: «TICO1_1.1» y «TICO.1.1.1» son el mismo código; se admite el mismo código una vez por modalidad', JSON.stringify(mx));
+    ok(JSON.stringify(mx.filas) === JSON.stringify(['23950:codigo:mx1', '23382:vinculado+:mx1', '23951:codigo:mx2', '23383:codigo:mx2', '23999:nuevo:__nuevo', '23398:nuevo:__nuevo'])
+      && mx.etiquetas === 6 && mx.error === '' && /Se vincularán: 3/.test(mx.contador),
+      'Grupo mixto: cada criterio de EduEval se empareja con el de las dos modalidades', JSON.stringify(mx));
+    ok(JSON.stringify(mx2.criterios) === JSON.stringify([
+        { codigo: 'TICO1_1.1', v: [`23382:${GM}:1ºBto CyT`, `23950:${GM}:1º Bto HCS`] },
+        { codigo: 'TICO1_1.2', v: [`23951:${GM}:1º Bto HCS`, `23383:${GM}:1ºBto CyT`] },
+        { codigo: 'TICO.1.9.9', v: [`23999:${GM}:1º Bto HCS`, `23398:${GM}:1ºBto CyT`] }])
+      && JSON.stringify(mx2.relectura) === JSON.stringify(['vinculado', 'vinculado', 'vinculado', 'vinculado', 'vinculado', 'vinculado']),
+      'Grupo mixto: guarda un vínculo por modalidad (con grupo y modalidad), crea un solo criterio nuevo y la relectura los reconoce', JSON.stringify(mx2.criterios));
+    ok(JSON.stringify(mx2.paraGrupo) === '["23382","23950"]' && JSON.stringify(mx2.envio.criterios) === '["23382","23383","23950","23951"]'
+      && JSON.stringify(mx2.envio.notas) === '[{"alumnoId":"6000001","criterios":{"23382":7,"23383":7,"23950":7,"23951":7}}]'
+      && JSON.stringify(mx2.envio.equivalentes) === '[["23382","23950"],["23951","23383"]]' && mx2.envio.cuenta === 2 && !mx2.envio.sinVinculo.length && mx2.copia,
+      'Grupo mixto: al enviar van los criterios de las dos modalidades como equivalentes y se cuenta una nota por criterio', JSON.stringify(mx2));
+
     // v2.34: los títulos de las ventanas no deben confundirse con las ventanas (id que empieza por "modal-")
     const vt = await pagina.evaluate(async () => {
       const o = {};
